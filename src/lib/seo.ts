@@ -8,6 +8,7 @@ interface SeoProps {
   description: string;
   path: string;
   noindex?: boolean;
+  icon?: string;
 }
 
 export function constructMetadata({
@@ -15,8 +16,9 @@ export function constructMetadata({
   description,
   path,
   noindex = false,
+  icon,
 }: SeoProps): Metadata {
-  return {
+  const metadata: Metadata = {
     title: `${title} | ${SITE_NAME}`,
     description,
     alternates: {
@@ -39,4 +41,12 @@ export function constructMetadata({
       description,
     },
   };
+
+  if (icon) {
+    metadata.icons = {
+      icon: icon,
+    };
+  }
+
+  return metadata;
 }

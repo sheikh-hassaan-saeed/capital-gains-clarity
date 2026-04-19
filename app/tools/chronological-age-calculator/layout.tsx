@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: "Chronological Age Calculator – UtilityMania",
   description: "Calculate your exact age down to the second. Includes pediatric gestational correction and next-birthday countdown.",
   icons: {
-    icon: "/favicon.png",
+    icon: "/age-favicon.png",
   },
   openGraph: {
     title: "Chronological Age Calculator – UtilityMania",

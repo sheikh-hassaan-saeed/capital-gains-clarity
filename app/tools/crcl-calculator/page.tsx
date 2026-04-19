@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.utilitymania.com/tools/crcl-calculator",
   },
+  icons: {
+    icon: "/crcl-favicon.png",
+  },
 };
 
 export default function CrClCalculatorPage() {
