@@ -55,7 +55,7 @@ export default function Header() {
             {isFractionContext ? "Calculator" : "Home"}
           </Link>
 
-          <DropdownMenu>
+          <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="gap-1 font-semibold text-sm">
                 More Tools <ChevronDown className="h-4 w-4" />
@@ -77,7 +77,7 @@ export default function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <DropdownMenu>
+          <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="gap-1 font-semibold text-sm">
                 {isFractionContext ? "Math Guides" : "Tax Planning Guides"} <ChevronDown className="h-4 w-4" />

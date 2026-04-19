@@ -12,14 +12,12 @@ export const blogPosts: BlogPost[] = [
     slug: "understanding-capital-gains-taxes-2026",
     excerpt: "Compare 2026 capital gains tax by state. See why New Jersey residents pay ordinary income rates while Texas and Florida offer 0% state tax on asset sales.",
     content: `
-<h2>States with No Capital Gains Tax in 2026: Where to Sell Your Assets for Maximum Profit</h2>
-
-<h3>Capital Gains Tax on Sale of Property in 2026: The Strategic Overview</h3>
-<p>The capital gains tax on sale of property in the United States is governed by a layered system of federal tax, state tax, and in some cases, additional surtaxes like the net investment income tax (NIIT). In 2026, understanding how capital gain tax rates interact with where you live—or where you establish residency—can materially change your tax liability, especially for high-value investment real estate and securities.</p>
-
-<p>A capital gain occurs when you sell a capital asset (such as real estate, stocks, or business property) for more than its adjusted basis. That gain from the sale is then classified as either a short-term capital gain (held ≤ 1 year) or a long-term capital gain (held > 1 year), with dramatically different tax treatment.</p>
-
-<p><strong>The key insight for 2026:</strong> while the federal government applies uniform federal capital gains tax rates, states differ significantly in how they tax or exempt capital gains income—creating a major opportunity for tax planning.</p>
+<div class="bg-primary/5 border border-primary/10 rounded-2xl p-6 md:p-8 my-8">
+  <p class="m-0 text-[#1a1a2e] font-bold mb-2">💡 Key Concept for 2026</p>
+  <p class="m-0 text-slate-600 leading-relaxed">
+    The federal government applies uniform capital gains tax rates, but states differ significantly in how they tax or exempt capital gains income. This creates a major opportunity for tax planning before you sell property or stocks.
+  </p>
+</div>
 
 <hr />
 
@@ -67,21 +65,17 @@ export const blogPosts: BlogPost[] = [
 <hr />
 
 <h2>States with No Capital Gains Tax in 2026 (Full List and Strategic Meaning)</h2>
-<p>There are nine states where residents effectively pay zero state capital gains tax because they do not impose a state income tax:</p>
-
-<h3>The 9 States with 0% Capital Gains Tax in 2026</h3>
-<p>These states do not tax capital gains at the state level, meaning only federal tax rates apply:</p>
-<ul>
-  <li>Alaska</li>
-  <li>Florida</li>
-  <li>Nevada</li>
-  <li>New Hampshire</li>
-  <li>South Dakota</li>
-  <li>Tennessee</li>
-  <li>Texas</li>
-  <li>Washington</li>
-  <li>Wyoming</li>
-</ul>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4 my-8">
+  <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-center font-bold text-slate-700">Alaska</div>
+  <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-center font-bold text-slate-700">Florida</div>
+  <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-center font-bold text-slate-700">Nevada</div>
+  <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-center font-bold text-slate-700">New Hampshire</div>
+  <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-center font-bold text-slate-700">South Dakota</div>
+  <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-center font-bold text-slate-700">Tennessee</div>
+  <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-center font-bold text-slate-700">Texas</div>
+  <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-center font-bold text-slate-700">Washington</div>
+  <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-center font-bold text-slate-700">Wyoming</div>
+</div>
 
 <h3>Why This Matters for 2026 Real Estate Capital Gains</h3>
 <p>In these jurisdictions, states with no capital gains tax create a structural advantage:</p>
@@ -328,20 +322,40 @@ export const blogPosts: BlogPost[] = [
 
 <hr />
 
-<h2>How Capital Gains Tax Works on Real Estate (2026 Framework)</h2>
-<p>The IRS treats real estate as a capital asset, and when you sell an asset, the resulting gain is subject to tax on the gain unless exclusions or offsets apply.</p>
-
-<p><strong>Key IRS Mechanism:</strong></p>
-<ul>
-  <li>You calculate capital gains tax as:
-    <ul>
-      <li>Sale Price – Adjusted Cost Basis = Gain on the sale</li>
+<div class="grid md:grid-cols-2 gap-6 my-10">
+  <div class="bg-red-50 border border-red-100 rounded-3xl p-8 hover:shadow-xl transition-all">
+    <h3 class="text-red-600 font-extrabold text-xl mt-0 mb-4 flex items-center gap-2">
+      ⚠️ Short-Term Gain
+    </h3>
+    <ul class="list-none p-0 m-0 space-y-3">
+      <li class="flex items-center gap-2 text-slate-700 font-medium tracking-tight">
+        <span class="h-1.5 w-1.5 rounded-full bg-red-400"></span> Held 12 months or less
+      </li>
+      <li class="flex items-center gap-2 text-slate-700 font-medium tracking-tight">
+        <span class="h-1.5 w-1.5 rounded-full bg-red-400"></span> Taxed up to 37% + State
+      </li>
+      <li class="flex items-center gap-2 text-slate-700 font-medium tracking-tight">
+        <span class="h-1.5 w-1.5 rounded-full bg-red-400"></span> No preferential rates
+      </li>
     </ul>
-  </li>
-  <li>That gain is then taxed based on holding period and income level.</li>
-</ul>
-
-<p>If you sell within 12 months, it is a short-term capital gain, taxed at your ordinary income tax rate. If held longer than 12 months, it becomes a long-term capital gain, taxed at preferential long-term capital gains tax rate brackets.</p>
+  </div>
+  <div class="bg-green-50 border border-green-100 rounded-3xl p-8 hover:shadow-xl transition-all">
+    <h3 class="text-green-600 font-extrabold text-xl mt-0 mb-4 flex items-center gap-2">
+      ✅ Long-Term Gain
+    </h3>
+    <ul class="list-none p-0 m-0 space-y-3">
+      <li class="flex items-center gap-2 text-slate-700 font-medium tracking-tight">
+        <span class="h-1.5 w-1.5 rounded-full bg-green-400"></span> Held more than 1 year
+      </li>
+      <li class="flex items-center gap-2 text-slate-700 font-medium tracking-tight">
+        <span class="h-1.5 w-1.5 rounded-full bg-green-400"></span> Taxed at 0%, 15%, or 20%
+      </li>
+      <li class="flex items-center gap-2 text-slate-700 font-medium tracking-tight">
+        <span class="h-1.5 w-1.5 rounded-full bg-green-400"></span> Major tax savings profile
+      </li>
+    </ul>
+  </div>
+</div>
 
 <hr />
 

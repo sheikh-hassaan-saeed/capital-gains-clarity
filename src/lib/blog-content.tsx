@@ -15,18 +15,19 @@ export const BLOG_CONTENT: Record<string, { title: string; content: React.ReactN
           Whether you are calculating the interest rates on a high-yield digital bank account or determining your cryptocurrency portfolio percentage, being able to visualize the relationship between a part and a whole is a superpower. In this guide, we will break down the precise logic required to master this conversion, ensuring you are prepared for both standardized testing and real-world financial precision.
         </p>
 
-        <h3 className="text-xl font-bold text-[#1a1a2e]">The Core Formula: Divide and Multiply</h3>
-        <p><strong>Direct Answer:</strong> To turn a fraction into a percent, divide the numerator by the denominator to get a decimal, then multiply that decimal by 100 and add the percentage sign (%).</p>
-        <p>
-          The most robust method, known as the "Gold Standard" of conversion, is the fraction to percentage formula. Every fraction consists of two main entities: the numerator (the top number) and the denominator (the bottom number).
-        </p>
-        <p>Mathematically, the process follows these three essential steps:</p>
-        <ol className="list-decimal list-inside space-y-2 text-slate-600">
-          <li><strong>Identify the Terms:</strong> For the fraction 3/4, 3 is the numerator and 4 is the denominator.</li>
-          <li><strong>Obtain the Decimal Equivalent:</strong> Perform the division (3 ÷ 4). This results in 0.75.</li>
-          <li><strong>Convert to Percent:</strong> Multiply 0.75 by 100. The decimal point moves two places to the right, giving you 75%.</li>
-        </ol>
-        <p>This universal logic works for every possible number combination, including proper fractions, improper fractions, and even complex scientific data points.</p>
+        <div className="bg-[#6c63ff]/5 border-l-4 border-[#6c63ff] p-6 rounded-r-2xl my-8">
+          <p className="m-0 text-[#1a1a2e] font-bold mb-2">🏆 The Gold Standard Formula</p>
+          <p className="m-0 text-slate-600 leading-relaxed italic">
+            Fraction to Percentage = (Numerator ÷ Denominator) × 100
+          </p>
+        </div>
+        
+        <div className="bg-slate-50 border border-slate-100 rounded-2xl p-6 my-8">
+          <p className="m-0 text-[#1a1a2e] font-bold mb-3 italic">Direct Answer:</p>
+          <p className="m-0 text-slate-600 leading-relaxed">
+            To turn a fraction into a percent, divide the numerator by the denominator to get a decimal, then multiply that decimal by 100 and add the percentage sign (%).
+          </p>
+        </div>
 
         <h3 className="text-xl font-bold text-[#1a1a2e]">How to Convert a Fraction to a Percent Without a Calculator</h3>
         <p><strong>Direct Answer:</strong> To convert without a calculator, find a factor that scales the denominator to 100, then multiply both the numerator and denominator by that factor.</p>
@@ -34,7 +35,7 @@ export const BLOG_CONTENT: Record<string, { title: string; content: React.ReactN
           The Equivalent Fractions Method is a favorite for 2026 math enthusiasts because it bypasses the need for long division. This method is exceptionally efficient when your denominator is a factor of 100 (such as 2, 4, 5, 10, 20, 25, or 50).
         </p>
         <p>The 3-Step "Scale to 100" Logic:</p>
-        <ul className="list-disc list-inside space-y-2 text-slate-600">
+        <ul className="list-disc list-outside pl-5 space-y-2 text-slate-600">
           <li>Step 1: Determine what number you need to multiply the denominator by to reach 100. (e.g., if the denominator is 20, you multiply by 5).</li>
           <li>Step 2: Multiply both the numerator and denominator by that same factor.</li>
           <li>Step 3: The resulting numerator is your percentage.</li>
@@ -46,7 +47,7 @@ export const BLOG_CONTENT: Record<string, { title: string; content: React.ReactN
         <p>
           Not all conversions are clean whole numbers. In advanced 2026 coursework, you will frequently encounter mixed fraction conversion. To handle a number like 1 3/4, follow these steps:
         </p>
-        <ol className="list-decimal list-inside space-y-2 text-slate-600">
+        <ol className="list-decimal list-outside pl-5 space-y-2 text-slate-600">
           <li>Convert to an improper fraction: Multiply the whole number (1) by the denominator (4) and add the numerator (3). Results in 7/4.</li>
           <li>Divide 7 by 4 to get 1.75.</li>
           <li>Multiply by 100 to get 175%.</li>
@@ -54,32 +55,43 @@ export const BLOG_CONTENT: Record<string, { title: string; content: React.ReactN
 
         <h3 className="text-xl font-bold text-[#1a1a2e]">The "1/8th Rule" and Repeating Decimals</h3>
         <p>High-volume mathematical queries often center on eighths. Memorizing the 1/8th Rule is a significant time-saver:</p>
-        <ul className="list-disc list-inside space-y-2 text-slate-600">
+        <ul className="list-disc list-outside pl-5 space-y-2 text-slate-600">
           <li>1/8 = 0.125 = 12.5%</li>
           <li>3/8 = 0.375 = 37.5%</li>
           <li>5/8 = 0.625 = 62.5%</li>
         </ul>
         <p>When dealing with repeating decimals like 1/3, the decimal equivalent is 0.333... To express this as a percentage in its simplest form, we typically write 33.33% or 33 1/3%. Understanding these "infinite" numbers is a core requirement of current standardized testing.</p>
 
-        <h3 className="text-xl font-bold text-[#1a1a2e]">Common Conversion Table</h3>
-        <ul className="list-disc list-inside space-y-1 text-slate-600">
-          <li>1/2 | 0.5 | 50%</li>
-          <li>1/3 | 0.3333 | 33.33%</li>
-          <li>1/4 | 0.25 | 25%</li>
-          <li>1/5 | 0.2 | 20%</li>
-          <li>1/6 | 0.1667 | 16.67%</li>
-          <li>1/8 | 0.125 | 12.5%</li>
-          <li>1/10 | 0.1 | 10%</li>
-          <li>1/12 | 0.0833 | 8.33%</li>
-        </ul>
+        <h3 className="text-xl font-bold text-[#1a1a2e]">Master Conversion Table (1/2 to 1/12)</h3>
+        <div className="overflow-x-auto my-8">
+          <table className="w-full border-collapse border border-slate-200 rounded-xl overflow-hidden">
+            <thead>
+              <tr className="bg-slate-50 text-left">
+                <th className="border border-slate-200 p-4 text-[#6c63ff] font-bold">Fraction</th>
+                <th className="border border-slate-200 p-4 text-slate-700">Decimal</th>
+                <th className="border border-slate-200 p-4 text-[#6c63ff] font-bold">Percent</th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-600">
+              <tr><td className="border border-slate-200 p-4 font-mono">1/2</td><td className="border border-slate-200 p-4">0.5</td><td className="border border-slate-200 p-4 font-bold">50%</td></tr>
+              <tr><td className="border border-slate-200 p-4 font-mono">1/3</td><td className="border border-slate-200 p-4">0.3333</td><td className="border border-slate-200 p-4 font-bold">33.33%</td></tr>
+              <tr><td className="border border-slate-200 p-4 font-mono">1/4</td><td className="border border-slate-200 p-4">0.25</td><td className="border border-slate-200 p-4 font-bold">25%</td></tr>
+              <tr><td className="border border-slate-200 p-4 font-mono">1/5</td><td className="border border-slate-200 p-4">0.2</td><td className="border border-slate-200 p-4 font-bold">20%</td></tr>
+              <tr><td className="border border-slate-200 p-4 font-mono">1/6</td><td className="border border-slate-200 p-4">0.1667</td><td className="border border-slate-200 p-4 font-bold">16.67%</td></tr>
+              <tr><td className="border border-slate-200 p-4 font-mono">1/8</td><td className="border border-slate-200 p-4">0.125</td><td className="border border-slate-200 p-4 font-bold">12.5%</td></tr>
+              <tr><td className="border border-slate-200 p-4 font-mono">1/10</td><td className="border border-slate-200 p-4">0.1</td><td className="border border-slate-200 p-4 font-bold">10%</td></tr>
+              <tr><td className="border border-slate-200 p-4 font-mono">1/12</td><td className="border border-slate-200 p-4">0.0833</td><td className="border border-slate-200 p-4 font-bold">8.33%</td></tr>
+            </tbody>
+          </table>
+        </div>
 
         <h3 className="text-xl font-bold text-[#1a1a2e]">Why Precision Matters in 2026</h3>
         <p>
           In the modern age, a fractional error of even 0.01% can have massive ramifications. Whether it is the calculation of tax liability, where we often use high-performance tools like a Capital Gains Tax Calculator, or scientific engineering, precision is the dividing line between success and failure.
         </p>
-        <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+        <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
           <p className="font-bold text-[#1a1a2e] mb-2">2026 Math Checkbox:</p>
-          <ul className="list-disc list-inside space-y-1 text-slate-600">
+          <ul className="list-disc list-outside pl-5 space-y-2 text-slate-600">
             <li>Visualized the ratio before dividing</li>
             <li>Scaled the denominator to 100 where possible</li>
             <li>Converted mixed numbers to improper fractions</li>
@@ -209,7 +221,7 @@ export const BLOG_CONTENT: Record<string, { title: string; content: React.ReactN
 
         <h3 className="text-xl font-bold text-[#1a1a2e]">The 3-Step Method for Converting Mixed Numbers</h3>
         <p><strong>Summary:</strong> To turn a mixed fraction into a percent, first convert it to an improper fraction, then divide the numerator by the denominator and multiply by 100.</p>
-        <ol className="list-decimal list-inside space-y-2 text-slate-600">
+        <ol className="list-decimal list-outside pl-5 space-y-2 text-slate-600">
           <li><strong>Convert to Improper:</strong> Multiply the whole number by the denominator and add the existing numerator. This gives you your new improper numerator.</li>
           <li><strong>Execute Long Division:</strong> Use the long division method to divide the new numerator by the denominator. This produces your decimal value.</li>
           <li><strong>Apply Base-100 Logic:</strong> Multiply the result by 100 and append the percent sign.</li>
