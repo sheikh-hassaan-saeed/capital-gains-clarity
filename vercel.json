@@ -23,6 +23,18 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/fraction-to-percentage-calculator",
+      "destination": "/tools/fraction-to-percentage-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/fraction-to-percentage-calculator/:path*",
+      "destination": "/tools/fraction-to-percentage-calculator/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/japanese-name-generator/assets/:path*",

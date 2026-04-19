@@ -3,6 +3,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 @layer base {
   :root {
     --background: 210 20% 98%;
@@ -11,19 +12,20 @@
     --card-foreground: 215 25% 15%;
     --popover: 0 0% 100%;
     --popover-foreground: 215 25% 15%;
-    --primary: 221 83% 53%;
+    /* Back to professional GREEN for Tax site */
+    --primary: 160 84% 39%;
     --primary-foreground: 0 0% 100%;
     --secondary: 215 20% 93%;
     --secondary-foreground: 215 25% 15%;
     --muted: 215 18% 93%;
     --muted-foreground: 215 12% 50%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 221 83% 30%;
+    --accent: 160 60% 94%;
+    --accent-foreground: 160 84% 25%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
     --border: 215 20% 88%;
     --input: 215 20% 88%;
-    --ring: 221 83% 53%;
+    --ring: 160 84% 39%;
     --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
@@ -42,6 +44,14 @@
     --info: 215 80% 55%;
   }
 
+  /* BLUE Theme for Math Tools */
+  .theme-math {
+    --primary: 221 83% 53%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 221 83% 30%;
+    --ring: 221 83% 53%;
+  }
+
   .dark {
     --background: 222 47% 6%;
     --foreground: 210 20% 92%;
@@ -49,34 +59,26 @@
     --card-foreground: 210 20% 92%;
     --popover: 220 40% 10%;
     --popover-foreground: 210 20% 92%;
-    --primary: 221 83% 53%;
+    --primary: 160 84% 39%;
     --primary-foreground: 0 0% 100%;
     --secondary: 220 30% 16%;
     --secondary-foreground: 210 20% 92%;
     --muted: 220 25% 16%;
     --muted-foreground: 215 15% 55%;
-    --accent: 221 40% 14%;
-    --accent-foreground: 221 83% 60%;
+    --accent: 160 40% 14%;
+    --accent-foreground: 160 84% 60%;
     --destructive: 0 62% 30%;
     --destructive-foreground: 210 20% 92%;
     --border: 220 25% 18%;
     --input: 220 25% 18%;
+    --ring: 160 84% 39%;
+  }
+
+  .dark .theme-math {
+    --primary: 221 83% 53%;
+    --accent: 221 40% 14%;
+    --accent-foreground: 221 83% 60%;
     --ring: 221 83% 53%;
-
-    --sidebar-background: 222 47% 6%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 160 84% 39%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 30% 14%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 220 25% 18%;
-    --sidebar-ring: 160 84% 39%;
-
-    --surface-elevated: 220 40% 10%;
-    --success: 160 84% 39%;
-    --success-foreground: 0 0% 100%;
-    --warning: 38 92% 50%;
-    --info: 215 80% 55%;
   }
 }
 

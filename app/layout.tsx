@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import ThemeWrapper from "./ThemeWrapper";
 
 const poppins = Poppins({ 
   subsets: ["latin"], 
@@ -37,13 +36,9 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <Providers>
-          <div className="flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1">
-              {children}
-            </main>
-            <Footer />
-          </div>
+          <ThemeWrapper>
+            {children}
+          </ThemeWrapper>
         </Providers>
       </body>
     </html>
