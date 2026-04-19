@@ -1,39 +1,36 @@
-import { Metadata } from 'next';
-import BlogPost from "@/views/BlogPost";
-import { blogPosts } from "@/lib/blogData";
 import { notFound } from "next/navigation";
+import { blogPosts as taxPosts } from "@/lib/blogData";
+import { constructMetadata } from "@/lib/seo";
+import BlogPost from "@/views/BlogPost";
 
-export async function generateMetadata({ params }): Promise<Metadata> {
-  const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
-  
-  if (!post) return { title: 'Post Not Found' };
-
-  return {
-    title: `${post.title} | NJ Capital Gains Clarity Blog`,
-    description: post.excerpt,
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: 'article',
-      publishedTime: post.date,
-    },
-  };
+interface BlogPageProps {
+  params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  return blogPosts.map((post) => ({
-    slug: post.slug,
-  }));
+export async function generateMetadata({ params }: BlogPageProps) {
+  const { slug } = await params;
+  const taxPost = taxPosts.find(p => p.slug === slug);
+  
+  if (!taxPost) return {};
+
+  return constructMetadata({
+    title: taxPost.title,
+    description: taxPost.excerpt,
+    path: `/blog/${slug}`,
+  });
 }
 
-export default async function Page({ params }) {
+export default async function BlogPage({ params }: BlogPageProps) {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
-  
-  if (!post) {
+  const taxPost = taxPosts.find(p => p.slug === slug);
+
+  if (!taxPost) {
     notFound();
   }
 
-  return <BlogPost post={post} />;
+  return <BlogPost post={taxPost} />;
+}
+
+export async function generateStaticParams() {
+  return taxPosts.map(p => ({ slug: p.slug }));
 }

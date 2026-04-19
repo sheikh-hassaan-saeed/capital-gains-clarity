@@ -74,13 +74,13 @@ export default function CalculatorForm({ purchasePrice, salePrice, sellingFees, 
         </div>
         <div className="space-y-1.5">
           <label className="text-sm font-medium text-muted-foreground whitespace-nowrap">Asset Class</label>
-          <div className="flex rounded-lg border border-input p-1 bg-muted/50 h-[42px]">
+          <div className="flex rounded-lg border border-input p-1 bg-muted/50 min-h-[42px] h-fit">
             {['Stocks & Crypto', 'Real Estate'].map(ac => (
               <button
                 key={ac}
                 type="button"
                 onClick={() => onUpdate('assetClass', ac)}
-                className={`flex-1 rounded-md px-2 text-xs sm:text-sm font-medium transition-colors ${assetClass === ac ? 'bg-background shadow text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+                className={`flex-1 rounded-md px-1.5 py-1 text-xs sm:text-sm font-medium transition-colors ${assetClass === ac ? 'bg-background shadow text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
               >
                 {ac}
               </button>

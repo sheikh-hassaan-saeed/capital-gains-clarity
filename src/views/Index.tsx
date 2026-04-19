@@ -5,6 +5,7 @@ import ArticleSection from '@/components/ArticleSection';
 import CTABanner from '@/components/CTABanner';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import ToolsGrid from '@/components/tools/ToolsGrid';
 import { calculateTax, type FilingStatus } from '@/lib/taxCalculator';
 
 export default function Index() {
@@ -31,12 +32,7 @@ export default function Index() {
   }, [fields]);
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <div id="home" className="absolute top-0"></div>
-      <Header />
-
-      {/* Calculato */}
+    <div className="bg-background">
       <main className="mx-auto max-w-5xl px-4 py-10">
 
         {/* Dynamic SEO Block top */}
@@ -62,8 +58,8 @@ export default function Index() {
       </main>
 
       <ArticleSection />
+      <ToolsGrid />
       <CTABanner />
-      <Footer />
     </div>
   );
 }

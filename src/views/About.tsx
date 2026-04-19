@@ -1,35 +1,40 @@
-import Footer from '@/components/Footer';
-import Link from 'next/link';
-import { Calculator } from 'lucide-react';
+"use client";
+
+import { usePathname } from 'next/navigation';
 
 export default function About() {
-  return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <header className="border-b border-border bg-card">
-        <div className="mx-auto flex max-w-5xl items-center px-4 py-5">
-          <Link href="/" className="flex items-center gap-3 hover:opacity-90">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-              <Calculator size={18} className="text-primary-foreground" aria-hidden="true" />
-            </div>
-            <h1 className="text-lg font-bold text-foreground">Capital Gains Clarity</h1>
-          </Link>
-        </div>
-      </header>
+  const pathname = usePathname();
+  const isFraction = pathname?.includes("fraction");
 
-      <main className="flex-1 mx-auto max-w-3xl w-full px-4 py-16">
-        <h1 className="text-3xl font-bold text-foreground mb-8">About Capital Gains Clarity</h1>
-
-        <div className="space-y-6 text-sm leading-relaxed text-muted-foreground">
-          <p className="text-base font-medium text-foreground">
-            Capital Gains Clarity's mission is to provide transparent, easy-to-use tax estimation tools for investors. We built this platform to demystify state and federal capital gains so you can plan your financial future with confidence.
-          </p>
-          <p>
-            Whether you're selling stocks, cryptocurrencies, or real estate assets, knowing your estimated tax burden accurately allows you to reinvest smarter. Designed with clarity and simplicity in mind, our tools rely on up-to-date IRS and specific state legislative tax brackets.
-          </p>
-        </div>
-      </main>
-
-      <Footer />
+  const fractionAbout = (
+    <div className="space-y-6 text-sm leading-relaxed text-slate-600">
+      <p>
+        Utilitymania’s mission is to provide transparent, easy-to-use mathematical conversion tools for students and professionals.
+      </p>
+      <p>
+        We built this platform to demystify complex calculations like fraction to percentage conversions so you can solve problems and plan your academic or professional projects with confidence.
+      </p>
+      <p>
+        Whether you're calculating grades, analyzing data sets, or working through engineering ratios, knowing your conversion results accurately allows you to work smarter. Designed with clarity and simplicity in mind, our tools rely on precision-engineered logic to handle everything from simple ratios to complex repeating decimals.
+      </p>
     </div>
+  );
+
+  const taxAbout = (
+    <div className="space-y-6 text-sm leading-relaxed text-slate-600">
+      <p>
+        Capital Gains Clarity was established to simplify the complex world of tax planning for New Jersey and US federal tax seasons.
+      </p>
+      <p>
+        Our tools are designed to help investors and homeowners estimate their potential tax liabilities with confidence, providing a clear path to financial planning.
+      </p>
+    </div>
+  );
+
+  return (
+    <main className="mx-auto max-w-3xl w-full px-4 py-16 text-left">
+      <h1 className="text-3xl font-bold text-[#1a1a2e] mb-8">About Us</h1>
+      {isFraction ? fractionAbout : taxAbout}
+    </main>
   );
 }
