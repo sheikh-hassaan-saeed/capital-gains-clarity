@@ -1,0 +1,84 @@
+{
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob: data: wss:;"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/fraction-to-percentage-calculator/assets/:path*",
+      "destination": "https://fraction-to-percentage-calculator.vercel.app/assets/:path*"
+    },
+    {
+      "source": "/fraction-to-percentage-calculator/sitemap.xml",
+      "destination": "https://fraction-to-percentage-calculator.vercel.app/sitemap.xml"
+    },
+    {
+      "source": "/fraction-to-percentage-calculator",
+      "destination": "https://fraction-to-percentage-calculator.vercel.app/"
+    },
+    {
+      "source": "/fraction-to-percentage-calculator/:path*",
+      "destination": "https://fraction-to-percentage-calculator.vercel.app/:path*"
+    },
+    {
+      "source": "/japanese-name-generator/assets/:path*",
+      "destination": "https://japanese-name-generator-one.vercel.app/assets/:path*"
+    },
+    {
+      "source": "/japanese-name-generator/sitemap.xml",
+      "destination": "https://japanese-name-generator-one.vercel.app/sitemap.xml"
+    },
+    {
+      "source": "/japanese-name-generator/favicon.ico",
+      "destination": "https://japanese-name-generator-one.vercel.app/favicon.ico"
+    },
+    {
+      "source": "/japanese-name-generator",
+      "destination": "https://japanese-name-generator-one.vercel.app/"
+    },
+    {
+      "source": "/japanese-name-generator/:path*",
+      "destination": "https://japanese-name-generator-one.vercel.app/:path*"
+    },
+    {
+      "source": "/chronological-age-calculator/favicon.ico",
+      "destination": "https://chronological-age-calculator-five.vercel.app/favicon.ico"
+    },
+    {
+      "source": "/chronological-age-calculator/assets/:path*",
+      "destination": "https://chronological-age-calculator-five.vercel.app/assets/:path*"
+    },
+    {
+      "source": "/chronological-age-calculator/sitemap.xml",
+      "destination": "https://chronological-age-calculator-five.vercel.app/sitemap.xml"
+    },
+    {
+      "source": "/chronological-age-calculator",
+      "destination": "https://chronological-age-calculator-five.vercel.app/"
+    },
+    {
+      "source": "/chronological-age-calculator/:path*",
+      "destination": "https://chronological-age-calculator-five.vercel.app/:path*"
+    }
+  ]
+}
