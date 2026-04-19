@@ -106,6 +106,30 @@
     line-height: 1.8;
   }
 
+  /* RESEARCH Theme for AMA Citation Generator */
+  .theme-research {
+    --background: 210 20% 98%;
+    --foreground: 215 25% 27%;
+    --primary: 221 64% 33%; /* Ink Blue #1E3A8A */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 16% 47%; /* Slate Gray #64748B */
+    --secondary-foreground: 0 0% 100%;
+    --accent: 221 64% 94%;
+    --accent-foreground: 221 64% 20%;
+    --muted: 215 20% 95%;
+    --muted-foreground: 215 16% 47%;
+    --border: 215 20% 90%;
+    --input: 215 20% 90%;
+    --ring: 221 64% 33%;
+    --radius: 1rem;
+  }
+
+  .theme-research .prose p, 
+  .theme-research .prose li,
+  .theme-research .prose span {
+    line-height: 1.7 !important;
+  }
+
   .theme-clinical .prose p, 
   .theme-clinical .prose li,
   .theme-clinical .prose span {

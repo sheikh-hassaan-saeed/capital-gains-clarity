@@ -25,6 +25,35 @@ export const TOOLS = [
     path: "/tools/crcl-calculator",
     description: "Professional medical calculator for Creatinine Clearance using the Cockcroft-Gault formula.",
   },
+  {
+    name: "AMA Citation Generator",
+    slug: "ama-citation-generator",
+    path: "/tools/ama-citation-generator",
+    description: "High-performance AMA 11th edition citation tool for journals, books, and medical research.",
+  },
+];
+
+export const AMA_BLOG_POSTS = [
+  {
+    title: "How to Cite AMA 11th Edition: The Ultimate Guide",
+    slug: "how-to-cite-ama-11th-edition",
+    path: "/tools/ama-citation-generator/blog/how-to-cite-ama-11th-edition",
+  },
+  {
+    title: "How to Cite a Website in AMA Style: A 2026 Step-by-Step Guide",
+    slug: "how-to-cite-a-website-ama",
+    path: "/tools/ama-citation-generator/blog/how-to-cite-a-website-ama",
+  },
+  {
+    title: "AMA Works Cited vs. Reference List: Which One Should You Use?",
+    slug: "ama-works-cited-vs-reference-list",
+    path: "/tools/ama-citation-generator/blog/ama-works-cited-vs-reference-list",
+  },
+  {
+    title: "5 Common AMA Citation Mistakes (And How to Fix Them)",
+    slug: "5-common-ama-citation-mistakes",
+    path: "/tools/ama-citation-generator/blog/5-common-ama-citation-mistakes",
+  },
 ];
 
 export const MATH_BLOG_POSTS = [
@@ -125,4 +154,4 @@ export const TAX_BLOG_POSTS = taxPosts.map(post => ({
   path: `/blog/${post.slug}`,
 }));
 
-export const ALL_BLOG_POSTS = [...MATH_BLOG_POSTS, ...JAPANESE_BLOG_POSTS, ...AGE_BLOG_POSTS, ...CRCL_BLOG_POSTS, ...TAX_BLOG_POSTS];
+export const ALL_BLOG_POSTS = [...MATH_BLOG_POSTS, ...JAPANESE_BLOG_POSTS, ...AGE_BLOG_POSTS, ...CRCL_BLOG_POSTS, ...AMA_BLOG_POSTS, ...TAX_BLOG_POSTS];

@@ -1,6 +1,6 @@
 "use client";
 
-import { Calculator, ChevronDown, Menu, Percent, BookOpen, Languages, Clock, Activity } from 'lucide-react';
+import { Calculator, ChevronDown, Menu, Percent, BookOpen, Languages, Clock, Activity, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -12,7 +12,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS, JAPANESE_BLOG_POSTS, AGE_BLOG_POSTS, CRCL_BLOG_POSTS } from '@/lib/config';
+import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS, JAPANESE_BLOG_POSTS, AGE_BLOG_POSTS, CRCL_BLOG_POSTS, AMA_BLOG_POSTS } from '@/lib/config';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -23,6 +23,7 @@ export default function Header() {
   const isJapaneseContext = pathname?.includes("japanese-name-generator");
   const isAgeContext = pathname?.includes("chronological-age-calculator");
   const isCrClContext = pathname?.includes("crcl-calculator");
+  const isAmaContext = pathname?.includes("ama-citation-generator");
 
   const getHeaderInfo = () => {
     if (isFractionContext) {
@@ -69,6 +70,17 @@ export default function Header() {
         blogRoot: "/tools/crcl-calculator/blog"
       };
     }
+    if (isAmaContext) {
+      return {
+        title: "AMA Citation Generator",
+        tagline: "Professional AMA 11th Style Formatting",
+        icon: <CheckCircle2 size={18} className="text-primary-foreground" aria-hidden="true" />,
+        homePath: "/tools/ama-citation-generator",
+        blogTitle: "Citation Manual",
+        blogs: AMA_BLOG_POSTS,
+        blogRoot: "/tools/ama-citation-generator/blog"
+      };
+    }
     return {
       title: "Capital Gains Clarity",
       tagline: "2024–2026 US Federal & NJ State Estimates",
@@ -83,7 +95,7 @@ export default function Header() {
   const headerInfo = getHeaderInfo();
 
   return (
-    <header className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : ""} border-b border-border bg-card sticky top-0 z-50`}>
+    <header className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmaContext ? "theme-research" : ""} border-b border-border bg-card sticky top-0 z-50`}>
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
         {/* Dynamic Logo Section */}
         <Link 

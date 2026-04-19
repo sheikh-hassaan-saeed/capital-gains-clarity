@@ -25,6 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/japanese-name-generator/disclaimer",
     "/tools/chronological-age-calculator",
     "/tools/chronological-age-calculator/blog",
+    "/tools/ama-citation-generator",
+    "/tools/ama-citation-generator/about",
+    "/tools/ama-citation-generator/contact",
+    "/tools/ama-citation-generator/privacy-policy",
+    "/tools/ama-citation-generator/terms-of-service",
+    "/tools/ama-citation-generator/disclaimer",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

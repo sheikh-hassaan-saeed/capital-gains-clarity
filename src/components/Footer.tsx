@@ -1,6 +1,6 @@
 "use client";
 
-import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS, JAPANESE_BLOG_POSTS, AGE_BLOG_POSTS, CRCL_BLOG_POSTS } from '@/lib/config';
+import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS, JAPANESE_BLOG_POSTS, AGE_BLOG_POSTS, CRCL_BLOG_POSTS, AMA_BLOG_POSTS } from '@/lib/config';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -21,12 +21,14 @@ export default function Footer() {
   const isJapaneseContext = pathname?.includes("japanese-name-generator");
   const isAgeContext = pathname?.includes("chronological-age-calculator");
   const isCrClContext = pathname?.includes("crcl-calculator");
+  const isAmaContext = pathname?.includes("ama-citation-generator");
 
   const legalPath = (path: string) => {
     if (isFractionContext) return `/tools/fraction-to-percentage-calculator${path}`;
     if (isJapaneseContext) return `/tools/japanese-name-generator${path}`;
     if (isAgeContext) return `/tools/chronological-age-calculator${path}`;
     if (isCrClContext) return `/tools/crcl-calculator${path}`;
+    if (isAmaContext) return `/tools/ama-citation-generator${path}`;
     return path;
   };
 
@@ -75,6 +77,17 @@ export default function Footer() {
         brand: "Utilitymania Clinical"
       };
     }
+    if (isAmaContext) {
+      return {
+        title: "Research Tools",
+        guides: "Citation Manual",
+        posts: AMA_BLOG_POSTS,
+        blogRoot: "/tools/ama-citation-generator/blog",
+        desc: "Utilitymania provides streamlined research tools for students and professionals. Our AMA 11th edition citation generator is built for clinical accuracy and speed.",
+        disclaimer: "Citation formatting is based on the AMA Manual of Style, 11th ed. Accuracy should be verified against official journal guidelines.",
+        brand: "Utilitymania Research"
+      };
+    }
     return {
       title: "Tax Tools",
       guides: "Tax Planning Guides",
@@ -89,11 +102,11 @@ export default function Footer() {
   const config = footerConfig();
 
   return (
-    <footer className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : ""} mt-auto border-t border-border bg-card py-16`}>
+    <footer className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmaContext ? "theme-research" : ""} mt-auto border-t border-border bg-card py-16`}>
       <div className="mx-auto max-w-5xl px-4 flex flex-col items-center">
         
         {/* Only show Tax SEO Sections if on main site */}
-        {!isFractionContext && !isJapaneseContext && !isAgeContext && !isCrClContext && (
+        {!isFractionContext && !isJapaneseContext && !isAgeContext && !isCrClContext && !isAmaContext && (
           <div className="w-full max-w-4xl grid grid-cols-1 sm:grid-cols-3 gap-8 text-left mb-10 pb-10 border-b border-border/50">
             <div className="space-y-3">
               <h3 className="font-medium text-foreground text-sm">US Capital Gains Tax Calculator</h3>
