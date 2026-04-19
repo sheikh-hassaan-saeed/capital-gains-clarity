@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   reactStrictMode: true,
   images: {
     unoptimized: true,
@@ -11,6 +10,11 @@ const nextConfig: NextConfig = {
       {
         source: '/fraction-to-percentage-calculator',
         destination: '/tools/fraction-to-percentage-calculator',
+        permanent: true,
+      },
+      {
+        source: '/fraction-to-percentage-calculator/:path*',
+        destination: '/tools/fraction-to-percentage-calculator/:path*',
         permanent: true,
       },
     ];
