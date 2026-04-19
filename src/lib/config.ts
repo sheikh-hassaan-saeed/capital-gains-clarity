@@ -13,6 +13,12 @@ export const TOOLS = [
     path: "/tools/japanese-name-generator",
     description: "Discover authentic Japanese names with meanings, kanji, and pronunciation guides.",
   },
+  {
+    name: "Chronological Age Calculator",
+    slug: "chronological-age-calculator",
+    path: "/tools/chronological-age-calculator",
+    description: "Calculate your exact age in years, months, and days with clinical precision.",
+  },
 ];
 
 export const MATH_BLOG_POSTS = [
@@ -61,10 +67,33 @@ export const JAPANESE_BLOG_POSTS = [
   },
 ];
 
+export const AGE_BLOG_POSTS = [
+  {
+    title: "How to Calculate Chronological Age for Standardized Testing",
+    slug: "how-to-calculate-chronological-age-for-testing",
+    path: "/tools/chronological-age-calculator/blog/how-to-calculate-chronological-age-for-testing",
+  },
+  {
+    title: "Corrected Age: Guide for Parents of Premature Babies",
+    slug: "corrected-age-for-premature-babies",
+    path: "/tools/chronological-age-calculator/blog/corrected-age-for-premature-babies",
+  },
+  {
+    title: "Chronological vs. Biological Age: The Birthday Truth",
+    slug: "biological-vs-chronological-age",
+    path: "/tools/chronological-age-calculator/blog/biological-vs-chronological-age",
+  },
+  {
+    title: "Beyond the Birthday: Life in Days, Weeks, and Seconds",
+    slug: "age-in-days-weeks-seconds",
+    path: "/tools/chronological-age-calculator/blog/age-in-days-weeks-seconds",
+  },
+];
+
 export const TAX_BLOG_POSTS = taxPosts.map(post => ({
   title: post.title,
   slug: post.slug,
   path: `/blog/${post.slug}`,
 }));
 
-export const ALL_BLOG_POSTS = [...MATH_BLOG_POSTS, ...JAPANESE_BLOG_POSTS, ...TAX_BLOG_POSTS];
+export const ALL_BLOG_POSTS = [...MATH_BLOG_POSTS, ...JAPANESE_BLOG_POSTS, ...AGE_BLOG_POSTS, ...TAX_BLOG_POSTS];

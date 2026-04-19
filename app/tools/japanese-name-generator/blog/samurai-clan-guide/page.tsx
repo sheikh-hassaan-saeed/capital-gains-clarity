@@ -61,7 +61,7 @@ const SamuraiClanGuide = () => {
             </p>
           </header>
 
-          <div className="prose prose-zinc dark:prose-invert max-w-none space-y-12 text-muted-foreground leading-relaxed">
+          <div className="prose prose-zinc max-w-none space-y-16 text-slate-600 leading-relaxed font-medium">
             <section>
               <p>
                 Whether you are a writer building a character or a history enthusiast, understanding these legendary bloodlines is essential. Here is the ultimate guide to the most powerful samurai clans and their historical significance.

@@ -1,6 +1,6 @@
 "use client";
 
-import { Calculator, ChevronDown, Menu, Percent, BookOpen, Languages } from 'lucide-react';
+import { Calculator, ChevronDown, Menu, Percent, BookOpen, Languages, Clock } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -12,7 +12,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS, JAPANESE_BLOG_POSTS } from '@/lib/config';
+import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS, JAPANESE_BLOG_POSTS, AGE_BLOG_POSTS } from '@/lib/config';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -21,6 +21,7 @@ export default function Header() {
   // Detect tool context
   const isFractionContext = pathname?.includes("fraction-to-percentage-calculator");
   const isJapaneseContext = pathname?.includes("japanese-name-generator");
+  const isAgeContext = pathname?.includes("chronological-age-calculator");
 
   const getHeaderInfo = () => {
     if (isFractionContext) {
@@ -45,6 +46,17 @@ export default function Header() {
         blogRoot: "/tools/japanese-name-generator/blog"
       };
     }
+    if (isAgeContext) {
+      return {
+        title: "Age Calculator",
+        tagline: "Clinical Precision & Real-time Ticking",
+        icon: <Calculator size={18} className="text-primary-foreground" aria-hidden="true" />,
+        homePath: "/tools/chronological-age-calculator",
+        blogTitle: "Age Insights",
+        blogs: AGE_BLOG_POSTS,
+        blogRoot: "/tools/chronological-age-calculator/blog"
+      };
+    }
     return {
       title: "Capital Gains Clarity",
       tagline: "2024–2026 US Federal & NJ State Estimates",
@@ -59,7 +71,7 @@ export default function Header() {
   const headerInfo = getHeaderInfo();
 
   return (
-    <header className="border-b border-border bg-card sticky top-0 z-50">
+    <header className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : ""} border-b border-border bg-card sticky top-0 z-50`}>
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
         {/* Dynamic Logo Section */}
         <Link 
@@ -80,8 +92,8 @@ export default function Header() {
         </Link>
         
         <nav className="hidden md:flex items-center gap-2 text-sm font-semibold">
-          <Link href={headerInfo.homePath} className={pathname === headerInfo.homePath ? "text-primary px-3 py-2" : "text-muted-foreground hover:text-foreground transition-colors px-3 py-2"}>
-            {isFractionContext || isJapaneseContext ? "Tool" : "Home"}
+          <Link href={headerInfo.homePath} className={pathname === headerInfo.homePath ? "text-primary px-3 py-2" : "text-muted-foreground hover:text-primary transition-colors px-3 py-2"}>
+            {isFractionContext || isJapaneseContext || isAgeContext ? "Tool" : "Home"}
           </Link>
 
           <DropdownMenu modal={false}>
@@ -90,7 +102,7 @@ export default function Header() {
                 Explore Tools <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-64">
+            <DropdownMenuContent align="end" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : ""} w-64`}>
               <DropdownMenuItem asChild>
                 <Link href="/" className="flex items-center gap-3 py-2 cursor-pointer transition-colors font-medium">
                   <Calculator size={16} className="text-primary" /> Capital Gains Tax 2026
@@ -99,7 +111,9 @@ export default function Header() {
               {TOOLS.map((tool) => (
                 <DropdownMenuItem key={tool.slug} asChild>
                   <Link href={tool.path} className="flex items-center gap-3 py-2 cursor-pointer transition-colors font-medium">
-                    {tool.slug.includes('japanese') ? <Languages size={16} className="text-primary" /> : <Percent size={16} className="text-primary" />}
+                    {tool.slug.includes('japanese') ? <Languages size={16} className="text-primary" /> : 
+                     tool.slug.includes('chronological-age') ? <Clock size={16} className="text-primary" /> :
+                     <Percent size={16} className="text-primary" />}
                     {tool.name}
                   </Link>
                 </DropdownMenuItem>
@@ -113,7 +127,7 @@ export default function Header() {
                 {headerInfo.blogTitle} <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-80 overflow-y-auto max-h-[70vh]">
+            <DropdownMenuContent align="end" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : ""} w-80 overflow-y-auto max-h-[70vh]`}>
               {headerInfo.blogs.map((post) => (
                 <DropdownMenuItem key={post.slug} asChild>
                   <Link href={post.path} className="flex items-center gap-3 py-2 cursor-pointer transition-colors font-medium whitespace-normal text-left">
@@ -140,25 +154,27 @@ export default function Header() {
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] overflow-y-auto">
+            <SheetContent side="right" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : ""} w-[300px] overflow-y-auto`}>
               <nav className="flex flex-col gap-6 mt-8 text-left">
                 <Link 
                   href={headerInfo.homePath} 
                   onClick={() => setOpen(false)}
                   className={`text-lg font-bold ${pathname === headerInfo.homePath ? "text-primary" : "text-foreground"}`}
                 >
-                  {isJapaneseContext || isFractionContext ? "Tool Home" : "Home"}
+                  {isJapaneseContext || isFractionContext || isAgeContext ? "Tool Home" : "Home"}
                 </Link>
 
                 <div className="space-y-4 text-left">
                   <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Tools Directory</p>
                   <div className="flex flex-col gap-2">
-                    <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-3 text-sm font-medium p-2 rounded-md hover:bg-slate-100">
+                    <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-3 text-sm font-medium p-2 rounded-md hover:bg-secondary transition-colors">
                       <Calculator size={16} className="text-primary" /> Capital Gains Tax
                     </Link>
                     {TOOLS.map((tool) => (
-                      <Link key={tool.slug} href={tool.path} onClick={() => setOpen(false)} className="flex items-center gap-3 text-sm font-medium p-2 rounded-md hover:bg-slate-100">
-                        {tool.slug.includes('japanese') ? <Languages size={16} className="text-primary" /> : <Percent size={16} className="text-primary" />}
+                      <Link key={tool.slug} href={tool.path} onClick={() => setOpen(false)} className="flex items-center gap-3 text-sm font-medium p-2 rounded-md hover:bg-secondary transition-colors">
+                        {tool.slug.includes('japanese') ? <Languages size={16} className="text-primary" /> : 
+                         tool.slug.includes('chronological-age') ? <Clock size={16} className="text-primary" /> :
+                         <Percent size={16} className="text-primary" />}
                         {tool.name}
                       </Link>
                     ))}
@@ -171,7 +187,7 @@ export default function Header() {
                   </p>
                   <div className="flex flex-col gap-2">
                     {headerInfo.blogs.map((post) => (
-                      <Link key={post.slug} href={post.path} onClick={() => setOpen(false)} className="flex items-center gap-3 text-sm font-medium p-2 rounded-md hover:bg-slate-100 text-left">
+                      <Link key={post.slug} href={post.path} onClick={() => setOpen(false)} className="flex items-center gap-3 text-sm font-medium p-2 rounded-md hover:bg-secondary transition-colors text-left">
                         <BookOpen size={16} className="text-primary" /> {post.title}
                       </Link>
                     ))}

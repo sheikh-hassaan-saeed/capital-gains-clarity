@@ -37,8 +37,8 @@ const GirlNamesMeanings = () => {
       <main className="container mx-auto max-w-4xl px-4 pt-12 md:pt-20">
         <div className="mb-10">
           <NextLink href="/tools/japanese-name-generator/blog">
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               className="group bg-secondary/80 text-primary border-primary/10 hover:bg-secondary hover:border-primary/40 px-6 rounded-full transition-all"
             >
               <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" />
@@ -61,7 +61,7 @@ const GirlNamesMeanings = () => {
             </p>
           </header>
 
-          <div className="prose prose-zinc dark:prose-invert max-w-none space-y-12 text-muted-foreground leading-relaxed">
+          <div className="prose prose-zinc max-w-none space-y-12 text-slate-600 leading-relaxed font-medium">
             <section>
               <p>
                 In this comprehensive guide, we've compiled over 100 authentic Japanese girl names, categorized by their modern popularity, nature roots, and mysterious "dark" aesthetics to help you find the perfect name for your child, character, or social handle.
@@ -238,7 +238,7 @@ const GirlNamesMeanings = () => {
                 When searching for the perfect name, always look at the characters. For example, Akari can be written as 明里 (Bright Village) or 朱里 (Red Plum). Our generator allows you to see these variations instantly.
               </p>
               <div className="mt-8 flex justify-center">
-               <NextLink href="/tools/japanese-name-generator" className="w-full sm:w-auto">
+                <NextLink href="/tools/japanese-name-generator" className="w-full sm:w-auto">
                   <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-6 md:px-8 rounded-full shadow-elegant w-full sm:w-auto h-auto py-3 md:py-4 text-sm md:text-base whitespace-normal font-bold">
                     Explore AI Japanese Name Generator
                   </Button>

@@ -66,6 +66,28 @@
     --radius: 1rem;
   }
 
+  /* AGE Theme for Chronological Age Calculator */
+  .theme-age {
+    --background: 220 33% 98%;
+    --foreground: 222 47% 11%;
+    --primary: 262 80% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 262 30% 98%;
+    --secondary-foreground: 262 60% 20%;
+    --accent: 262 80% 96%;
+    --accent-foreground: 262 80% 40%;
+    --muted: 220 20% 94%;
+    --muted-foreground: 220 10% 46%;
+    --border: 220 20% 88%;
+    --input: 220 20% 94%;
+    --ring: 252 85% 60%;
+    --radius: 1.25rem;
+    
+    --primary-glow: 270 90% 70%;
+    --glass-bg: 0 0% 100% / 0.6;
+    --glass-border: 240 30% 60% / 0.18;
+  }
+
   .dark {
     --background: 222 47% 6%;
     --foreground: 210 20% 92%;
@@ -106,6 +128,65 @@
   html {
     scroll-behavior: smooth;
   }
+
+  /* Aura Decorative Noise */
+  .theme-age::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    mix-blend-mode: multiply;
+  }
+}
+
+@layer components {
+  .theme-age .glass {
+    background: hsla(var(--glass-bg));
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid hsla(var(--glass-border));
+    box-shadow: 0 8px 32px hsl(240 30% 60% / 0.12);
+  }
+
+  .theme-age .glass-strong {
+    background: hsla(0 0% 100% / 0.75);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid hsla(var(--glass-border));
+    box-shadow: 0 8px 32px hsl(240 30% 60% / 0.12);
+  }
+
+  .theme-age .glow-input:focus-within {
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.6),
+                0 0 30px hsl(var(--primary) / 0.25),
+                0 0 60px hsl(var(--accent) / 0.15);
+    border-color: hsl(var(--primary) / 0.7);
+  }
+
+  .theme-age .hero-card {
+    position: relative;
+    background: linear-gradient(135deg,
+      hsl(252 95% 98%) 0%,
+      hsl(220 100% 99%) 40%,
+      hsl(290 90% 98%) 100%);
+    border: 1px solid hsl(var(--border) / 0.5);
+    box-shadow: 0 30px 80px -20px hsl(252 85% 60% / 0.35);
+    overflow: hidden;
+  }
+
+  .theme-age .hero-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 10%, hsl(252 95% 70% / 0.15), transparent 45%),
+      radial-gradient(circle at 80% 90%, hsl(180 85% 60% / 0.12), transparent 45%),
+      radial-gradient(circle at 90% 20%, hsl(290 90% 75% / 0.12), transparent 40%);
+    pointer-events: none;
+  }
 }
 
 @layer utilities {
@@ -121,4 +202,46 @@
   .font-jp {
     font-family: 'Noto Serif JP', serif;
   }
+
+  /* Age Calculator Specifics */
+  .text-primary-glow {
+    background: linear-gradient(135deg, hsl(262 80% 60%), hsl(280 70% 65%) 50%, hsl(262 80% 75%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  @keyframes tick {
+    0% { transform: translateY(10%); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes scale-in {
+    0% { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes moveVertical {
+    0% { top: 0; }
+    100% { top: 100%; }
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+  }
+
+  .animate-tick { animation: tick 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  .animate-scale-in { animation: scale-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 }

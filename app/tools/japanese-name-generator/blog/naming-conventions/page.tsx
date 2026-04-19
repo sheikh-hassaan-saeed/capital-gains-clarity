@@ -35,8 +35,8 @@ const NamingConventions = () => {
       <main className="container mx-auto max-w-4xl px-4 pt-12 md:pt-20">
         <div className="mb-10 text-left">
           <NextLink href="/tools/japanese-name-generator/blog">
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               className="group bg-secondary/80 text-primary border-primary/10 hover:bg-secondary hover:border-primary/40 px-6 rounded-full transition-all"
             >
               <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" />
@@ -59,7 +59,7 @@ const NamingConventions = () => {
             </p>
           </header>
 
-          <div className="prose prose-zinc dark:prose-invert max-w-none space-y-12 text-muted-foreground leading-relaxed">
+          <div className="prose prose-zinc max-w-none space-y-12 text-slate-600 leading-relaxed font-medium">
             <section>
               <p>
                 Japanese naming customs are deeply rooted in history and social hierarchy. In this guide, we break down the technical side of Japanese names so you can navigate social situations or character creation like a pro.

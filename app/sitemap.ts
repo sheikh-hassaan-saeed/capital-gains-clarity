@@ -23,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/japanese-name-generator/privacy-policy",
     "/tools/japanese-name-generator/terms-of-service",
     "/tools/japanese-name-generator/disclaimer",
+    "/tools/chronological-age-calculator",
+    "/tools/chronological-age-calculator/blog",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

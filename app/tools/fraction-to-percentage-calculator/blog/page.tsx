@@ -7,7 +7,7 @@ export default function FractionBlog() {
     <div className="mx-auto max-w-5xl w-full px-4 py-16">
       <div className="mb-12 text-left">
         <div className="text-sm font-bold uppercase tracking-widest text-[#6c63ff] mb-2">Expert Math Resources</div>
-        <h1 className="text-4xl font-bold text-[#1a1a2e] mb-4">Fraction & Percentage Guides</h1>
+        <h1 className="text-4xl font-bold text-[#1a1a2e] mb-4 leading-[1.2] font-sans">Fraction & Percentage Guides</h1>
         <p className="text-lg text-slate-600">
           Master mathematical conversions with our step-by-step guides, cheat sheets, and real-world examples.
         </p>

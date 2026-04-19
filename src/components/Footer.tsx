@@ -1,6 +1,6 @@
 "use client";
 
-import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS, JAPANESE_BLOG_POSTS } from '@/lib/config';
+import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS, JAPANESE_BLOG_POSTS, AGE_BLOG_POSTS } from '@/lib/config';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -8,10 +8,12 @@ export default function Footer() {
   const pathname = usePathname();
   const isFractionContext = pathname?.includes("fraction-to-percentage-calculator");
   const isJapaneseContext = pathname?.includes("japanese-name-generator");
+  const isAgeContext = pathname?.includes("chronological-age-calculator");
 
   const legalPath = (path: string) => {
     if (isFractionContext) return `/tools/fraction-to-percentage-calculator${path}`;
     if (isJapaneseContext) return `/tools/japanese-name-generator${path}`;
+    if (isAgeContext) return `/tools/chronological-age-calculator${path}`;
     return path;
   };
 
@@ -38,6 +40,17 @@ export default function Footer() {
         brand: "Utilitymania"
       };
     }
+    if (isAgeContext) {
+      return {
+        title: "Precision Tools",
+        guides: "Age Insights",
+        posts: AGE_BLOG_POSTS,
+        blogRoot: "/tools/chronological-age-calculator/blog",
+        desc: "Utilitymania provides high-precision clinical tools, including a world-class chronological age calculator with real-time ticking metrics.",
+        disclaimer: "Age calculations follow high-precision Gregorian algorithms. Professional modes for SLP and Pediatrics should be verified against local guidelines.",
+        brand: "Utilitymania"
+      };
+    }
     return {
       title: "Tax Tools",
       guides: "Tax Planning Guides",
@@ -52,11 +65,11 @@ export default function Footer() {
   const config = footerConfig();
 
   return (
-    <footer className="mt-auto border-t border-border bg-card py-16">
+    <footer className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : ""} mt-auto border-t border-border bg-card py-16`}>
       <div className="mx-auto max-w-5xl px-4 flex flex-col items-center">
         
         {/* Only show Tax SEO Sections if on main site */}
-        {!isFractionContext && !isJapaneseContext && (
+        {!isFractionContext && !isJapaneseContext && !isAgeContext && (
           <div className="w-full max-w-4xl grid grid-cols-1 sm:grid-cols-3 gap-8 text-left mb-10 pb-10 border-b border-border/50">
             <div className="space-y-3">
               <h3 className="font-semibold text-foreground text-sm">US Capital Gains Tax Calculator</h3>

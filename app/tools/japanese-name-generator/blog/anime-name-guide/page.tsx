@@ -69,7 +69,7 @@ const AnimeNameGuide = () => {
             </p>
           </header>
 
-          <div className="prose prose-zinc dark:prose-invert max-w-none space-y-16 text-muted-foreground leading-relaxed">
+          <div className="prose prose-zinc max-w-none space-y-16 text-slate-600 leading-relaxed font-medium">
             <section>
               <p>
                 Whether it's Goku (Aware of Emptiness) or Tanjiro (High-valued second son), a name carries weight. To help you build your next Original Character (OC) or find a unique handle, we’ve compiled the largest 2026 database of anime names, meanings, and Kanji.

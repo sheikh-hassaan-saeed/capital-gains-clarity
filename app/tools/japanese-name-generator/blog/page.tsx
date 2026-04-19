@@ -33,10 +33,10 @@ export default function JapaneseBlogIndex() {
         {JAPANESE_BLOG_POSTS.map((post) => {
           const content = JAPANESE_BLOG_CONTENT[post.slug];
           const Icon = blogIcons[post.slug as keyof typeof blogIcons] || Book;
-          
+
           return (
-            <Link 
-              key={post.slug} 
+            <Link
+              key={post.slug}
               href={post.path}
               className="group relative flex flex-col p-8 md:p-12 rounded-[2.5rem] border border-slate-100 bg-white shadow-sm hover:shadow-soft hover:-translate-y-1 transition-all duration-300"
             >
@@ -46,17 +46,17 @@ export default function JapaneseBlogIndex() {
                 </div>
                 <span className="text-xs font-bold uppercase tracking-widest text-slate-300">2026 Guide</span>
               </div>
-              
+
               <h2 className="text-2xl font-bold text-[#1a1a2e] mb-4 group-hover:text-primary transition-colors leading-tight">
                 {post.title}
               </h2>
-              
+
               <p className="text-slate-500 leading-relaxed mb-8 flex-1">
                 {content?.excerpt || "Deep dive into Japanese naming traditions and character meanings."}
               </p>
-              
+
               <div className="pt-6 border-t border-slate-50 flex items-center text-primary font-bold text-sm tracking-wide">
-                Read Full Guide 
+                Read Full Guide
                 <ArrowRight className="ml-2 h-4 w-4 transform group-hover:translate-x-2 transition-transform" />
               </div>
             </Link>
@@ -67,7 +67,7 @@ export default function JapaneseBlogIndex() {
       <footer className="mt-32 text-center p-12 rounded-[3rem] border border-primary/10 bg-gradient-sakura">
         <h3 className="text-2xl font-bold text-primary mb-4 italic">Looking for specific results?</h3>
         <p className="text-slate-600 mb-8 max-w-md mx-auto italic">Use our high-precision generator to find names with authentic Kanji instantly.</p>
-        <Link 
+        <Link
           href="/tools/japanese-name-generator"
           className="px-12 py-5 rounded-full bg-primary text-white font-bold text-lg hover:bg-primary/90 shadow-xl shadow-primary/20 inline-block active:scale-95 transition-all"
         >
