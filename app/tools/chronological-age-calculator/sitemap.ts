@@ -8,11 +8,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const toolPages = [
     "/tools/chronological-age-calculator",
     "/tools/chronological-age-calculator/blog",
+    "/tools/chronological-age-calculator/about",
+    "/tools/chronological-age-calculator/contact",
+    "/tools/chronological-age-calculator/privacy-policy",
+    "/tools/chronological-age-calculator/terms-of-service",
+    "/tools/chronological-age-calculator/disclaimer",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: route === "/tools/chronological-age-calculator" ? 1.0 : 0.8,
+    priority: route === "/tools/chronological-age-calculator" ? 1.0 : 0.7,
   }));
 
   // Age Blog Posts
