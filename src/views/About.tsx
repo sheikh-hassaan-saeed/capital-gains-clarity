@@ -18,7 +18,7 @@ export default function About() {
 
       <main className="flex-1 mx-auto max-w-3xl w-full px-4 py-16">
         <h1 className="text-3xl font-bold text-foreground mb-8">About Capital Gains Clarity</h1>
-        
+
         <div className="space-y-6 text-sm leading-relaxed text-muted-foreground">
           <p className="text-base font-medium text-foreground">
             Capital Gains Clarity's mission is to provide transparent, easy-to-use tax estimation tools for investors. We built this platform to demystify state and federal capital gains so you can plan your financial future with confidence.
