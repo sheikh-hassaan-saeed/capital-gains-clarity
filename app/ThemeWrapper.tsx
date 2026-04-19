@@ -8,25 +8,25 @@ import { useEffect } from "react";
 export default function ThemeWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   
-  const isFractionContext = pathname?.includes("fraction-to-percentage-calculator") || 
-                           pathname?.includes("fraction-math") || 
-                           pathname?.includes("percentages-in-daily-life") || 
-                           pathname?.includes("mixed-fractions") || 
-                           pathname?.includes("conversion-cheat-sheet");
+  const isFractionContext = pathname?.includes("fraction-to-percentage-calculator");
+  const isJapaneseContext = pathname?.includes("japanese-name-generator");
 
   // Apply theme class to body to ensure Portals (Dropdowns, Sheets) inherit colors
   useEffect(() => {
+    // Reset all context classes first
+    document.body.classList.remove("theme-math", "theme-jp");
+
     if (isFractionContext) {
       document.body.classList.add("theme-math");
-    } else {
-      document.body.classList.remove("theme-math");
+    } else if (isJapaneseContext) {
+      document.body.classList.add("theme-jp");
     }
-  }, [isFractionContext]);
+  }, [isFractionContext, isJapaneseContext]);
 
   return (
-    <div className={`flex min-h-screen flex-col ${isFractionContext ? "theme-math" : ""}`}>
+    <div className={`flex min-h-screen flex-col ${isFractionContext ? "theme-math" : isJapaneseContext ? "theme-jp" : ""}`}>
       <Header />
-      <main className="flex-1">
+      <main className="flex-1 text-left">
         {children}
       </main>
       <Footer />

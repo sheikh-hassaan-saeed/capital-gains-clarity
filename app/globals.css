@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&family=Noto+Serif+JP:wght@400;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -52,6 +52,20 @@
     --ring: 221 83% 53%;
   }
 
+  /* ZEN Theme for Japanese Name Generator */
+  .theme-jp {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 20%;
+    --primary: 348 100% 37%; /* Imperial Red #BC002D */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 348 100% 86%; /* Sakura Pink #FFB7C5 */
+    --secondary-foreground: 0 0% 20%;
+    --accent: 348 100% 86%;
+    --accent-foreground: 0 0% 20%;
+    --ring: 348 100% 37%;
+    --radius: 1rem;
+  }
+
   .dark {
     --background: 222 47% 6%;
     --foreground: 210 20% 92%;
@@ -97,5 +111,14 @@
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-emerald-400;
+  }
+  .bg-gradient-zen { 
+    background: linear-gradient(180deg, hsl(0 0% 100%), hsl(30 20% 97%)); 
+  }
+  .bg-gradient-sakura { 
+    background: linear-gradient(135deg, hsl(348 100% 98%), hsl(348 100% 94%)); 
+  }
+  .font-jp {
+    font-family: 'Noto Serif JP', serif;
   }
 }

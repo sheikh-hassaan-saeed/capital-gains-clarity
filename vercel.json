@@ -25,6 +25,16 @@
   ],
   "redirects": [
     {
+      "source": "/japanese-name-generator",
+      "destination": "/tools/japanese-name-generator",
+      "permanent": true
+    },
+    {
+      "source": "/japanese-name-generator/:path*",
+      "destination": "/tools/japanese-name-generator/:path*",
+      "permanent": true
+    },
+    {
       "source": "/fraction-to-percentage-calculator",
       "destination": "/tools/fraction-to-percentage-calculator",
       "permanent": true
@@ -36,26 +46,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/japanese-name-generator/assets/:path*",
-      "destination": "https://japanese-name-generator-one.vercel.app/assets/:path*"
-    },
-    {
-      "source": "/japanese-name-generator/sitemap.xml",
-      "destination": "https://japanese-name-generator-one.vercel.app/sitemap.xml"
-    },
-    {
-      "source": "/japanese-name-generator/favicon.ico",
-      "destination": "https://japanese-name-generator-one.vercel.app/favicon.ico"
-    },
-    {
-      "source": "/japanese-name-generator",
-      "destination": "https://japanese-name-generator-one.vercel.app/"
-    },
-    {
-      "source": "/japanese-name-generator/:path*",
-      "destination": "https://japanese-name-generator-one.vercel.app/:path*"
-    },
     {
       "source": "/chronological-age-calculator/favicon.ico",
       "destination": "https://chronological-age-calculator-five.vercel.app/favicon.ico"

@@ -1,6 +1,6 @@
 "use client";
 
-import { Calculator, ChevronDown, Menu, Percent, BookOpen } from 'lucide-react';
+import { Calculator, ChevronDown, Menu, Percent, BookOpen, Languages } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -12,64 +12,94 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS } from '@/lib/config';
+import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS, JAPANESE_BLOG_POSTS } from '@/lib/config';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   
   // Detect tool context
-  const isFractionContext = pathname?.includes("fraction-to-percentage-calculator") || 
-                           pathname?.includes("fraction-math") || 
-                           pathname?.includes("percentages-in-daily-life") || 
-                           pathname?.includes("mixed-fractions") || 
-                           pathname?.includes("conversion-cheat-sheet");
+  const isFractionContext = pathname?.includes("fraction-to-percentage-calculator");
+  const isJapaneseContext = pathname?.includes("japanese-name-generator");
+
+  const getHeaderInfo = () => {
+    if (isFractionContext) {
+      return {
+        title: "Fraction to Percentage",
+        tagline: "Convert Any Fraction to a Percentage",
+        icon: <Percent size={18} className="text-primary-foreground" aria-hidden="true" />,
+        homePath: "/tools/fraction-to-percentage-calculator",
+        blogTitle: "Math Guides",
+        blogs: MATH_BLOG_POSTS,
+        blogRoot: "/tools/fraction-to-percentage-calculator/blog"
+      };
+    }
+    if (isJapaneseContext) {
+      return {
+        title: "Japanese Name Generator",
+        tagline: "Authentic Names with Meanings & Kanji",
+        icon: <Languages size={18} className="text-primary-foreground" aria-hidden="true" />,
+        homePath: "/tools/japanese-name-generator",
+        blogTitle: "Culture Hub",
+        blogs: JAPANESE_BLOG_POSTS,
+        blogRoot: "/tools/japanese-name-generator/blog"
+      };
+    }
+    return {
+      title: "Capital Gains Clarity",
+      tagline: "2024–2026 US Federal & NJ State Estimates",
+      icon: <Calculator size={18} className="text-primary-foreground" aria-hidden="true" />,
+      homePath: "/",
+      blogTitle: "Tax Guides",
+      blogs: TAX_BLOG_POSTS,
+      blogRoot: "/blog"
+    };
+  };
+
+  const headerInfo = getHeaderInfo();
 
   return (
     <header className="border-b border-border bg-card sticky top-0 z-50">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
         {/* Dynamic Logo Section */}
         <Link 
-          href={isFractionContext ? "/tools/fraction-to-percentage-calculator" : "/"} 
+          href={headerInfo.homePath} 
           className="flex items-center gap-3 transition-opacity hover:opacity-90"
         >
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-            {isFractionContext ? (
-              <Percent size={18} className="text-primary-foreground" aria-hidden="true" />
-            ) : (
-              <Calculator size={18} className="text-primary-foreground" aria-hidden="true" />
-            )}
+            {headerInfo.icon}
           </div>
-          <div>
+          <div className="text-left">
             <h1 className="text-lg font-bold text-foreground leading-tight">
-              {isFractionContext ? "Fraction to Percentage Calculator" : "Capital Gains Tax Calculator"}
+              {headerInfo.title}
             </h1>
             <p className="text-xs text-muted-foreground hidden sm:block">
-              {isFractionContext ? "Convert Any Fraction to a Percentage Instantly" : "2024–2026 US Federal & NJ State Estimates"}
+              {headerInfo.tagline}
             </p>
           </div>
         </Link>
         
         <nav className="hidden md:flex items-center gap-2 text-sm font-semibold">
-          <Link href={isFractionContext ? "/tools/fraction-to-percentage-calculator" : "/"} className={pathname === '/' || pathname === '/tools/fraction-to-percentage-calculator' ? "text-primary px-3 py-2" : "text-muted-foreground hover:text-foreground transition-colors px-3 py-2"}>
-            {isFractionContext ? "Calculator" : "Home"}
+          <Link href={headerInfo.homePath} className={pathname === headerInfo.homePath ? "text-primary px-3 py-2" : "text-muted-foreground hover:text-foreground transition-colors px-3 py-2"}>
+            {isFractionContext || isJapaneseContext ? "Tool" : "Home"}
           </Link>
 
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="gap-1 font-semibold text-sm">
-                More Tools <ChevronDown className="h-4 w-4" />
+                Explore Tools <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64">
               <DropdownMenuItem asChild>
                 <Link href="/" className="flex items-center gap-3 py-2 cursor-pointer transition-colors font-medium">
-                  Capital Gains Tax 2026
+                  <Calculator size={16} className="text-primary" /> Capital Gains Tax 2026
                 </Link>
               </DropdownMenuItem>
               {TOOLS.map((tool) => (
                 <DropdownMenuItem key={tool.slug} asChild>
                   <Link href={tool.path} className="flex items-center gap-3 py-2 cursor-pointer transition-colors font-medium">
+                    {tool.slug.includes('japanese') ? <Languages size={16} className="text-primary" /> : <Percent size={16} className="text-primary" />}
                     {tool.name}
                   </Link>
                 </DropdownMenuItem>
@@ -80,11 +110,11 @@ export default function Header() {
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="gap-1 font-semibold text-sm">
-                {isFractionContext ? "Math Guides" : "Tax Planning Guides"} <ChevronDown className="h-4 w-4" />
+                {headerInfo.blogTitle} <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-80 overflow-y-auto max-h-[70vh]">
-              {(isFractionContext ? MATH_BLOG_POSTS : TAX_BLOG_POSTS).map((post) => (
+              {headerInfo.blogs.map((post) => (
                 <DropdownMenuItem key={post.slug} asChild>
                   <Link href={post.path} className="flex items-center gap-3 py-2 cursor-pointer transition-colors font-medium whitespace-normal text-left">
                     {post.title}
@@ -93,29 +123,14 @@ export default function Header() {
               ))}
               <DropdownMenuItem asChild>
                 <Link 
-                  href={isFractionContext ? "/tools/fraction-to-percentage-calculator/blog" : "/blog"} 
+                  href={headerInfo.blogRoot} 
                   className="flex items-center gap-3 py-2 cursor-pointer transition-colors font-bold border-t mt-1"
                 >
-                  View All {isFractionContext ? "Guides" : "Tax Posts"}
+                  View All {headerInfo.blogTitle}
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-
-          {isFractionContext && (
-            <>
-              <a href="#faqs" className="text-muted-foreground hover:text-foreground transition-colors px-3 py-2">
-                FAQs
-              </a>
-            </>
-          )}
-          {!isFractionContext && pathname === '/' && (
-            <>
-              <a href="#faq" className="text-muted-foreground hover:text-foreground transition-colors px-3 py-2">
-                FAQ
-              </a>
-            </>
-          )}
         </nav>
 
         <div className="flex md:hidden items-center">
@@ -128,11 +143,11 @@ export default function Header() {
             <SheetContent side="right" className="w-[300px] overflow-y-auto">
               <nav className="flex flex-col gap-6 mt-8 text-left">
                 <Link 
-                  href={isFractionContext ? "/tools/fraction-to-percentage-calculator" : "/"} 
+                  href={headerInfo.homePath} 
                   onClick={() => setOpen(false)}
-                  className={`text-lg font-bold ${pathname === '/' || pathname === '/tools/fraction-to-percentage-calculator' ? "text-primary" : "text-foreground"}`}
+                  className={`text-lg font-bold ${pathname === headerInfo.homePath ? "text-primary" : "text-foreground"}`}
                 >
-                  {isFractionContext ? "Calculator" : "Home"}
+                  {isJapaneseContext || isFractionContext ? "Tool Home" : "Home"}
                 </Link>
 
                 <div className="space-y-4 text-left">
@@ -143,7 +158,8 @@ export default function Header() {
                     </Link>
                     {TOOLS.map((tool) => (
                       <Link key={tool.slug} href={tool.path} onClick={() => setOpen(false)} className="flex items-center gap-3 text-sm font-medium p-2 rounded-md hover:bg-slate-100">
-                        <Percent size={16} className="text-primary" /> {tool.name}
+                        {tool.slug.includes('japanese') ? <Languages size={16} className="text-primary" /> : <Percent size={16} className="text-primary" />}
+                        {tool.name}
                       </Link>
                     ))}
                   </div>
@@ -151,10 +167,10 @@ export default function Header() {
 
                 <div className="space-y-4 text-left">
                   <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">
-                    {isFractionContext ? "Math Guides" : "Tax Planning Guides"}
+                    {headerInfo.blogTitle}
                   </p>
                   <div className="flex flex-col gap-2">
-                    {(isFractionContext ? MATH_BLOG_POSTS : TAX_BLOG_POSTS).map((post) => (
+                    {headerInfo.blogs.map((post) => (
                       <Link key={post.slug} href={post.path} onClick={() => setOpen(false)} className="flex items-center gap-3 text-sm font-medium p-2 rounded-md hover:bg-slate-100 text-left">
                         <BookOpen size={16} className="text-primary" /> {post.title}
                       </Link>
