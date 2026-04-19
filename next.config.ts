@@ -17,6 +17,16 @@ const nextConfig: NextConfig = {
         destination: '/tools/fraction-to-percentage-calculator/:path*',
         permanent: true,
       },
+      {
+        source: '/crcl-calculator',
+        destination: '/tools/crcl-calculator',
+        permanent: true,
+      },
+      {
+        source: '/crcl-calculator/:path*',
+        destination: '/tools/crcl-calculator/:path*',
+        permanent: true,
+      },
     ];
   },
 };

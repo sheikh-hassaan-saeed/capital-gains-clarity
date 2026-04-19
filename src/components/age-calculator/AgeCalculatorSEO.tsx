@@ -140,6 +140,22 @@ export const AgeCalculatorSEO = () => {
         {/* Background Decorative Blur */}
         <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/20 blur-[80px] rounded-full" />
       </div>
+
+      {/* SECTION 6: RELATED CLINICAL TOOLS */}
+      <div className="bg-primary/5 border border-primary/20 rounded-[2.5rem] p-10 text-center mt-20 max-w-4xl mx-auto mb-20">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] uppercase tracking-widest font-medium mb-6">
+          Authority Tool
+        </div>
+        <h3 className="text-2xl font-medium text-foreground mb-4">Precision Clinical Tools</h3>
+        <p className="text-muted-foreground mb-8 max-w-xl mx-auto text-sm leading-relaxed">
+          Need more than just age? Verification of renal function is critical for drug dosing and clinical safety. Use our professional-grade Cockcroft-Gault engine.
+        </p>
+        <Link href="/tools/crcl-calculator">
+          <div className="inline-block bg-primary text-white px-10 py-4 rounded-full font-medium shadow-lg hover:shadow-xl transition-all hover:scale-105 active:scale-95 cursor-pointer">
+            Launch CrCl Calculator &rarr;
+          </div>
+        </Link>
+      </div>
     </section>
   );
 };

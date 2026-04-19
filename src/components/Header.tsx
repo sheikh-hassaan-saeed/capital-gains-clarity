@@ -1,6 +1,6 @@
 "use client";
 
-import { Calculator, ChevronDown, Menu, Percent, BookOpen, Languages, Clock } from 'lucide-react';
+import { Calculator, ChevronDown, Menu, Percent, BookOpen, Languages, Clock, Activity } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -12,7 +12,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS, JAPANESE_BLOG_POSTS, AGE_BLOG_POSTS } from '@/lib/config';
+import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS, JAPANESE_BLOG_POSTS, AGE_BLOG_POSTS, CRCL_BLOG_POSTS } from '@/lib/config';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -22,6 +22,7 @@ export default function Header() {
   const isFractionContext = pathname?.includes("fraction-to-percentage-calculator");
   const isJapaneseContext = pathname?.includes("japanese-name-generator");
   const isAgeContext = pathname?.includes("chronological-age-calculator");
+  const isCrClContext = pathname?.includes("crcl-calculator");
 
   const getHeaderInfo = () => {
     if (isFractionContext) {
@@ -57,6 +58,17 @@ export default function Header() {
         blogRoot: "/tools/chronological-age-calculator/blog"
       };
     }
+    if (isCrClContext) {
+      return {
+        title: "CrCl Calculator",
+        tagline: "Clinical Precision Cockcroft-Gault Engine",
+        icon: <Activity size={18} className="text-primary-foreground" aria-hidden="true" />,
+        homePath: "/tools/crcl-calculator",
+        blogTitle: "Clinical Guides",
+        blogs: CRCL_BLOG_POSTS,
+        blogRoot: "/tools/crcl-calculator/blog"
+      };
+    }
     return {
       title: "Capital Gains Clarity",
       tagline: "2024–2026 US Federal & NJ State Estimates",
@@ -71,7 +83,7 @@ export default function Header() {
   const headerInfo = getHeaderInfo();
 
   return (
-    <header className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : ""} border-b border-border bg-card sticky top-0 z-50`}>
+    <header className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : ""} border-b border-border bg-card sticky top-0 z-50`}>
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
         {/* Dynamic Logo Section */}
         <Link 
@@ -82,7 +94,7 @@ export default function Header() {
             {headerInfo.icon}
           </div>
           <div className="text-left">
-            <h1 className="text-lg font-bold text-foreground leading-tight">
+            <h1 className="text-lg font-medium text-foreground leading-tight">
               {headerInfo.title}
             </h1>
             <p className="text-xs text-muted-foreground hidden sm:block">
@@ -91,18 +103,18 @@ export default function Header() {
           </div>
         </Link>
         
-        <nav className="hidden md:flex items-center gap-2 text-sm font-semibold">
+        <nav className="hidden md:flex items-center gap-2 text-sm font-medium">
           <Link href={headerInfo.homePath} className={pathname === headerInfo.homePath ? "text-primary px-3 py-2" : "text-muted-foreground hover:text-primary transition-colors px-3 py-2"}>
             {isFractionContext || isJapaneseContext || isAgeContext ? "Tool" : "Home"}
           </Link>
 
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="gap-1 font-semibold text-sm">
+              <Button variant="ghost" className="gap-1 font-medium text-sm">
                 Explore Tools <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : ""} w-64`}>
+            <DropdownMenuContent align="end" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : ""} w-64`}>
               <DropdownMenuItem asChild>
                 <Link href="/" className="flex items-center gap-3 py-2 cursor-pointer transition-colors font-medium">
                   <Calculator size={16} className="text-primary" /> Capital Gains Tax 2026
@@ -123,11 +135,11 @@ export default function Header() {
 
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="gap-1 font-semibold text-sm">
+              <Button variant="ghost" className="gap-1 font-medium text-sm">
                 {headerInfo.blogTitle} <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : ""} w-80 overflow-y-auto max-h-[70vh]`}>
+            <DropdownMenuContent align="end" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : ""} w-80 overflow-y-auto max-h-[70vh]`}>
               {headerInfo.blogs.map((post) => (
                 <DropdownMenuItem key={post.slug} asChild>
                   <Link href={post.path} className="flex items-center gap-3 py-2 cursor-pointer transition-colors font-medium whitespace-normal text-left">
@@ -138,7 +150,7 @@ export default function Header() {
               <DropdownMenuItem asChild>
                 <Link 
                   href={headerInfo.blogRoot} 
-                  className="flex items-center gap-3 py-2 cursor-pointer transition-colors font-bold border-t mt-1"
+                  className="flex items-center gap-3 py-2 cursor-pointer transition-colors font-medium border-t mt-1"
                 >
                   View All {headerInfo.blogTitle}
                 </Link>
@@ -154,18 +166,18 @@ export default function Header() {
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : ""} w-[300px] overflow-y-auto`}>
+            <SheetContent side="right" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : ""} w-[300px] overflow-y-auto`}>
               <nav className="flex flex-col gap-6 mt-8 text-left">
                 <Link 
                   href={headerInfo.homePath} 
                   onClick={() => setOpen(false)}
-                  className={`text-lg font-bold ${pathname === headerInfo.homePath ? "text-primary" : "text-foreground"}`}
+                  className={`text-lg font-medium ${pathname === headerInfo.homePath ? "text-primary" : "text-foreground"}`}
                 >
                   {isJapaneseContext || isFractionContext || isAgeContext ? "Tool Home" : "Home"}
                 </Link>
 
                 <div className="space-y-4 text-left">
-                  <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Tools Directory</p>
+                  <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground ml-1">Tools Directory</p>
                   <div className="flex flex-col gap-2">
                     <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-3 text-sm font-medium p-2 rounded-md hover:bg-secondary transition-colors">
                       <Calculator size={16} className="text-primary" /> Capital Gains Tax
@@ -182,7 +194,7 @@ export default function Header() {
                 </div>
 
                 <div className="space-y-4 text-left">
-                  <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">
+                  <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground ml-1">
                     {headerInfo.blogTitle}
                   </p>
                   <div className="flex flex-col gap-2">

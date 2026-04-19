@@ -88,6 +88,38 @@
     --glass-border: 240 30% 60% / 0.18;
   }
 
+  /* CLINICAL Theme for CrCl Calculator */
+  .theme-clinical {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --primary: 211 100% 35%; /* Clinical Blue #0056b3 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 211 40% 96%;
+    --secondary-foreground: 211 100% 20%;
+    --accent: 211 60% 94%;
+    --accent-foreground: 211 100% 30%;
+    --muted: 211 20% 94%;
+    --muted-foreground: 211 15% 45%;
+    --border: 211 20% 88%;
+    --input: 211 20% 94%;
+    --ring: 211 100% 35%;
+    line-height: 1.8;
+  }
+
+  .theme-clinical .prose p, 
+  .theme-clinical .prose li,
+  .theme-clinical .prose span {
+    line-height: 1.8 !important;
+  }
+
+  .theme-clinical .prose h1,
+  .theme-clinical .prose h2,
+  .theme-clinical .prose h3,
+  .theme-clinical .prose h4 {
+    line-height: 1.6 !important;
+    margin-bottom: 1.5rem !important;
+  }
+
   .dark {
     --background: 222 47% 6%;
     --foreground: 210 20% 92%;

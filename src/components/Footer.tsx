@@ -1,23 +1,36 @@
 "use client";
 
-import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS, JAPANESE_BLOG_POSTS, AGE_BLOG_POSTS } from '@/lib/config';
+import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS, JAPANESE_BLOG_POSTS, AGE_BLOG_POSTS, CRCL_BLOG_POSTS } from '@/lib/config';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+
+interface FooterConfig {
+  title: string;
+  guides: string;
+  posts: { title: string; slug: string; path: string }[];
+  blogRoot: string;
+  desc: string;
+  disclaimer: string;
+  brand: string;
+  comingSoon?: { name: string; slug: string }[];
+}
 
 export default function Footer() {
   const pathname = usePathname();
   const isFractionContext = pathname?.includes("fraction-to-percentage-calculator");
   const isJapaneseContext = pathname?.includes("japanese-name-generator");
   const isAgeContext = pathname?.includes("chronological-age-calculator");
+  const isCrClContext = pathname?.includes("crcl-calculator");
 
   const legalPath = (path: string) => {
     if (isFractionContext) return `/tools/fraction-to-percentage-calculator${path}`;
     if (isJapaneseContext) return `/tools/japanese-name-generator${path}`;
     if (isAgeContext) return `/tools/chronological-age-calculator${path}`;
+    if (isCrClContext) return `/tools/crcl-calculator${path}`;
     return path;
   };
 
-  const footerConfig = () => {
+  const footerConfig = (): FooterConfig => {
     if (isFractionContext) {
       return {
         title: "Math Tools",
@@ -51,6 +64,17 @@ export default function Footer() {
         brand: "Utilitymania"
       };
     }
+    if (isCrClContext) {
+      return {
+        title: "Clinical Tools",
+        guides: "Clinical Guides",
+        posts: CRCL_BLOG_POSTS,
+        blogRoot: "/tools/crcl-calculator/blog",
+        desc: "Utilitymania provides high-precision clinical tools including the Cockcroft-Gault CrCl calculator, designed for medical professionals and clinical pharmacy.",
+        disclaimer: "Medical calculators are for educational use. Calculations must be verified independently. Cockcroft-Gault is not suitable for rapidly changing renal function.",
+        brand: "Utilitymania Clinical"
+      };
+    }
     return {
       title: "Tax Tools",
       guides: "Tax Planning Guides",
@@ -65,26 +89,26 @@ export default function Footer() {
   const config = footerConfig();
 
   return (
-    <footer className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : ""} mt-auto border-t border-border bg-card py-16`}>
+    <footer className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : ""} mt-auto border-t border-border bg-card py-16`}>
       <div className="mx-auto max-w-5xl px-4 flex flex-col items-center">
         
         {/* Only show Tax SEO Sections if on main site */}
-        {!isFractionContext && !isJapaneseContext && !isAgeContext && (
+        {!isFractionContext && !isJapaneseContext && !isAgeContext && !isCrClContext && (
           <div className="w-full max-w-4xl grid grid-cols-1 sm:grid-cols-3 gap-8 text-left mb-10 pb-10 border-b border-border/50">
             <div className="space-y-3">
-              <h3 className="font-semibold text-foreground text-sm">US Capital Gains Tax Calculator</h3>
+              <h3 className="font-medium text-foreground text-sm">US Capital Gains Tax Calculator</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Keep track of 2026 federal rates for accurate real estate and stock planning.
               </p>
             </div>
             <div className="space-y-3">
-              <h3 className="font-semibold text-foreground text-sm">Tax Calculator with Capital Gains</h3>
+              <h3 className="font-medium text-foreground text-sm">Tax Calculator with Capital Gains</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Capital gains stack on top of your income. Use our factors to see the total impact.
               </p>
             </div>
             <div className="space-y-3">
-              <h3 className="font-semibold text-foreground text-sm">State Specifics</h3>
+              <h3 className="font-medium text-foreground text-sm">State Specifics</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 State rules vary from 0% in TX to unique brackets in MN and VA.
               </p>
@@ -95,7 +119,7 @@ export default function Footer() {
         {/* Directory Section - Centered Flex Grouping */}
         <div className="w-full flex flex-col sm:flex-row justify-center gap-12 md:gap-24 text-left mb-16">
           <div className="space-y-5">
-            <h3 className="font-bold text-foreground text-[13px] uppercase tracking-widest border-b border-primary/10 pb-2">
+            <h3 className="font-medium text-foreground text-[13px] uppercase tracking-widest border-b border-primary/10 pb-2">
               {config.title}
             </h3>
             <ul className="flex flex-col gap-2.5 text-xs text-muted-foreground">
@@ -109,7 +133,7 @@ export default function Footer() {
           </div>
 
           <div className="space-y-5">
-            <h3 className="font-bold text-foreground text-[13px] uppercase tracking-widest border-b border-primary/10 pb-2">
+            <h3 className="font-medium text-foreground text-[13px] uppercase tracking-widest border-b border-primary/10 pb-2">
               {config.guides}
             </h3>
             <ul className="flex flex-col gap-2.5 text-xs text-muted-foreground">
@@ -118,16 +142,27 @@ export default function Footer() {
                   <Link href={post.path} className="hover:text-primary transition-colors">{post.title}</Link>
                 </li>
               ))}
-              <li><Link href={config.blogRoot} className="hover:text-primary transition-colors font-bold text-primary">View All Posts</Link></li>
+              {config.comingSoon && config.comingSoon.map((tool) => (
+                <li key={tool.slug} className="opacity-60 cursor-default">
+                  {tool.name} <span className="text-[9px] font-medium uppercase ml-1 bg-primary/10 px-1 rounded">Soon</span>
+                </li>
+              ))}
+              <li><Link href={config.blogRoot} className="hover:text-primary transition-colors font-medium text-primary">View All Posts</Link></li>
             </ul>
           </div>
 
           <div className="space-y-5">
-            <h3 className="font-bold text-foreground text-[13px] uppercase tracking-widest border-b border-primary/10 pb-2">Legal & Contact</h3>
+            <h3 className="font-medium text-foreground text-[13px] uppercase tracking-widest border-b border-primary/10 pb-2">Legal & Contact</h3>
             <ul className="flex flex-col gap-2.5 text-xs text-muted-foreground">
               <li><Link href={legalPath("/privacy-policy")} className="hover:text-primary transition-colors">Privacy Policy</Link></li>
               <li><Link href={legalPath("/terms-of-service")} className="hover:text-primary transition-colors">Terms of Service</Link></li>
-              <li><Link href={legalPath("/disclaimer")} className="hover:text-primary transition-colors">Disclaimer</Link></li>
+              <li>
+                {isCrClContext ? (
+                  <Link href="/tools/crcl-calculator/medical-disclaimer" className="font-medium text-red-600/70 hover:text-red-700 transition-colors">Medical Disclaimer</Link>
+                ) : (
+                  <Link href={legalPath("/disclaimer")} className="hover:text-primary transition-colors">Disclaimer</Link>
+                )}
+              </li>
               <li><Link href={legalPath("/contact")} className="hover:text-primary transition-colors">Contact Us</Link></li>
               <li><Link href={legalPath("/about")} className="hover:text-primary transition-colors">About Us</Link></li>
             </ul>
@@ -141,7 +176,7 @@ export default function Footer() {
           <p className="text-muted-foreground/50 italic leading-relaxed">
             {config.disclaimer}
           </p>
-          <p className="pt-6 font-bold text-foreground border-t border-border/10">
+          <p className="pt-6 font-medium text-foreground border-t border-border/10">
             Copyright © 2026 {config.brand}. All rights reserved.
           </p>
         </div>

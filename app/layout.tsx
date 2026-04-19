@@ -22,6 +22,9 @@ export const metadata: Metadata = {
     description: "Estimate your capital gains tax for 2024-2026 with federal and NJ state calculations.",
     type: "website",
   },
+  icons: {
+    icon: "/favicon.png",
+  },
 };
 
 export default function RootLayout({

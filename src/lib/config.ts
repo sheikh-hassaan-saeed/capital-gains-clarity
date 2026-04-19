@@ -19,6 +19,12 @@ export const TOOLS = [
     path: "/tools/chronological-age-calculator",
     description: "Calculate your exact age in years, months, and days with clinical precision.",
   },
+  {
+    name: "CrCl Calculator",
+    slug: "crcl-calculator",
+    path: "/tools/crcl-calculator",
+    description: "Professional medical calculator for Creatinine Clearance using the Cockcroft-Gault formula.",
+  },
 ];
 
 export const MATH_BLOG_POSTS = [
@@ -90,10 +96,33 @@ export const AGE_BLOG_POSTS = [
   },
 ];
 
+export const CRCL_BLOG_POSTS = [
+  {
+    title: "How to Calculate Creatinine Clearance: Cockcroft-Gault Guide",
+    slug: "cockcroft-gault-guide",
+    path: "/tools/crcl-calculator/blog/cockcroft-gault-guide",
+  },
+  {
+    title: "Calculating CrCl in Obese Patients: Using Adjusted Body Weight",
+    slug: "crcl-obese-calculator",
+    path: "/tools/crcl-calculator/blog/crcl-obese-calculator",
+  },
+  {
+    title: "CrCl vs. eGFR: Clearing the Confusion for Better Clinical Decisions",
+    slug: "crcl-vs-egfr",
+    path: "/tools/crcl-calculator/blog/crcl-vs-egfr",
+  },
+  {
+    title: "Serum Creatinine False Alarms: 5 Things That Mess With Your Kidney Tests",
+    slug: "serum-creatinine-false-alarms",
+    path: "/tools/crcl-calculator/blog/serum-creatinine-false-alarms",
+  },
+];
+
 export const TAX_BLOG_POSTS = taxPosts.map(post => ({
   title: post.title,
   slug: post.slug,
   path: `/blog/${post.slug}`,
 }));
 
-export const ALL_BLOG_POSTS = [...MATH_BLOG_POSTS, ...JAPANESE_BLOG_POSTS, ...AGE_BLOG_POSTS, ...TAX_BLOG_POSTS];
+export const ALL_BLOG_POSTS = [...MATH_BLOG_POSTS, ...JAPANESE_BLOG_POSTS, ...AGE_BLOG_POSTS, ...CRCL_BLOG_POSTS, ...TAX_BLOG_POSTS];
