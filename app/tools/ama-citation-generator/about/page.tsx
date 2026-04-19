@@ -19,7 +19,7 @@ export default function AboutPage() {
           <h1 className="text-4xl md:text-5xl font-medium tracking-tight text-[#1E3A8A] mb-12">
             About AMA Citation Generator
           </h1>
-          <div className="mt-8 space-y-8 text-[#64748B] text-lg leading-relaxed font-medium">
+          <div className="mt-8 space-y-8 text-[#334155] text-lg leading-relaxed font-medium">
             <p>
               The AMA Citation Generator is a specialized branch of Utilitymania dedicated to providing high-precision academic tools for medical and scientific researchers. 
             </p>

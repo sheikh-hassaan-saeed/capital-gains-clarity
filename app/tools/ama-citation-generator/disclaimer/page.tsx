@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft } from "lucide-center";
 import { ArrowLeft as ArrowIcon } from "lucide-react";
 
 export default function DisclaimerPage() {

@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
           <h1 className="text-4xl md:text-5xl font-medium tracking-tight text-[#1E3A8A] mb-8">
             Privacy Policy
           </h1>
-          <div className="space-y-6 text-[#64748B] text-base leading-relaxed font-medium">
+          <div className="space-y-6 text-[#334155] text-base leading-relaxed font-medium">
             <p>Effective Date: April 19, 2026</p>
             <section className="space-y-2">
               <h2 className="text-xl font-medium text-[#1E3A8A]">Academic Research Integrity</h2>
