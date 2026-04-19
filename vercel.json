@@ -25,6 +25,10 @@
   ],
   "rewrites": [
     {
+      "source": "/fraction-to-percentage-calculator/_next/:path*",
+      "destination": "https://fraction-to-percentage-calculator.vercel.app/_next/:path*"
+    },
+    {
       "source": "/fraction-to-percentage-calculator/assets/:path*",
       "destination": "https://fraction-to-percentage-calculator.vercel.app/assets/:path*"
     },
