@@ -126,11 +126,15 @@ export const AgeCalculator = () => {
   const [target, setTarget] = useState<Date | undefined>(new Date());
   const [proMode, setProMode] = useState(false);
   const [weeksPremature, setWeeksPremature] = useState(0);
-  const [now, setNow] = useState(new Date());
+  const [now, setNow] = useState(new Date(2024, 0, 1));
   const [copied, setCopied] = useState(false);
   const [confettiFired, setConfettiFired] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
+    setTarget(new Date());
+    setNow(new Date());
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
@@ -140,10 +144,13 @@ export const AgeCalculator = () => {
     return target.toDateString() === new Date().toDateString();
   }, [target]);
 
-  const liveTarget = isToday ? now : target;
+  const liveTarget = useMemo(() => {
+    return isToday ? now : (target || now);
+  }, [isToday, now, target]);
 
   const result = useMemo(() => {
-    if (!dob || !liveTarget || isAfter(dob, liveTarget)) return null;
+    if (!dob || !target || !mounted || !liveTarget) return null;
+    if (isAfter(dob, liveTarget)) return null;
 
     let adjustedDob = dob;
     if (proMode && weeksPremature > 0) {
