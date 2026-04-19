@@ -36,9 +36,9 @@ export default function Index() {
       <div id="home" className="absolute top-0"></div>
       <Header />
 
-      {/* Calculator */}
+      {/* Calculato */}
       <main className="mx-auto max-w-5xl px-4 py-10">
-        
+
         {/* Dynamic SEO Block top */}
         <div className="mb-8 text-center">
           {fields.state === 'MN' && (
