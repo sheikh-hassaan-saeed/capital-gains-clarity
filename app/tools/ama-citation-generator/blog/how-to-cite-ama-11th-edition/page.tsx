@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Master the AMA citation format with our 2026 guide. Learn rules for ama in-text citation, multiple authors (et al), and journal DOI formatting.",
   keywords: "ama citation format, ama 11th edition citation generator, ama style citation, ama in-text citation, ama format citation",
   alternates: {
-    canonical: "https://www.utilitymania.com/tools/ama-citation-generator/blog/how-to-cite-ama-11th-edition/",
+    canonical: "https://www.utilitymania.com/tools/ama-citation-generator/blog/how-to-cite-ama-11th-edition",
   },
   icons: {
     icon: "/ama-citation-favicon.png",

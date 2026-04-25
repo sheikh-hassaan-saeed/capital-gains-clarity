@@ -154,9 +154,9 @@ export default function Header() {
             {headerInfo.icon}
           </div>
           <div className="text-left">
-            <h1 className="text-lg font-medium text-foreground leading-tight">
+            <div className="text-lg font-medium text-foreground leading-tight">
               {headerInfo.title}
-            </h1>
+            </div>
             <p className="text-xs text-muted-foreground hidden sm:block">
               {headerInfo.tagline}
             </p>

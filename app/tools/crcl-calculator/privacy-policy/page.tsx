@@ -6,6 +6,9 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "Privacy Policy – UtilityMania CrCl",
   description: "Learn how we handle data within the CrCl Calculator clinical island.",
+  alternates: {
+    canonical: "https://www.utilitymania.com/tools/crcl-calculator/privacy-policy",
+  },
 };
 
 export default function PrivacyPolicy() {

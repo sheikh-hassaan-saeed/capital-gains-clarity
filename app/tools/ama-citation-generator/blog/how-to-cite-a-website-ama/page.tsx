@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Learn the exact ama website citation format. Step-by-step guide on how to cite websites with or without authors, including dates and URL rules.",
   keywords: "ama website citation, ama citation website, how to cite a website ama, ama citation generator website, cite ama website",
   alternates: {
-    canonical: "https://www.utilitymania.com/tools/ama-citation-generator/blog/how-to-cite-a-website-ama/",
+    canonical: "https://www.utilitymania.com/tools/ama-citation-generator/blog/how-to-cite-a-website-ama",
   },
   icons: {
     icon: "/ama-citation-favicon.png",

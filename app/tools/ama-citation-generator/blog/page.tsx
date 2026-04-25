@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "AMA Citation Manuals & Guides Hub",
   description: "Expert guides on AMA 11th edition formatting, in-text citations, and medical research standards. Master the American Medical Association style.",
   alternates: {
-    canonical: "https://www.utilitymania.com/tools/ama-citation-generator/blog/",
+    canonical: "https://www.utilitymania.com/tools/ama-citation-generator/blog",
   },
   icons: {
     icon: "/ama-citation-favicon.png",

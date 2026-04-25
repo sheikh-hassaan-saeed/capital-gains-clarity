@@ -6,6 +6,9 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "Medical Disclaimer – UtilityMania CrCl",
   description: "Important medical disclaimer for clinical tools including the CrCl Calculator and Pediatric Age tools.",
+  alternates: {
+    canonical: "https://www.utilitymania.com/tools/crcl-calculator/medical-disclaimer",
+  },
 };
 
 export default function MedicalDisclaimer() {

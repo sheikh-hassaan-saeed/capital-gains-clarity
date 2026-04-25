@@ -216,7 +216,7 @@ export function AMACitationGeneratorSEO() {
             </Link>
           </div>
           <p className="text-center text-[#334155] text-sm">
-            Need more help? Read our <Link href="/blog/how-to-cite-ama-11th-edition" className="text-[#1E3A8A] hover:underline">Full 11th Edition Manual</Link>.
+            Need more help? Read our <Link href="/tools/ama-citation-generator/blog/how-to-cite-ama-11th-edition" className="text-[#1E3A8A] hover:underline">Full 11th Edition Manual</Link>.
           </p>
         </div>
       </footer>

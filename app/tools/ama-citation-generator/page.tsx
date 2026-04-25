@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Stop struggling with manual AMA formatting. Our free AMA citation maker is the best tool for medical students and researchers. Fast, accurate, and ad-free.",
   keywords: "ama citation generator, ama 11th edition generator, ama citation machine, ama format, ama citation maker, ama works cited, free ama citation generator, ama website citation, ama reference style",
   alternates: {
-    canonical: "https://www.utilitymania.com/tools/ama-citation-generator/",
+    canonical: "https://www.utilitymania.com/tools/ama-citation-generator",
   },
   icons: {
     icon: "/ama-citation-favicon.png",

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Don't let small errors ruin your medical paper. Learn the top 5 ama style citation mistakes involving punctuation, abbreviations, and DOIs.",
   keywords: "ama style citation, ama citing, ama bibliography, ama referencing, cite ama",
   alternates: {
-    canonical: "https://www.utilitymania.com/tools/ama-citation-generator/blog/5-common-ama-citation-mistakes/",
+    canonical: "https://www.utilitymania.com/tools/ama-citation-generator/blog/5-common-ama-citation-mistakes",
   },
   icons: {
     icon: "/ama-citation-favicon.png",

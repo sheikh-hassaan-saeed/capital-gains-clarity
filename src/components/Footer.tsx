@@ -135,7 +135,7 @@ export default function Footer() {
         posts: [
           { title: "The LTV:CAC Master Guide", slug: "ltv-cac-master-guide-2026", path: "/tools/saas-calculator/blog/ltv-cac-master-guide-2026" },
           { title: "SaaS Churn Survival Manual", slug: "saas-churn-survival-manual-2026", path: "/tools/saas-calculator/blog/saas-churn-survival-manual-2026" },
-          { title: "Why the LTV CAC Ratio is Your Most Important Metric", slug: "ltv-cac-ratio-guide", path: "/tools/saas-calculator/blog/ltv-cac-ratio-guide" }
+          { title: "Why the LTV CAC Ratio is Your Most Important Metric", slug: "ltv-cac-master-guide-2026", path: "/tools/saas-calculator/blog/ltv-cac-master-guide-2026" }
         ],
         blogRoot: "/tools/saas-calculator/blog",
         desc: "Utilitymania provides precision financial tools for SaaS founders and VCs. Master your unit economics with our high-precision calculators.",

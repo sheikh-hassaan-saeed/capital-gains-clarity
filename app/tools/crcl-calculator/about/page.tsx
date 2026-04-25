@@ -6,6 +6,9 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "About Us – UtilityMania Clinical Hub",
   description: "Learn about the mission behind UtilityMania's high-precision clinical tools and the CrCl Calculator island.",
+  alternates: {
+    canonical: "https://www.utilitymania.com/tools/crcl-calculator/about",
+  },
 };
 
 export default function AboutUs() {

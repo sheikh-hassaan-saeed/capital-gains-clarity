@@ -6,6 +6,9 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "Contact Us – UtilityMania Clinical Hub",
   description: "Get in touch with the UtilityMania team for clinical tool support, feedback, or collaborations.",
+  alternates: {
+    canonical: "https://www.utilitymania.com/tools/crcl-calculator/contact",
+  },
 };
 
 export default function ContactUs() {

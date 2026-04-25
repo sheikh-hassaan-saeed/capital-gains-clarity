@@ -6,7 +6,7 @@ export const BASE_URL = "https://www.utilitymania.com";
 interface SeoProps {
   title: string;
   description: string;
-  path: string;
+  path?: string;
   noindex?: boolean;
   icon?: string;
 }
@@ -21,9 +21,6 @@ export function constructMetadata({
   const metadata: Metadata = {
     title: `${title} | ${SITE_NAME}`,
     description,
-    alternates: {
-      canonical: `${BASE_URL}${path}`,
-    },
     robots: {
       index: !noindex,
       follow: !noindex,
@@ -31,7 +28,6 @@ export function constructMetadata({
     openGraph: {
       title,
       description,
-      url: `${BASE_URL}${path}`,
       siteName: SITE_NAME,
       type: "website",
     },
@@ -41,6 +37,15 @@ export function constructMetadata({
       description,
     },
   };
+
+  if (path) {
+    metadata.alternates = {
+      canonical: `${BASE_URL}${path}`,
+    };
+    if (metadata.openGraph) {
+      metadata.openGraph.url = `${BASE_URL}${path}`;
+    }
+  }
 
   if (icon) {
     metadata.icons = {

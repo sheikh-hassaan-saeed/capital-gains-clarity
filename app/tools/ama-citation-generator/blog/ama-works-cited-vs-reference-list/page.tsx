@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Confused about ama works cited? Learn the difference between a bibliography and a reference list in AMA 11th edition style.",
   keywords: "ama works cited, ama bibliography, ama referencing, ama reference style, citation bib ama",
   alternates: {
-    canonical: "https://www.utilitymania.com/tools/ama-citation-generator/blog/ama-works-cited-vs-reference-list/",
+    canonical: "https://www.utilitymania.com/tools/ama-citation-generator/blog/ama-works-cited-vs-reference-list",
   },
   icons: {
     icon: "/ama-citation-favicon.png",

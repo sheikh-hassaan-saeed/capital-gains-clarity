@@ -1,6 +1,11 @@
-"use client";
-
+import { Metadata } from "next";
 import Index from "@/views/Index";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://www.utilitymania.com/",
+  },
+};
 
 const jsonLd = {
   "@context": "https://schema.org",

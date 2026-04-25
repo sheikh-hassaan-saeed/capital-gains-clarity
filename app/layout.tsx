@@ -14,9 +14,7 @@ export const metadata: Metadata = {
   title: "NJ Capital Gains Tax Calculator 2026 | Utilitymania.",
   description: "Accurately calculate your New Jersey capital gains tax for 2026. A free professional tool by Utilitymania for real estate and asset planning.",
   authors: [{ name: "Sheikh Hassaan" }],
-  alternates: {
-    canonical: "https://www.utilitymania.com/",
-  },
+  metadataBase: new URL("https://www.utilitymania.com"),
   openGraph: {
     title: "Capital Gains Tax Calculator 2026 | Federal & NJ",
     description: "Estimate your capital gains tax for 2024-2026 with federal and NJ state calculations.",

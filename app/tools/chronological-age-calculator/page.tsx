@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Chronological Age Calculator – Exact Age in Years, Months, Days",
   description: "Free Zen-style chronological age calculator. Get your exact age in years, months, days, hours & seconds, plus next-birthday countdown.",
   keywords: "age calculator, chronological age, exact age, pediatric age calculator, SLP age calculator",
+  alternates: {
+    canonical: "https://www.utilitymania.com/tools/chronological-age-calculator",
+  },
 };
 
 export default function AgeCalculatorPage() {

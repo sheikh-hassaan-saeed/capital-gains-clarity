@@ -6,6 +6,9 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "Terms of Service – UtilityMania CrCl",
   description: "Terms and conditions for using the professional CrCl Calculator tool island.",
+  alternates: {
+    canonical: "https://www.utilitymania.com/tools/crcl-calculator/terms-of-service",
+  },
 };
 
 export default function TermsOfService() {

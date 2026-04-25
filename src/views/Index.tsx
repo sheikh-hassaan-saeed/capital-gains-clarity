@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useMemo } from 'react';
 import CalculatorForm from '@/components/CalculatorForm';
 import ResultsPanel from '@/components/ResultsPanel';
