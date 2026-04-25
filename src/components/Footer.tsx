@@ -23,6 +23,7 @@ export default function Footer() {
   const isCrClContext = pathname?.includes("crcl-calculator");
   const isAmaContext = pathname?.includes("ama-citation-generator");
   const isAmazonContext = pathname?.includes("amazon-review-checker");
+  const isAiContext = pathname?.includes("ai-token-calculator");
 
   const legalPath = (path: string) => {
     if (isFractionContext) return `/tools/fraction-to-percentage-calculator${path}`;
@@ -31,6 +32,7 @@ export default function Footer() {
     if (isCrClContext) return `/tools/crcl-calculator${path}`;
     if (isAmaContext) return `/tools/ama-citation-generator${path}`;
     if (isAmazonContext) return `/tools/amazon-review-checker${path}`;
+    if (isAiContext) return `/tools/ai-token-calculator${path}`;
     return path;
   };
 
@@ -106,6 +108,22 @@ export default function Footer() {
         brand: "Utilitymania Security Lab"
       };
     }
+    if (isAiContext) {
+      return {
+        title: "Other Tools",
+        guides: "Pricing Guides",
+        posts: [
+          { title: "2026 API Pricing Guide", slug: "ai-api-pricing-2026", path: "/tools/ai-token-calculator/guides/ai-api-pricing-2026" },
+          { title: "Context Windows: Claude vs GPT", slug: "ai-context-windows-limits", path: "/tools/ai-token-calculator/guides/ai-context-windows-limits" },
+          { title: "Efficiency: Claude vs GPT", slug: "ai-model-token-efficiency", path: "/tools/ai-token-calculator/guides/ai-model-token-efficiency" },
+          { title: "AI Token to Word Guide", slug: "how-to-convert-ai-tokens-to-word-counts", path: "/tools/ai-token-calculator/guides/how-to-convert-ai-tokens-to-word-counts" }
+        ],
+        blogRoot: "/tools/ai-token-calculator/guides",
+        desc: "Utilitymania provides high-precision AI cost estimation tools to help developers and enterprises master their 2026 API budgets with confidence.",
+        disclaimer: "Token estimates use standard 1.35x multipliers. Actual billing is determined by provider tokenizers and may vary based on system messages and multi-modal content.",
+        brand: "Utilitymania AI Lab"
+      };
+    }
     return {
       title: "Tax Tools",
       guides: "Tax Planning Guides",
@@ -120,11 +138,11 @@ export default function Footer() {
   const config = footerConfig();
 
   return (
-    <footer className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmaContext ? "theme-research" : isAmazonContext ? "theme-sky" : ""} mt-auto border-t border-border bg-card pt-12 pb-6`}>
+    <footer className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmaContext ? "theme-research" : isAmazonContext ? "theme-sky" : isAiContext ? "theme-indigo" : ""} mt-auto border-t border-border bg-card pt-12 pb-6`}>
       <div className="mx-auto max-w-5xl px-4 flex flex-col items-center">
         
         {/* Only show Tax SEO Sections if on main site */}
-        {!isFractionContext && !isJapaneseContext && !isAgeContext && !isCrClContext && !isAmaContext && !isAmazonContext && (
+        {!isFractionContext && !isJapaneseContext && !isAgeContext && !isCrClContext && !isAmaContext && !isAmazonContext && !isAiContext && (
           <div className="w-full max-w-4xl grid grid-cols-1 sm:grid-cols-3 gap-8 text-left mb-10 pb-10 border-b border-border/50">
             <div className="space-y-3">
               <h3 className="font-medium text-foreground text-sm">US Capital Gains Tax Calculator</h3>

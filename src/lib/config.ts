@@ -37,6 +37,12 @@ export const TOOLS = [
     path: "/tools/amazon-review-checker",
     description: "AI-powered fake review detector and sentiment analysis tool for Amazon shoppers.",
   },
+  {
+    name: "AI Token Calculator",
+    slug: "ai-token-calculator",
+    path: "/tools/ai-token-calculator",
+    description: "High-precision AI token and API cost estimator for GPT-5.2, Claude 4.6, and Gemini 3.1.",
+  },
 ];
 
 export const AMA_BLOG_POSTS = [
@@ -183,4 +189,11 @@ export const TAX_BLOG_POSTS = taxPosts.map(post => ({
   path: `/blog/${post.slug}`,
 }));
 
-export const ALL_BLOG_POSTS = [...MATH_BLOG_POSTS, ...JAPANESE_BLOG_POSTS, ...AGE_BLOG_POSTS, ...CRCL_BLOG_POSTS, ...AMA_BLOG_POSTS, ...AMAZON_BLOG_POSTS, ...TAX_BLOG_POSTS];
+export const AI_TOKEN_BLOG_POSTS = [
+  { title: "2026 API Pricing Guide", slug: "ai-api-pricing-2026", path: "/tools/ai-token-calculator/guides/ai-api-pricing-2026" },
+  { title: "Context Windows: Claude vs GPT", slug: "ai-context-windows-limits", path: "/tools/ai-token-calculator/guides/ai-context-windows-limits" },
+  { title: "Efficiency: Claude vs GPT", slug: "ai-model-token-efficiency", path: "/tools/ai-token-calculator/guides/ai-model-token-efficiency" },
+  { title: "AI Token to Word Guide", slug: "how-to-convert-ai-tokens-to-word-counts", path: "/tools/ai-token-calculator/guides/how-to-convert-ai-tokens-to-word-counts" },
+];
+
+export const ALL_BLOG_POSTS = [...MATH_BLOG_POSTS, ...JAPANESE_BLOG_POSTS, ...AGE_BLOG_POSTS, ...CRCL_BLOG_POSTS, ...AMA_BLOG_POSTS, ...AMAZON_BLOG_POSTS, ...TAX_BLOG_POSTS, ...AI_TOKEN_BLOG_POSTS];

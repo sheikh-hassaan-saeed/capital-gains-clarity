@@ -140,6 +140,23 @@
     --ring: 199 89% 48%;
   }
 
+  /* INDIGO Theme for AI Token Calculator */
+  .theme-indigo {
+    --background: 220 33% 98%;
+    --foreground: 215 25% 15%;
+    --card: 0 0% 100%;
+    --primary: 239 84% 67%; /* Indigo 500 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 239 84% 96%; /* Indigo 50 */
+    --secondary-foreground: 239 84% 20%;
+    --accent: 239 84% 94%;
+    --accent-foreground: 239 84% 30%;
+    --muted: 220 20% 95%;
+    --muted-foreground: 215 15% 45%;
+    --ring: 239 84% 67%;
+    --radius: 1.5rem;
+  }
+
   .theme-research .prose p, 
   .theme-research .prose li,
   .theme-research .prose span {

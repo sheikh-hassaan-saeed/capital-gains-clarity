@@ -5,6 +5,7 @@ import ArticleSection from '@/components/ArticleSection';
 import CTABanner from '@/components/CTABanner';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import AIToolsHub from '@/components/AIToolsHub';
 import ToolsGrid from '@/components/tools/ToolsGrid';
 import { calculateTax, type FilingStatus } from '@/lib/taxCalculator';
 
@@ -57,6 +58,7 @@ export default function Index() {
         </div>
       </main>
 
+      <AIToolsHub />
       <ArticleSection />
       <ToolsGrid />
       <CTABanner />

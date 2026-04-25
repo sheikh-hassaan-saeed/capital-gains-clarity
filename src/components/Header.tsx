@@ -1,6 +1,6 @@
 "use client";
 
-import { Calculator, ChevronDown, Menu, Percent, BookOpen, Languages, Clock, Activity, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { Calculator, ChevronDown, Menu, Percent, BookOpen, Languages, Clock, Activity, CheckCircle2, ShieldCheck, Cpu } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -25,6 +25,7 @@ export default function Header() {
   const isCrClContext = pathname?.includes("crcl-calculator");
   const isAmaContext = pathname?.includes("ama-citation-generator");
   const isAmazonContext = pathname?.includes("amazon-review-checker");
+  const isAiContext = pathname?.includes("ai-token-calculator");
 
   const getHeaderInfo = () => {
     if (isFractionContext) {
@@ -98,6 +99,22 @@ export default function Header() {
         blogRoot: "/tools/amazon-review-checker/guides"
       };
     }
+    if (isAiContext) {
+      return {
+        title: "AI Token Calculator",
+        tagline: "High-Precision 2026 API Cost Estimator",
+        icon: <Cpu size={18} className="text-primary-foreground" aria-hidden="true" />,
+        homePath: "/tools/ai-token-calculator",
+        blogTitle: "Pricing Guides",
+        blogs: [
+          { title: "2026 API Pricing Guide", slug: "ai-api-pricing-2026", path: "/tools/ai-token-calculator/guides/ai-api-pricing-2026" },
+          { title: "Context Windows: Claude vs GPT", slug: "ai-context-windows-limits", path: "/tools/ai-token-calculator/guides/ai-context-windows-limits" },
+          { title: "Efficiency: Claude vs GPT", slug: "ai-model-token-efficiency", path: "/tools/ai-token-calculator/guides/ai-model-token-efficiency" },
+          { title: "AI Token to Word Guide", slug: "how-to-convert-ai-tokens-to-word-counts", path: "/tools/ai-token-calculator/guides/how-to-convert-ai-tokens-to-word-counts" }
+        ],
+        blogRoot: "/tools/ai-token-calculator/guides"
+      };
+    }
     return {
       title: "Capital Gains Clarity",
       tagline: "2024–2026 US Federal & NJ State Estimates",
@@ -112,7 +129,7 @@ export default function Header() {
   const headerInfo = getHeaderInfo();
 
   return (
-    <header className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmaContext ? "theme-research" : isAmazonContext ? "theme-sky" : ""} border-b border-border bg-card sticky top-0 z-50`}>
+    <header className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmaContext ? "theme-research" : isAmazonContext ? "theme-sky" : isAiContext ? "theme-indigo" : ""} border-b border-border bg-card sticky top-0 z-50`}>
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
         {/* Dynamic Logo Section */}
         <Link 
@@ -143,7 +160,7 @@ export default function Header() {
                 Explore Tools <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmazonContext ? "theme-sky" : ""} w-64`}>
+            <DropdownMenuContent align="end" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmazonContext ? "theme-sky" : isAiContext ? "theme-indigo" : ""} w-64`}>
               <DropdownMenuItem asChild>
                 <Link href="/" className="flex items-center gap-3 py-2 cursor-pointer transition-colors font-medium">
                   <Calculator size={16} className="text-primary" /> Capital Gains Tax 2026
@@ -168,7 +185,7 @@ export default function Header() {
                 {headerInfo.blogTitle} <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmazonContext ? "theme-sky" : ""} w-80 overflow-y-auto max-h-[70vh]`}>
+            <DropdownMenuContent align="end" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmazonContext ? "theme-sky" : isAiContext ? "theme-indigo" : ""} w-80 overflow-y-auto max-h-[70vh]`}>
               {headerInfo.blogs.map((post) => (
                 <DropdownMenuItem key={post.slug} asChild>
                   <Link href={post.path} className="flex items-center gap-3 py-2 cursor-pointer transition-colors font-medium whitespace-normal text-left">
@@ -195,7 +212,7 @@ export default function Header() {
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmazonContext ? "theme-sky" : ""} w-[300px] overflow-y-auto`}>
+            <SheetContent side="right" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmazonContext ? "theme-sky" : isAiContext ? "theme-indigo" : ""} w-[300px] overflow-y-auto`}>
               <nav className="flex flex-col gap-6 mt-8 text-left">
                 <Link 
                   href={headerInfo.homePath} 
