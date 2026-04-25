@@ -4,7 +4,7 @@ import { BookOpen, Clock, Tag, ChevronRight, AlertCircle, CheckCircle } from "lu
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "5 Common AMA Citation Mistakes & How to Fix Them (2026)",
+  title: "5 Common AMA Citation Mistakes & Fixes",
   description: "Don't let small errors ruin your medical paper. Learn the top 5 ama style citation mistakes involving punctuation, abbreviations, and DOIs.",
   path: "/tools/ama-citation-generator/blog/5-common-ama-citation-mistakes",
   icon: "/ama-citation-favicon.png",

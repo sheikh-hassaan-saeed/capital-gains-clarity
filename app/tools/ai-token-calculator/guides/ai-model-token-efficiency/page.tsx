@@ -5,7 +5,7 @@ import { Cpu, Zap, BarChart3, TrendingUp, Info, ArrowRight, ShieldCheck } from "
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "Claude 3.7 vs GPT-5: 2026 Token Efficiency Test",
+  title: "AI Model Token Efficiency Test",
   description: "See which AI model gives you more words for your dollar in our latest 2026 benchmark.",
   path: "/tools/ai-token-calculator/guides/ai-model-token-efficiency",
 });

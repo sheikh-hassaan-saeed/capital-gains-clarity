@@ -4,7 +4,7 @@ import { BookOpen, Clock, Tag, ChevronRight, CheckCircle } from "lucide-react";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "AMA Works Cited vs. Reference List: 2026 Style Guide",
+  title: "AMA Works Cited vs. Reference List",
   description: "Confused about ama works cited? Learn the difference between a bibliography and a reference list in AMA 11th edition style.",
   path: "/tools/ama-citation-generator/blog/ama-works-cited-vs-reference-list",
   icon: "/ama-citation-favicon.png",

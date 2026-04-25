@@ -53,22 +53,22 @@ export const TOOLS = [
 
 export const AMA_BLOG_POSTS = [
   {
-    title: "How to Cite AMA 11th Edition: The Ultimate Guide",
+    title: "AMA 11th Edition Citation Guide",
     slug: "how-to-cite-ama-11th-edition",
     path: "/tools/ama-citation-generator/blog/how-to-cite-ama-11th-edition",
   },
   {
-    title: "How to Cite a Website in AMA Style: A 2026 Step-by-Step Guide",
+    title: "How to Cite a Website in AMA Style",
     slug: "how-to-cite-a-website-ama",
     path: "/tools/ama-citation-generator/blog/how-to-cite-a-website-ama",
   },
   {
-    title: "AMA Works Cited vs. Reference List: Which One Should You Use?",
+    title: "AMA Works Cited vs. Reference List",
     slug: "ama-works-cited-vs-reference-list",
     path: "/tools/ama-citation-generator/blog/ama-works-cited-vs-reference-list",
   },
   {
-    title: "5 Common AMA Citation Mistakes (And How to Fix Them)",
+    title: "5 Common AMA Citation Mistakes & Fixes",
     slug: "5-common-ama-citation-mistakes",
     path: "/tools/ama-citation-generator/blog/5-common-ama-citation-mistakes",
   },
@@ -145,22 +145,22 @@ export const JAPANESE_BLOG_POSTS = [
 
 export const AGE_BLOG_POSTS = [
   {
-    title: "How to Calculate Chronological Age for Standardized Testing",
+    title: "Calculate Chronological Age for Testing",
     slug: "how-to-calculate-chronological-age-for-testing",
     path: "/tools/chronological-age-calculator/blog/how-to-calculate-chronological-age-for-testing",
   },
   {
-    title: "Corrected Age: Guide for Parents of Premature Babies",
+    title: "Corrected Age for Premature Babies Guide",
     slug: "corrected-age-for-premature-babies",
     path: "/tools/chronological-age-calculator/blog/corrected-age-for-premature-babies",
   },
   {
-    title: "Chronological vs. Biological Age: The Birthday Truth",
+    title: "Chronological vs. Biological Age Truth",
     slug: "biological-vs-chronological-age",
     path: "/tools/chronological-age-calculator/blog/biological-vs-chronological-age",
   },
   {
-    title: "Beyond the Birthday: Life in Days, Weeks, and Seconds",
+    title: "Age in Days, Weeks, and Seconds Guide",
     slug: "age-in-days-weeks-seconds",
     path: "/tools/chronological-age-calculator/blog/age-in-days-weeks-seconds",
   },
@@ -168,7 +168,7 @@ export const AGE_BLOG_POSTS = [
 
 export const CRCL_BLOG_POSTS = [
   {
-    title: "How to Calculate Creatinine Clearance: Cockcroft-Gault Guide",
+    title: "CrCl Cockcroft-Gault Calculation Guide",
     slug: "cockcroft-gault-guide",
     path: "/tools/crcl-calculator/blog/cockcroft-gault-guide",
   },
@@ -178,12 +178,12 @@ export const CRCL_BLOG_POSTS = [
     path: "/tools/crcl-calculator/blog/crcl-obese-calculator",
   },
   {
-    title: "CrCl vs. eGFR: Clearing the Confusion for Better Clinical Decisions",
+    title: "CrCl vs. eGFR: Clinical Comparison",
     slug: "crcl-vs-egfr",
     path: "/tools/crcl-calculator/blog/crcl-vs-egfr",
   },
   {
-    title: "Serum Creatinine False Alarms: 5 Things That Mess With Your Kidney Tests",
+    title: "Serum Creatinine: 5 Testing False Alarms",
     slug: "serum-creatinine-false-alarms",
     path: "/tools/crcl-calculator/blog/serum-creatinine-false-alarms",
   },

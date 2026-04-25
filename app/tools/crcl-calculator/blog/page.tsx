@@ -20,14 +20,29 @@ export default function CrClBlogIndex() {
             <BookOpen className="h-3 w-3" /> Clinical Knowledge Base
           </div>
           <h1 
-            className="text-4xl md:text-6xl font-medium text-[#1a1a1a] tracking-tight mb-6"
+            className="text-4xl md:text-6xl font-bold text-[#1a1a1a] tracking-tight mb-8"
             style={{ lineHeight: '1.2' }}
           >
-            Clinical Guides & <br className="hidden md:block" /> Renal Insights
+            CrCl Calculator: <br className="hidden md:block" /> Clinical Hub
           </h1>
-          <p className="text-gray-500 text-lg md:text-xl max-w-2xl mx-auto font-medium leading-relaxed">
-            Evidence-based perspectives on renal function, drug dosing nuances, and the latest clinical standards.
+          <p className="text-gray-500 text-lg md:text-xl max-w-2xl mx-auto font-medium leading-relaxed mb-12">
+            Evidence-based perspectives on renal function, drug dosing nuances, and the latest 2026 clinical standards.
           </p>
+
+          <div className="grid md:grid-cols-2 gap-8 text-left max-w-3xl mx-auto mt-12 p-10 bg-white rounded-[2.5rem] border border-slate-200 shadow-sm">
+            <div className="space-y-3">
+              <h3 className="font-bold text-gray-900">Precision Methodology</h3>
+              <p className="text-sm text-gray-500 leading-relaxed font-medium">
+                Our guides are rooted in the Cockcroft-Gault equation and contemporary 2026 renal dosing adjustments for geriatric and obese populations.
+              </p>
+            </div>
+            <div className="space-y-3 border-l border-slate-100 pl-8">
+              <h3 className="font-bold text-gray-900">Safety Compliance</h3>
+              <p className="text-sm text-gray-500 leading-relaxed font-medium">
+                We analyze the pharmacological impact of renal clearance on drug-drug interactions and toxicity management in intensive care settings.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 

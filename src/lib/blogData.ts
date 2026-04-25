@@ -8,9 +8,9 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
-    title: "States with No Capital Gains Tax 2026: Strategy Guide",
+    title: "No Capital Gains Tax States 2026",
     slug: "understanding-capital-gains-taxes-2026",
-    excerpt: "Compare 2026 capital gains tax by state. See why New Jersey residents pay ordinary income rates while Texas and Florida offer 0% state tax on asset sales.",
+    excerpt: "Compare 2026 capital gains tax by state. See why New Jersey residents pay ordinary rates while Texas and Florida offer 0% state tax on asset sales.",
     content: `
 <div class="bg-primary/5 border border-primary/10 rounded-2xl p-6 md:p-8 my-8">
   <p class="m-0 text-[#1a1a2e] font-bold mb-2">💡 Key Concept for 2026</p>
@@ -307,9 +307,9 @@ export const blogPosts: BlogPost[] = [
     date: "2026-04-17",
   },
   {
-    title: "Real Estate Capital Gains: 2026 Home Sale Guide",
+    title: "Real Estate Capital Gains: 2026 Guide",
     slug: "capital-gains-tax-on-real-estate-guide",
-    excerpt: "Learn how to calculate 2026 capital gains tax on home sales. Discover how the $250k/$500k exclusion and capital improvements can zero out your IRS bill.",
+    excerpt: "Learn how to calculate 2026 capital gains tax on home sales. Discover how the $250k/$500k exclusion and improvements can zero out your IRS bill.",
     content: `
 <h2>Capital Gains Tax on Sale of Property (2026 Ultimate Guide)</h2>
 
@@ -656,9 +656,9 @@ export const blogPosts: BlogPost[] = [
     date: "2026-04-17",
   },
   {
-    title: "Investor’s Tax Guide: Stock & Crypto Gains 2026",
+    title: "Tax Guide: Stock & Crypto Gains 2026",
     slug: "crypto-and-stock-capital-gains-tax-2026",
-    excerpt: "Master 2026 tax rules for stocks and crypto. Understand Form 1099-DA, the wash sale rule loophole, and how tax-loss harvesting offsets your short-term gains.",
+    excerpt: "Master 2026 tax rules for stocks and crypto. Understand Form 1099-DA, wash sale rules, and how tax-loss harvesting offsets your short-term gains.",
     content: `
 <h2>2026 Investor’s Tax Guide: How to Handle Stock and Crypto Gains (and Avoid the Wash Sale Trap)</h2>
 
@@ -996,9 +996,9 @@ export const blogPosts: BlogPost[] = [
     date: "2026-04-17",
   },
   {
-    title: "Inherited Property Capital Gains: 2026 Tax Rules",
+    title: "Inherited Property Capital Gains: 2026 Rules",
     slug: "capital-gains-tax-on-inherited-property-2026",
-    excerpt: "Navigate 2026 inherited property taxes. Learn how the stepped-up basis and the $15M federal estate tax exemption protect your family’s legacy from high taxes.",
+    excerpt: "Navigate 2026 inherited property taxes. Learn how the stepped-up basis and federal exemptions protect your family’s legacy from high taxes.",
     content: `
 <h2>Inherited Property and Capital Gains: 2026 Rules for Stepped-Up Basis</h2>
 
@@ -1316,9 +1316,9 @@ export const blogPosts: BlogPost[] = [
 
 export const SAAS_BLOG_POSTS: BlogPost[] = [
   {
-    title: "The LTV:CAC Master Guide: Optimizing SaaS Economics in 2026",
+    title: "LTV:CAC Master Guide",
     slug: "ltv-cac-master-guide-2026",
-    excerpt: "In 2026, the era of 'unlimited burn' is over. Learn how to audit your unit economics using the LTV CAC ratio calculator and maintain elite valuations with our 1,200+ word master guide.",
+    excerpt: "In 2026, the era of 'unlimited burn' is over. Learn how to audit your unit economics using our master guide and maintain elite SaaS valuations.",
     content: `
 <div class="bg-primary/5 border border-primary/10 rounded-2xl p-6 md:p-8 my-12 text-left">
   <p class="m-0 text-slate-900 font-bold mb-2">💡 2026 Executive Summary</p>
@@ -1390,7 +1390,7 @@ export const SAAS_BLOG_POSTS: BlogPost[] = [
     date: "2026-04-25",
   },
   {
-    title: "The SaaS Churn Survival Manual: 2026 Benchmarks",
+    title: "SaaS Churn Survival Manual",
     slug: "saas-churn-survival-manual-2026",
     excerpt: "Retention is the new growth. Master logo churn, revenue churn, and negative churn strategies with our comprehensive 2026 SaaS survival manual.",
     content: `
@@ -1461,7 +1461,7 @@ export const SAAS_BLOG_POSTS: BlogPost[] = [
     date: "2026-04-25",
   },
   {
-    title: "The CAC Payback Period Guide: 2026 Capital Efficiency",
+    title: "CAC Payback Period Guide",
     slug: "cac-payback-period-guide-2026",
     excerpt: "In a high-interest-rate environment, the SaaS payback period is the engine of growth. Learn how to achieve a <6 month breakeven with our 2026 audit guide.",
     content: `
@@ -1544,7 +1544,7 @@ export const SAAS_BLOG_POSTS: BlogPost[] = [
     date: "2026-04-25",
   },
   {
-    title: "AI Economics: Future-Proofing SaaS Margins in 2026",
+    title: "AI Economics: Future-Proofing Margins",
     slug: "ai-economics-future-proofing-2026",
     excerpt: "The 'Inference Tax' is real. Learn how AI infrastructure and usage-based pricing are changing the 2026 SaaS unit economics landscape.",
     content: `

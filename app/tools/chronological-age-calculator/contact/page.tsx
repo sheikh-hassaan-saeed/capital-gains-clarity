@@ -23,7 +23,7 @@ export default function Contact() {
         
         <div className="mb-12">
           <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground mb-4">
-            Contact the <span className="text-primary-glow">Lab.</span>
+            Age Calculator: Contact Support
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
             Have specialized questions about our calculation methodology, need support with institutional research data, or found a suspicious result in a leap-year calculation? Our engineering team is dedicated to maintaining the absolute precision of our chronological age utilities.

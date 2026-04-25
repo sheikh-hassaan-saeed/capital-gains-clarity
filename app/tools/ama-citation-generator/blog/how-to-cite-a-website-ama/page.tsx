@@ -4,7 +4,7 @@ import { BookOpen, Clock, Tag, ChevronRight, CheckCircle } from "lucide-react";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "How to Cite a Website in AMA Style: 11th Edition Guide",
+  title: "How to Cite a Website in AMA Style",
   description: "Learn the exact ama website citation format. Step-by-step guide on how to cite websites with or without authors, including dates and URL rules.",
   path: "/tools/ama-citation-generator/blog/how-to-cite-a-website-ama",
   icon: "/ama-citation-favicon.png",

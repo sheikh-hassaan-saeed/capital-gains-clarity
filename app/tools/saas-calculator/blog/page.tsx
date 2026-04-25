@@ -12,12 +12,27 @@ export const metadata = constructMetadata({
 export default function SaaSBlog() {
   return (
     <div className="mx-auto max-w-5xl w-full px-4 py-16">
-      <div className="mb-12 text-left">
+      <div className="mb-16 text-left max-w-4xl">
         <div className="text-sm font-bold uppercase tracking-widest text-emerald-600 mb-2">VC-Grade Insights</div>
-        <h1 className="text-4xl font-bold text-slate-900 mb-4 leading-[1.2]">SaaS Unit Economics Guides</h1>
-        <p className="text-lg text-slate-600">
-          Master LTV, CAC, and retention with our 2026 SaaS growth playbooks.
+        <h1 className="text-4xl md:text-6xl font-black text-slate-900 mb-6 leading-[1.1] tracking-tight">SaaS Calculator: <span className="text-emerald-600">Economics Hub</span></h1>
+        <p className="text-xl text-slate-600 leading-relaxed mb-12">
+          Master the financial foundations of modern software. In 2026, unit economics are the differentiator between growth and survival. Our guides help you navigate the math of LTV, CAC, and retention.
         </p>
+
+        <div className="grid md:grid-cols-2 gap-8 mb-16 p-10 bg-slate-50 rounded-[2.5rem] border-2 border-slate-100 shadow-inner">
+          <div className="space-y-3">
+            <h3 className="font-bold text-slate-900">2026 Benchmarking</h3>
+            <p className="text-sm text-slate-500 leading-relaxed">
+              Our guides utilize the latest 2026 market data, accounting for the new "Inference Tax" and shifted capital efficiency standards.
+            </p>
+          </div>
+          <div className="space-y-3">
+            <h3 className="font-bold text-slate-900">Growth Optimization</h3>
+            <p className="text-sm text-slate-500 leading-relaxed">
+              Learn how to transition from basic metric tracking to strategic financial modeling for your Series A/B rounds.
+            </p>
+          </div>
+        </div>
       </div>
       
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">

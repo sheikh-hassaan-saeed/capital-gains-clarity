@@ -14,7 +14,7 @@ export default function FractionBlog() {
     <div className="mx-auto max-w-5xl w-full px-4 py-16">
       <div className="mb-16 text-left">
         <div className="text-sm font-bold uppercase tracking-widest text-[#6c63ff] mb-4">The Mathematical Insight Lab</div>
-        <h1 className="text-4xl md:text-5xl font-bold text-[#1a1a2e] mb-6 leading-[1.2] font-sans">Fraction & Percentage <br className="hidden md:block" /> Master Guides</h1>
+        <h1 className="text-4xl md:text-5xl font-bold text-[#1a1a2e] mb-6 leading-[1.2] font-sans">Fraction Calculator: <br className="hidden md:block" /> Mathematical Hub</h1>
         <p className="text-xl text-slate-600 leading-relaxed max-w-3xl mb-8">
           Welcome to our specialized repository of mathematical conversion logic. In 2026, the demand for high-precision calculation has never been higher. Whether you are a student mastering the basics or a professional requiring quick conversion cheat sheets, our expert-authored guides provide the deterministic clarity you need.
         </p>

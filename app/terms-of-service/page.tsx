@@ -4,7 +4,7 @@ import TermsOfService from "@/views/TermsOfService";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "Terms of Service: User Agreement & Usage License",
+  title: "Terms of Service: User Agreement",
   description: "Our legal terms and conditions. Learn about permitted use, license grants, and service limitations at Utilitymania.",
   path: "/terms-of-service",
 });

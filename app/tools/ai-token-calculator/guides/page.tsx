@@ -52,11 +52,38 @@ export default function AIGuidesHub() {
             Pricing Intelligence Hub
           </div>
           <h1 className="text-4xl md:text-6xl font-black text-slate-900 mb-6 tracking-tight">
-            Master the <span className="text-indigo-600">AI Economy</span>
+            AI Token Calculator: <span className="text-indigo-600">Technical Guides</span>
           </h1>
-          <p className="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            In 2026, tokens are the new currency. Use our technical guides to optimize your API spend and understand the math behind modern intelligence.
+          <p className="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-12">
+            In 2026, tokens are the new currency of digital intelligence. Use our technical guides to optimize your API spend and understand the math behind modern LLM scaling.
           </p>
+
+          <div className="grid md:grid-cols-3 gap-8 text-left max-w-4xl mx-auto mt-16 p-10 bg-white rounded-[2.5rem] border-2 border-slate-100 shadow-sm">
+            <div className="space-y-3">
+              <h3 className="font-bold text-slate-900 flex items-center gap-2">
+                <Cpu className="w-4 h-4 text-indigo-600" /> Tokenization 101
+              </h3>
+              <p className="text-sm text-slate-500 leading-relaxed">
+                Learn why different models (Claude 3.7 vs GPT-5) see the same sentence as a different number of tokens.
+              </p>
+            </div>
+            <div className="space-y-3 border-l-2 border-slate-50 pl-8">
+              <h3 className="font-bold text-slate-900 flex items-center gap-2">
+                <BarChart3 className="w-4 h-4 text-indigo-600" /> Cost Scaling
+              </h3>
+              <p className="text-sm text-slate-500 leading-relaxed">
+                Discover how small efficiencies in prompt engineering can lead to thousands in savings at scale.
+              </p>
+            </div>
+            <div className="space-y-3 border-l-2 border-slate-50 pl-8">
+              <h3 className="font-bold text-slate-900 flex items-center gap-2">
+                <Zap className="w-4 h-4 text-indigo-600" /> Inference Tax
+              </h3>
+              <p className="text-sm text-slate-500 leading-relaxed">
+                Understanding the hidden compute costs associated with massive context windows in 2026 models.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -5,7 +5,7 @@ import { Layers, Copy, TrendingUp, ShieldX, Search, ShieldCheck } from "lucide-r
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "Why Your Amazon Reviews are Talking About a Different Product",
+  title: "The Amazon Review Hijacking Trick Explained",
   description: "Learn how 'Review Hijacking' tricks shoppers. Use a review analysis tool to see if those 5-star ratings were stolen from another listing.",
   path: "/tools/amazon-review-checker/guides/review-hijacking-explained",
 });

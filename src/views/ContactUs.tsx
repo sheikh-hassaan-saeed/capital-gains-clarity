@@ -72,9 +72,16 @@ export default function ContactUs() {
         </div>
       </div>
 
-      <div className="mt-20 max-w-3xl mx-auto text-slate-500 text-sm leading-relaxed border-t border-slate-100 pt-10">
+      <div className="mt-20 max-w-3xl mx-auto text-slate-500 text-sm leading-relaxed border-t border-slate-100 pt-10 text-left space-y-6">
+        <h2 className="text-xl font-bold text-slate-900">UtilityMania Global Engineering</h2>
         <p>
-          Please note: For medical calculators (like CrCl), we provide technical assistance but cannot offer medical advice or patient-specific dosing recommendations. For financial tools (like SaaS or Capital Gains), our tools provide estimates and should be used in conjunction with professional financial advice.
+          Our engineering headquarters are dedicated to maintaining the mathematical integrity of every tool in the UtilityMania ecosystem. We understand that our users rely on these calculators for high-stakes decisions in finance, medicine, and research. Therefore, we treat every support ticket as a priority.
+        </p>
+        <p>
+          Please note: For medical calculators (like CrCl), we provide technical assistance regarding the Cockcroft-Gault implementation but cannot offer medical advice or patient-specific dosing recommendations. Our tools are designed for qualified professionals. For financial tools (like SaaS or Capital Gains), our tools provide estimates based on 2026 tax standards and should be used in conjunction with professional financial advice.
+        </p>
+        <p>
+          Our typical response cycle involves an initial triage within 12 hours, followed by a detailed technical review if a logic error is suspected. We appreciate the community's role in helping us maintain the world's most precise collection of digital utilities.
         </p>
       </div>
     </main>

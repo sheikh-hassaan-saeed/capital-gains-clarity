@@ -18,7 +18,7 @@ export default function ContactPage() {
         </Link>
         <div className="rounded-[2.5rem] border border-[#1E3A8A]/5 bg-white p-10 shadow-xl shadow-[#1E3A8A]/5 md:p-16">
           <h1 className="text-4xl md:text-5xl font-medium tracking-tight text-[#1E3A8A] mb-8">
-            Contact Us
+            Contact AMA Citation Support
           </h1>
           <div className="space-y-8 text-[#64748B] text-lg leading-relaxed font-medium">
             <p>
@@ -27,13 +27,19 @@ export default function ContactPage() {
 
             <h2 className="text-2xl font-medium text-[#1E3A8A] pt-4">Why Contact Research Support?</h2>
             <p className="text-base text-[#64748B]">
-              The AMA Manual of Style is a living document, and academic standards evolve. We encourage you to reach out if you:
+              The AMA Manual of Style is a living document, and academic standards evolve as new publication formats emerge. We encourage you to reach out if you:
             </p>
             <ul className="space-y-4 list-disc pl-6 text-base text-[#64748B]">
-              <li>Notice a formatting error for a specific source type (e.g., Clinical Trials, AI Datasets).</li>
-              <li>Have suggestions for new citation features or interface improvements.</li>
-              <li>Are interested in technical integration or bulk citation generation for institutional research.</li>
+              <li>Notice a formatting error for a specific source type (e.g., Clinical Trials, AI Datasets, or Preprint Servers).</li>
+              <li>Have suggestions for new citation features, batch processing, or interface accessibility improvements.</li>
+              <li>Are interested in technical integration or bulk citation generation for institutional research projects.</li>
+              <li>Want to report a bug related to DOI lookups or metadata extraction from academic databases.</li>
             </ul>
+
+            <h2 className="text-2xl font-medium text-[#1E3A8A] pt-4">Institutional & Research Partnerships</h2>
+            <p className="text-base text-[#64748B]">
+              For universities, research hospitals, and medical libraries, we offer specialized partnership opportunities. If you are interested in using our citation engine for internal departmental repositories or large-scale clinical trials, please specify "Institutional Inquiry" in your subject line. We can provide technical documentation and support for high-volume API requests.
+            </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-8 p-10 bg-[#1E3A8A]/5 rounded-[2.5rem] border border-[#1E3A8A]/10 mt-12">
               <div className="w-20 h-20 bg-[#1E3A8A] rounded-3xl flex items-center justify-center text-white shadow-2xl shadow-[#1E3A8A]/20 shrink-0">
@@ -41,7 +47,7 @@ export default function ContactPage() {
               </div>
               <div className="text-center sm:text-left flex-1 space-y-4">
                 <h3 className="text-[#1E3A8A] text-2xl font-medium">Send an Academic Inquiry</h3>
-                <p className="text-sm opacity-80 max-w-md">Our specialized research support team typically responds to all technical and academic inquiries within 24 business hours.</p>
+                <p className="text-sm opacity-80 max-w-md">Our specialized research support team typically responds to all technical and academic inquiries within 24 business hours. We prioritize emails with clear, reproducible formatting issues.</p>
                 <a 
                   href="mailto:sheikhhassaansaeed@gmail.com?subject=AMA%20Citation%20Tool%20Inquiry" 
                   className="inline-flex items-center justify-center px-10 py-4 bg-[#1E3A8A] text-white rounded-2xl font-bold uppercase tracking-widest text-xs hover:bg-[#1E3A8A]/90 transition-all shadow-xl active:scale-95"

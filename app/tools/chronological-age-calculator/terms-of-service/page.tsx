@@ -27,7 +27,7 @@ export default function TermsOfService() {
             <Scale className="h-8 w-8" />
           </div>
           <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground">
-            Terms of Service
+            Age Calculator: Terms of Service
           </h1>
         </div>
 

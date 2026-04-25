@@ -5,7 +5,7 @@ import { AlertCircle, ShieldAlert, Camera, MessageSquare, Gift, ShieldCheck } fr
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "5 Red Flags That Prove an Amazon Product is a Scam",
+  title: "5 Signs an Amazon Product is a Scam",
   description: "Stop getting fooled by fake 5-star ratings. Learn how to use a fake review checker to spot bot reviews and protect your money.",
   path: "/tools/amazon-review-checker/guides/5-signs-product-is-scam",
 });

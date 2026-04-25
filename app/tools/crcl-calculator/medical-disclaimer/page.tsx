@@ -23,7 +23,7 @@ export default function MedicalDisclaimer() {
             className="text-4xl md:text-5xl font-medium text-[#1a1a1a] tracking-tight"
             style={{ lineHeight: '1.3' }}
           >
-            Medical Disclaimer
+            CrCl Calculator: Medical Disclaimer
           </h1>
         </div>
       </div>

@@ -27,7 +27,7 @@ export default function Disclaimer() {
             <AlertTriangle className="h-8 w-8" />
           </div>
           <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground">
-            Disclaimer
+            Age Calculator: Disclaimer
           </h1>
         </div>
 

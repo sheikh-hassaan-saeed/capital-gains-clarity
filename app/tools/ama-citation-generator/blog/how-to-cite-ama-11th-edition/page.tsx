@@ -4,7 +4,7 @@ import { ArrowLeft, BookOpen, Clock, Tag, ChevronRight } from "lucide-react";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "AMA 11th Edition Citation Guide: Rules, Examples & Et Al Rule",
+  title: "AMA 11th Edition Citation Guide",
   description: "Master the AMA citation format with our 2026 guide. Learn rules for ama in-text citation, multiple authors (et al), and journal DOI formatting.",
   path: "/tools/ama-citation-generator/blog/how-to-cite-ama-11th-edition",
   icon: "/ama-citation-favicon.png",

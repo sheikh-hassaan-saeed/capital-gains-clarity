@@ -22,7 +22,7 @@ export default function Contact() {
         </Link>
         
         <h1 className="text-4xl md:text-6xl font-black tracking-tight text-slate-900 mb-8">
-          Contact the <span className="text-emerald-600">Team.</span>
+          Fraction Calculator: Contact Support
         </h1>
 
         <p className="text-lg text-slate-600 leading-relaxed mb-12 font-medium">

@@ -5,7 +5,7 @@ import { Pill, Headphones, Sparkles, Video, BarChart3, ShieldCheck } from "lucid
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "The 4 Amazon Categories Flooded With Fake Reviews",
+  title: "Amazon Categories Flooded With Fake Reviews",
   description: "Some products are more likely to be scams than others. Learn which categories need an amazon fake review detector to find the truth.",
   path: "/tools/amazon-review-checker/guides/product-types-fake-reviews",
 });

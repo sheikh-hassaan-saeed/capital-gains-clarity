@@ -20,13 +20,40 @@ const blogIcons = {
 export default function JapaneseBlogIndex() {
   return (
     <div className="container mx-auto max-w-5xl px-4 py-20 text-left">
-      <header className="mb-20 text-center max-w-3xl mx-auto">
+      <header className="mb-20 text-center max-w-4xl mx-auto">
         <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-[#1a1a2e] mb-6">
-          Japanese Naming Hub
+          Japanese Name Generator: <span className="text-primary">Cultural Hub</span>
         </h1>
-        <p className="text-xl text-slate-500 leading-relaxed">
-          Explore the linguistics, history, and cultural nuances of Japanese identity through our researcher-curated guides.
+        <p className="text-xl text-slate-500 leading-relaxed mb-12">
+          Explore the linguistics, history, and cultural nuances of Japanese identity through our researcher-curated guides. In 2026, authentic naming requires a deep understanding of Kanji and historical lineage.
         </p>
+
+        <div className="grid md:grid-cols-3 gap-8 text-left max-w-4xl mx-auto mt-16 p-10 bg-slate-50 rounded-[3rem] border border-slate-100">
+          <div className="space-y-3">
+            <h3 className="font-bold text-[#1a1a2e] flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-primary" /> Linguistic Accuracy
+            </h3>
+            <p className="text-sm text-slate-500 leading-relaxed">
+              Our 2026 naming models prioritize historical Kanji readings and modern cultural resonance.
+            </p>
+          </div>
+          <div className="space-y-3 border-l-2 border-white pl-8">
+            <h3 className="font-bold text-[#1a1a2e] flex items-center gap-2">
+              <Swords className="w-4 h-4 text-primary" /> Historical Context
+            </h3>
+            <p className="text-sm text-slate-500 leading-relaxed">
+              From Samurai clans to modern pop-culture, we analyze the evolution of Japanese names over centuries.
+            </p>
+          </div>
+          <div className="space-y-3 border-l-2 border-white pl-8">
+            <h3 className="font-bold text-[#1a1a2e] flex items-center gap-2">
+              <Book className="w-4 h-4 text-primary" /> Kanji Meanings
+            </h3>
+            <p className="text-sm text-slate-500 leading-relaxed">
+              Deep-dives into specific characters and why their meanings vary based on placement and pairing.
+            </p>
+          </div>
+        </div>
       </header>
 
       <div className="grid gap-10 md:grid-cols-2">

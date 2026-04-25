@@ -10,9 +10,12 @@ import { Mail, MessageSquare, Globe } from "lucide-react";
 
 export default function Contact() {
   return (
-    <LegalLayout title="Contact Us">
+    <LegalLayout title="Contact AI Token Support">
+      <p className="text-xl text-slate-700 leading-relaxed mb-8 font-medium">
+        Precision is the foundation of the AI Token Calculator. Whether you're an LLM researcher auditing model efficiency, a startup founder forecasting your 2026 inference budget, or a developer debugging tokenizer logic, our support lab is here to assist.
+      </p>
       <p className="text-lg text-slate-600 leading-relaxed mb-8">
-        Have questions about our AI token estimation logic, need to report a pricing discrepancy, or want to suggest a new model for inclusion? Our specialized support team is dedicated to ensuring that the UtilityMania AI Token Calculator remains the industry standard for financial transparency in the AI sector. We welcome feedback from developers, businesses, and curious users alike.
+        We understand that AI pricing is a moving target. If you notice a discrepancy in our Claude 3.7 or GPT-5 price benchmarks, or if you've discovered a new specialized model that deserves a spot in our cost comparison engine, your feedback is invaluable. Our mission is to maintain the most accurate, zero-latency financial utility for the generative AI sector.
       </p>
 
       <div className="grid sm:grid-cols-2 gap-8 mt-12">

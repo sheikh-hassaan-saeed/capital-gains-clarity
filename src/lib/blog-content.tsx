@@ -2,7 +2,7 @@ import React from "react";
 
 export const BLOG_CONTENT: Record<string, { title: string; content: React.ReactNode }> = {
   "fraction-math": {
-    title: "How to Turn a Fraction into a Percent: The Ultimate 2026 Guide",
+    title: "How to Turn a Fraction into a Percent",
     content: (
       <div className="space-y-6">
         <p className="italic">Mastering the art of fraction to percentage conversion in a world of digital finance and AI-driven mathematics.</p>
@@ -122,7 +122,7 @@ export const BLOG_CONTENT: Record<string, { title: string; content: React.ReactN
     ),
   },
   "percentages-in-daily-life": {
-    title: "Percentages in Daily Life: Why Accuracy Matters in 2026",
+    title: "Percentages in Daily Life Guide",
     content: (
       <div className="space-y-6">
         <p className="italic">From inflation-proof grocery shopping to spotting hidden food delivery fees—master the "Street-Smart" math of 2026.</p>
@@ -206,7 +206,7 @@ export const BLOG_CONTENT: Record<string, { title: string; content: React.ReactN
     ),
   },
   "mixed-fractions": {
-    title: "How to Convert Mixed Fractions to Percentages: The 2026 Expert Guide",
+    title: "Convert Mixed Fractions to Percentages",
     content: (
       <div className="space-y-6">
         <p className="italic">A masterclass in technical math conversion—handling mixed numbers, improper fractions, and infinite repeating decimals with absolute precision.</p>
@@ -273,7 +273,7 @@ export const BLOG_CONTENT: Record<string, { title: string; content: React.ReactN
     ),
   },
   "conversion-cheat-sheet": {
-    title: "Fraction to Percent Conversion Cheat Sheet: 2026 Math Reference Guide",
+    title: "Fraction to Percent Cheat Sheet",
     content: (
       <div className="space-y-6">
         <h3 className="text-xl font-bold text-[#1a1a2e]">Introduction</h3>

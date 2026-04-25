@@ -9,19 +9,24 @@ export const metadata = constructMetadata({
 
 export default function Contact() {
   return (
-    <JapaneseLegalLayout title="Contact Us">
-      <p className="text-lg text-slate-600 leading-relaxed mb-10 font-medium">
-        Have questions, feedback, or need support with our Japanese Name Generator? We'd love to hear from you. Our team is dedicated to providing high-quality, culturally authentic tools, and we take every piece of user feedback seriously as part of our mission to improve the linguistic integrity of our generators.
+    <JapaneseLegalLayout title="Contact Japanese Naming Lab">
+      <p className="text-xl text-slate-700 leading-relaxed mb-10 font-medium">
+        Linguistic precision and cultural authenticity are the pillars of the Utilitymania Japanese Naming Lab. Whether you're a writer, developer, or researcher, our support team is ready to assist with your specific naming requirements.
       </p>
       
+      <h2>Linguistic Accuracy & Bug Reporting</h2>
+      <p>
+        The Japanese language is a complex ecosystem of kanji, hiragana, and katakana. While our algorithms are built on high-precision phonetic databases, linguistic nuances can be vast. If you discover a discrepancy in a kanji meaning, a pronunciation guide error, or a UI bug that prevents you from generating the perfect name, please report it immediately. We prioritize reports that include the specific name and the cultural context involved.
+      </p>
+
       <h2>Why Contact the Naming Lab?</h2>
       <p>
-        The nuances of the Japanese language and its deep cultural history are vast. Whether you have discovered a minor bug in the interface, noticed a potential linguistic discrepancy in our kanji database, or have a creative suggestion for a new naming category—such as historical Heian-era titles, mythical creature monikers, or specialized surnames—your input helps us maintain the standard of excellence that Utilitymania users expect. 
+        Whether you have discovered a minor bug in the interface, noticed a potential linguistic discrepancy in our kanji database, or have a creative suggestion for a new naming category—such as historical Heian-era titles, mythical creature monikers, or specialized surnames—your input helps us maintain the standard of excellence that Utilitymania users expect. 
       </p>
 
       <h2>Support for Creators and Researchers</h2>
       <p>
-        Are you a novelist, game developer, or academic researcher using our tools for a professional project? If you have specific questions about the frequency of certain kanji combinations or need assistance with custom name research for a large-scale project, please reach out. We prioritize inquiries that help push the boundaries of how our naming lab can be used for storytelling and education.
+        Are you a novelist, game developer, or academic researcher using our tools for a professional project? If you have specific questions about the frequency of certain kanji combinations or need assistance with custom name research for a large-scale project, please reach out. We prioritize inquiries that help push the boundaries of how our naming lab can be used for storytelling, cultural education, and world-building.
       </p>
       
       <div className="rounded-[3rem] border border-primary/20 bg-gradient-to-br from-white to-pink-50/30 p-12 text-center mt-12 shadow-2xl shadow-pink-100/50 relative overflow-hidden">
