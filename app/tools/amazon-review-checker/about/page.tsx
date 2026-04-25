@@ -1,4 +1,11 @@
 import AmazonLegalLayout from "../LegalLayout";
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "About Our AI-Powered Amazon Review Checker | Utilitymania",
+  description: "Learn about the independent methodology and consumer protection mission behind our fake review detector.",
+  path: "/tools/amazon-review-checker/about",
+});
 
 export default function AboutPage() {
   return (

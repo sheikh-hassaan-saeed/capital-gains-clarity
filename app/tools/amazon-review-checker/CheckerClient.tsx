@@ -151,6 +151,10 @@ export default function CheckerClient() {
           
           <div className="relative rounded-[2rem] border-2 border-white bg-white overflow-hidden shadow-2xl shadow-slate-300/60">
             <div className="p-6 md:p-12">
+              <div className="text-center mb-10">
+                <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4 tracking-tight">Amazon Review Checker</h1>
+                <p className="text-slate-500 text-lg font-medium">Detect fake reviews and analyze product sincerity instantly.</p>
+              </div>
               <div className="space-y-8">
                 <div>
                   <div className="flex items-center justify-between mb-4 ml-1">

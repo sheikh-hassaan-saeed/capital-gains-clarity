@@ -1,7 +1,12 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowLeft, Mail } from "lucide-react";
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Contact AMA Citation Support | Utilitymania",
+  description: "Get in touch with our citation engineering team for support, feedback, or custom academic tool requests.",
+  path: "/tools/ama-citation-generator/contact",
+});
 
 export default function ContactPage() {
   return (

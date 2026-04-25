@@ -1,4 +1,11 @@
 import AmazonLegalLayout from "../LegalLayout";
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Contact Amazon Security Lab | Utilitymania",
+  description: "Get in touch with the team behind the Amazon Review Checker for feedback or tool suggestions.",
+  path: "/tools/amazon-review-checker/contact",
+});
 import Link from "next/link";
 
 export default function ContactPage() {

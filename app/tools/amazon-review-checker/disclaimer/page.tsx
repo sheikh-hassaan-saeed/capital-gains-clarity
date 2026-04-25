@@ -1,4 +1,11 @@
 import AmazonLegalLayout from "../LegalLayout";
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Independent Disclaimer - Amazon Review Checker | Utilitymania",
+  description: "Important information regarding our independence from Amazon.com and our analysis methodology.",
+  path: "/tools/amazon-review-checker/disclaimer",
+});
 
 export default function DisclaimerPage() {
   return (

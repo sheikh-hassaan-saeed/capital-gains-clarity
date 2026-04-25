@@ -1,6 +1,13 @@
 import Link from 'next/link';
 import { SAAS_BLOG_POSTS } from '@/lib/config';
 import { BookOpen } from 'lucide-react';
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "SaaS Economics & Growth Guides | Utilitymania",
+  description: "Master LTV, CAC, and retention with our expert 2026 SaaS growth playbooks and strategy manuals.",
+  path: "/tools/saas-calculator/blog",
+});
 
 export default function SaaSBlog() {
   return (

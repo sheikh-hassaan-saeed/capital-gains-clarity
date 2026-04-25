@@ -8,7 +8,7 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
-    title: "States with No Capital Gains Tax in 2026: A Strategic Guide",
+    title: "States with No Capital Gains Tax 2026: Strategy Guide",
     slug: "understanding-capital-gains-taxes-2026",
     excerpt: "Compare 2026 capital gains tax by state. See why New Jersey residents pay ordinary income rates while Texas and Florida offer 0% state tax on asset sales.",
     content: `
@@ -307,7 +307,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-04-17",
   },
   {
-    title: "2026 Real Estate Capital Gains: How to Avoid Tax on Property Sales",
+    title: "Real Estate Capital Gains: 2026 Home Sale Guide",
     slug: "capital-gains-tax-on-real-estate-guide",
     excerpt: "Learn how to calculate 2026 capital gains tax on home sales. Discover how the $250k/$500k exclusion and capital improvements can zero out your IRS bill.",
     content: `
@@ -656,7 +656,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-04-17",
   },
   {
-    title: "2026 Investor’s Tax Guide: How to Handle Stock and Crypto Gains",
+    title: "Investor’s Tax Guide: Stock & Crypto Gains 2026",
     slug: "crypto-and-stock-capital-gains-tax-2026",
     excerpt: "Master 2026 tax rules for stocks and crypto. Understand Form 1099-DA, the wash sale rule loophole, and how tax-loss harvesting offsets your short-term gains.",
     content: `
@@ -996,7 +996,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-04-17",
   },
   {
-    title: "Inherited Property and Capital Gains: 2026 Rules for Stepped-Up Basis",
+    title: "Inherited Property Capital Gains: 2026 Tax Rules",
     slug: "capital-gains-tax-on-inherited-property-2026",
     excerpt: "Navigate 2026 inherited property taxes. Learn how the stepped-up basis and the $15M federal estate tax exemption protect your family’s legacy from high taxes.",
     content: `

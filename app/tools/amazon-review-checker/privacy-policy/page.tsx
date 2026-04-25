@@ -1,4 +1,11 @@
 import AmazonLegalLayout from "../LegalLayout";
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Privacy Policy - Amazon Review Checker | Utilitymania",
+  description: "Learn how we protect your privacy while you analyze product sincerity with our independent tools.",
+  path: "/tools/amazon-review-checker/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

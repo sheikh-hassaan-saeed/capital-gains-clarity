@@ -1,4 +1,11 @@
 import JapaneseLegalLayout from "../LegalLayout";
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Privacy Policy - Japanese Name Generator | Utilitymania",
+  description: "Learn how we protect your privacy while you discover authentic Japanese identities on our platform.",
+  path: "/tools/japanese-name-generator/privacy-policy",
+});
 
 export default function PrivacyPolicy() {
   return (

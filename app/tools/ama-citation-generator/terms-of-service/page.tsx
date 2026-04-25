@@ -1,7 +1,12 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Terms of Service - AMA Citation Tool | Utilitymania",
+  description: "Review the usage terms and academic integrity guidelines for our professional citation maker.",
+  path: "/tools/ama-citation-generator/terms-of-service",
+});
 
 export default function TermsOfServicePage() {
   return (

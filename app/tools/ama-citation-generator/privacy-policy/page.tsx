@@ -1,7 +1,12 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Privacy Policy - AMA Citation Tool | Utilitymania",
+  description: "Read our commitment to academic privacy and data protection while using our citation utilities.",
+  path: "/tools/ama-citation-generator/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

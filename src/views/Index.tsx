@@ -37,11 +37,13 @@ export default function Index() {
 
         {/* Dynamic SEO Block top */}
         <div className="mb-8 text-center">
-          {fields.state === 'MN' && (
-            <h2 className="text-xl font-semibold text-primary mb-2">Minnesota Capital Gains Tax Guide 2026</h2>
+          {fields.state === 'NJ' ? (
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4 tracking-tight">NJ Capital Gains Tax Calculator 2026</h1>
+          ) : (
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4 tracking-tight">{fields.state} Capital Gains Tax Calculator 2026</h1>
           )}
           {fields.assetClass === 'Stocks & Crypto' && (
-            <h2 className="text-lg font-medium text-muted-foreground">Professional Stock Capital Gains Tax Calculator</h2>
+            <p className="text-lg font-medium text-muted-foreground">Professional Stock Capital Gains Tax Calculator</p>
           )}
         </div>
 

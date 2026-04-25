@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { Metadata } from "next";
+import { constructMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "About Us | AMA Citation Generator",
-  description: "Learn about the mission behind the high-precision AMA 11th edition citation tool by Utilitymania.",
-};
+export const metadata: Metadata = constructMetadata({
+  title: "About Our High-Precision AMA Citation Maker | Utilitymania",
+  description: "Learn about the mission and technical standards behind our professional AMA 11th edition citation suite.",
+  path: "/tools/ama-citation-generator/about",
+});
 
 export default function AboutPage() {
   return (

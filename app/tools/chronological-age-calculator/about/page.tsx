@@ -1,5 +1,12 @@
 import Link from "next/link";
 import { ArrowLeft, Landmark, Zap, Users } from "lucide-react";
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "About Our Chronological Age Tool | Utilitymania",
+  description: "Learn about the precision engineering and clinical logic behind our professional age calculation suite.",
+  path: "/tools/chronological-age-calculator/about",
+});
 
 export default function AboutUs() {
   const toolBase = "/tools/chronological-age-calculator";

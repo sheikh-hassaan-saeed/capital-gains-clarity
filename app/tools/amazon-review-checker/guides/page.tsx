@@ -2,10 +2,13 @@ import AmazonLegalLayout from "../LegalLayout";
 import Link from "next/link";
 import { ChevronRight, BookOpen, ShieldAlert, Pill, MessageSquare, AlertTriangle, Star, Layers } from "lucide-react";
 
-export const metadata = {
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
   title: "Amazon Security Lab: Safety Guides & Methodology | UtilityMania",
   description: "Learn how to spot fake reviews, avoid scams, and protect your money while shopping on Amazon with our expert guides.",
-};
+  path: "/tools/amazon-review-checker/guides",
+});
 
 const GUIDES = [
   {

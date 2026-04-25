@@ -1,7 +1,12 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowLeft as ArrowIcon } from "lucide-react";
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Academic Disclaimer - AMA Citation Tool | Utilitymania",
+  description: "Important information regarding the automated formatting and academic validation of our citation tool.",
+  path: "/tools/ama-citation-generator/disclaimer",
+});
 
 export default function DisclaimerPage() {
   return (

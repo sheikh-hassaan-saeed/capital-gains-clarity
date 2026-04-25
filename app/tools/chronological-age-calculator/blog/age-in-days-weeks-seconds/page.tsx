@@ -1,8 +1,13 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Clock, Heart, Wind, Globe, Timer, Calculator, ArrowRight } from "lucide-react";
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Age in Days, Weeks, and Seconds: Your Life Metrics | Utilitymania",
+  description: "Beyond years: Discover your exact age in days, breaths taken, and when you'll hit your billionth second milestone.",
+  path: "/tools/chronological-age-calculator/blog/age-in-days-weeks-seconds",
+});
 
 
 

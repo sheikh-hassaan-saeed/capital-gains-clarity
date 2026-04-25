@@ -1,4 +1,11 @@
 import JapaneseLegalLayout from "../LegalLayout";
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Contact Japanese Naming Lab | Utilitymania",
+  description: "Get in touch with our team for support, feedback, or custom Japanese name research requests.",
+  path: "/tools/japanese-name-generator/contact",
+});
 
 export default function Contact() {
   return (

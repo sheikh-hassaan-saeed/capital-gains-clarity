@@ -1,5 +1,12 @@
 import Link from "next/link";
 import { ArrowLeft, Mail, MessageSquare } from "lucide-react";
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Contact Age Calculator Support | Utilitymania",
+  description: "Get in touch with our engineering team for support or feedback on our chronological age tools.",
+  path: "/tools/chronological-age-calculator/contact",
+});
 
 export default function Contact() {
   const toolBase = "/tools/chronological-age-calculator";
