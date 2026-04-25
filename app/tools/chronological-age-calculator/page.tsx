@@ -1,15 +1,12 @@
 import { AgeCalculator } from "@/components/age-calculator/AgeCalculator";
 import { AgeCalculatorSEO } from "@/components/age-calculator/AgeCalculatorSEO";
-import { Metadata } from "next";
+import { constructMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Chronological Age Calculator – Exact Age in Years, Months, Days",
+export const metadata = constructMetadata({
+  title: "Chronological Age Calculator: Years & Days",
   description: "Free Zen-style chronological age calculator. Get your exact age in years, months, days, hours & seconds, plus next-birthday countdown.",
-  keywords: "age calculator, chronological age, exact age, pediatric age calculator, SLP age calculator",
-  alternates: {
-    canonical: "https://www.utilitymania.com/tools/chronological-age-calculator",
-  },
-};
+  path: "/tools/chronological-age-calculator",
+});
 
 export default function AgeCalculatorPage() {
   return (

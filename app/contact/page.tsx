@@ -1,13 +1,13 @@
 import { Metadata } from 'next';
 import ContactUs from "@/views/ContactUs";
 
-export const metadata: Metadata = {
-  title: "Contact Us | Capital Gains Clarity",
-  description: "Get in touch with us for feedback, questions, or business inquiries.",
-  alternates: {
-    canonical: "https://www.utilitymania.com/contact",
-  },
-};
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Contact Us",
+  description: "Get in touch with the Utilitymania engineering team for feedback, feature requests, or technical support across our tool suite.",
+  path: "/contact",
+});
 
 export default function Page() {
   return <ContactUs />;

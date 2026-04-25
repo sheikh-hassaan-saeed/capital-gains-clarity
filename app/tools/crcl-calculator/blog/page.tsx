@@ -1,13 +1,14 @@
-import { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft, BookOpen, Clock, User, ChevronRight } from "lucide-react";
+import { ChevronLeft, BookOpen, Clock, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CRCL_BLOG_POSTS } from "@/lib/config";
+import { constructMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Clinical Guides & Renal Insights – UtilityMania",
+export const metadata = constructMetadata({
+  title: "Clinical Guides & Renal Insights",
   description: "Explore high-authority clinical guides on creatinine clearance, obesity dosing, and renal function monitoring.",
-};
+  path: "/tools/crcl-calculator/blog",
+});
 
 export default function CrClBlogIndex() {
   return (

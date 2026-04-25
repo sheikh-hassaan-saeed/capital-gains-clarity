@@ -1,13 +1,13 @@
 import { Metadata } from 'next';
 import About from "@/views/About";
 
-export const metadata: Metadata = {
-  title: "About Us | Capital Gains Clarity",
-  description: "Learn more about our mission to provide transparent tax estimation tools for investors.",
-  alternates: {
-    canonical: "https://www.utilitymania.com/about",
-  },
-};
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "About Us",
+  description: "Learn more about Utilitymania's mission to provide transparent, high-precision digital tools for finance, medicine, and math.",
+  path: "/about",
+});
 
 export default function Page() {
   return <About />;

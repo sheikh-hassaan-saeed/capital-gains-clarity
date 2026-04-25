@@ -1,13 +1,13 @@
 import { Metadata } from 'next';
 import Blog from "@/views/Blog";
 
-export const metadata: Metadata = {
-  title: "Tax Planning Blog | Capital Gains Clarity",
-  description: "Insights, guides, and the latest news on capital gains taxes and investing.",
-  alternates: {
-    canonical: "https://www.utilitymania.com/blog",
-  },
-};
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "The Insight Lab: Engineering & Finance Blog",
+  description: "Expert guides and analysis on capital gains taxes, clinical mathematics, and SaaS unit economics from the Utilitymania team.",
+  path: "/blog",
+});
 
 export default function Page() {
   return <Blog />;

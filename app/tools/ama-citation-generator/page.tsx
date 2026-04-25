@@ -3,7 +3,7 @@ import { AMACitationGeneratorSEO } from "../../../src/components/ama-citation-ge
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "AMA Citation Generator: Free 11th Edition Reference Maker",
+  title: "AMA Citation Generator: Free 11th Edition",
   description: "Stop struggling with manual AMA formatting. Our free AMA citation maker is the best tool for medical students and researchers. Fast, accurate, and ad-free.",
   path: "/tools/ama-citation-generator",
   icon: "/ama-citation-favicon.png",

@@ -1,13 +1,13 @@
 import { Metadata } from "next";
 import Disclaimer from "@/views/Disclaimer";
 
-export const metadata: Metadata = {
-  title: "Legal Disclaimer | Utilitymania",
-  description: "Read our legal disclaimer regarding the use of our calculators and tools.",
-  alternates: {
-    canonical: "https://www.utilitymania.com/disclaimer",
-  },
-};
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Legal Disclaimer",
+  description: "Read our comprehensive legal disclaimer regarding the informational and educational nature of our calculation tools.",
+  path: "/disclaimer",
+});
 
 export default function Page() {
   return <Disclaimer />;

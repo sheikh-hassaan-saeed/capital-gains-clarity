@@ -1,18 +1,13 @@
-import { Metadata } from "next";
 import { CrClCalculator } from "@/components/crcl-calculator/CrClCalculator";
 import { CrClSEOContent } from "@/components/crcl-calculator/CrClSEOContent";
+import { constructMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Professional CrCl Calculator – Cockcroft-Gault Equation & Clinical Guides",
+export const metadata = constructMetadata({
+  title: "Professional CrCl Calculator: Cockcroft-Gault",
   description: "Professional creatinine clearance calculator using the Cockcroft-Gault equation. Supports 24-hour urine context and pediatric reference for clinical accuracy.",
-  keywords: "CrCl calculator, creatinine clearance, cockcroft gault equation, renal function, kidney function calculator, 24 hour urine creatinine clearance calculator",
-  alternates: {
-    canonical: "https://www.utilitymania.com/tools/crcl-calculator",
-  },
-  icons: {
-    icon: "/crcl-favicon.png",
-  },
-};
+  path: "/tools/crcl-calculator",
+  icon: "/crcl-favicon.png",
+});
 
 export default function CrClCalculatorPage() {
   return (

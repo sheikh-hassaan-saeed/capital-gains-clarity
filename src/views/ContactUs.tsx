@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail } from 'lucide-react';
+import { Mail, MessageSquare, Briefcase, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { usePathname } from 'next/navigation';
 
@@ -17,33 +17,64 @@ export default function ContactUs() {
   };
 
   return (
-    <main className="mx-auto max-w-3xl w-full px-4 py-24 text-center">
-      <h1 className="text-4xl font-extrabold text-[#1a1a2e] mb-6 tracking-tight">Get in Touch</h1>
+    <main className="mx-auto max-w-5xl w-full px-4 py-24 text-center">
+      <h1 className="text-5xl font-extrabold text-[#1a1a2e] mb-6 tracking-tight">Contact the Team</h1>
       
-      <p className="text-slate-500 mb-12 max-w-2xl mx-auto text-lg leading-relaxed">
-        Have questions about our tools, feedback for improvement, or a suggestion for a new calculator? We'd love to hear from you.
+      <p className="text-slate-500 mb-20 max-w-2xl mx-auto text-xl leading-relaxed">
+        Whether you're a student, professional, or developer, we're here to help you get the most out of our tools.
       </p>
 
-      <div className="mx-auto max-w-md p-10 rounded-[2.5rem] bg-white border border-slate-100 shadow-xl shadow-slate-200/50 flex flex-col items-center">
-        <div 
-          className="h-20 w-20 rounded-3xl flex items-center justify-center mb-8 bg-primary/10 text-primary"
-        >
-          <Mail size={40} />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+        <div className="p-8 rounded-[2rem] bg-white border border-slate-100 shadow-sm text-left">
+          <MessageSquare className="w-10 h-10 text-sky-600 mb-4" />
+          <h3 className="text-xl font-bold text-slate-900 mb-3">Feature Requests</h3>
+          <p className="text-slate-500 text-sm leading-relaxed">
+            Have an idea for a new calculator or an improvement to an existing one? We prioritize our roadmap based on community feedback.
+          </p>
         </div>
-        <h2 className="text-2xl font-bold text-[#1a1a2e] mb-3">Send us a Message</h2>
-        <p className="text-sm text-slate-500 mb-10 max-w-[300px] leading-relaxed">
-          Click the button below to compose an email. We typically respond within 24–48 hours to all inquiries.
-        </p>
-        
-        <Button 
-          onClick={handleEmailClick}
-          className="h-16 px-12 rounded-2xl text-white font-bold text-xl shadow-xl shadow-primary/20 hover:scale-[1.02] transition-all duration-300"
-        >
-          Email us
-        </Button>
-        
-        <p className="mt-8 text-xs text-slate-400 font-medium italic">
-          Direct contact: <a href="mailto:sheikhhassaansaeed@gmail.com" className="text-primary hover:underline">email us</a>
+        <div className="p-8 rounded-[2rem] bg-white border border-slate-100 shadow-sm text-left">
+          <Briefcase className="w-10 h-10 text-emerald-600 mb-4" />
+          <h3 className="text-xl font-bold text-slate-900 mb-3">Partnerships</h3>
+          <p className="text-slate-500 text-sm leading-relaxed">
+            Interested in integrating our high-precision calculation engines into your own platform? Contact us for API or enterprise inquiries.
+          </p>
+        </div>
+        <div className="p-8 rounded-[2rem] bg-white border border-slate-100 shadow-sm text-left">
+          <Zap className="w-10 h-10 text-amber-600 mb-4" />
+          <h3 className="text-xl font-bold text-slate-900 mb-3">Technical Support</h3>
+          <p className="text-slate-500 text-sm leading-relaxed">
+            Found a mathematical edge case or a UI glitch? Our engineering team investigates all bug reports within 48 hours.
+          </p>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-2xl p-12 rounded-[3rem] bg-slate-900 text-white shadow-2xl relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-sky-500 rounded-full -mr-32 -mt-32 blur-[100px] opacity-20" />
+        <div className="relative z-10">
+          <div className="h-24 w-24 rounded-3xl flex items-center justify-center mx-auto mb-8 bg-sky-500/20 text-sky-400">
+            <Mail size={48} />
+          </div>
+          <h2 className="text-3xl font-bold mb-4 !text-white">Send us a Message</h2>
+          <p className="text-slate-300 mb-10 max-w-md mx-auto text-lg leading-relaxed">
+            Compose an email to our engineering team. We typically respond within 24–48 hours to all verified inquiries.
+          </p>
+          
+          <Button 
+            onClick={handleEmailClick}
+            className="h-16 px-16 rounded-2xl bg-sky-600 text-white font-bold text-xl shadow-xl shadow-sky-600/20 hover:bg-sky-700 hover:scale-[1.02] transition-all duration-300"
+          >
+            Email us
+          </Button>
+          
+          <p className="mt-8 text-sm text-slate-500 font-medium italic">
+            Direct channel: <a href="mailto:sheikhhassaansaeed@gmail.com" className="text-sky-400 hover:underline">sheikhhassaansaeed@gmail.com</a>
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-20 max-w-3xl mx-auto text-slate-500 text-sm leading-relaxed border-t border-slate-100 pt-10">
+        <p>
+          Please note: For medical calculators (like CrCl), we provide technical assistance but cannot offer medical advice or patient-specific dosing recommendations. For financial tools (like SaaS or Capital Gains), our tools provide estimates and should be used in conjunction with professional financial advice.
         </p>
       </div>
     </main>
