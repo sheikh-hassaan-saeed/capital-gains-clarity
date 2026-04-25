@@ -22,6 +22,7 @@ export default function Footer() {
   const isAgeContext = pathname?.includes("chronological-age-calculator");
   const isCrClContext = pathname?.includes("crcl-calculator");
   const isAmaContext = pathname?.includes("ama-citation-generator");
+  const isAmazonContext = pathname?.includes("amazon-review-checker");
 
   const legalPath = (path: string) => {
     if (isFractionContext) return `/tools/fraction-to-percentage-calculator${path}`;
@@ -29,6 +30,7 @@ export default function Footer() {
     if (isAgeContext) return `/tools/chronological-age-calculator${path}`;
     if (isCrClContext) return `/tools/crcl-calculator${path}`;
     if (isAmaContext) return `/tools/ama-citation-generator${path}`;
+    if (isAmazonContext) return `/tools/amazon-review-checker${path}`;
     return path;
   };
 
@@ -88,6 +90,22 @@ export default function Footer() {
         brand: "Utilitymania Research"
       };
     }
+    if (isAmazonContext) {
+      return {
+        title: "Other Tools",
+        guides: "Safety Guides",
+        posts: [
+          { title: "The Review Hijacking Trick", slug: "review-hijacking-explained", path: "/tools/amazon-review-checker/guides/review-hijacking-explained" },
+          { title: "The Truth About Star Ratings", slug: "amazon-star-rating-wrong", path: "/tools/amazon-review-checker/guides/amazon-star-rating-wrong" },
+          { title: "5 Signs a Product is a Scam", slug: "5-signs-product-is-scam", path: "/tools/amazon-review-checker/guides/5-signs-product-is-scam" },
+          { title: "High Risk Amazon Categories", slug: "product-types-fake-reviews", path: "/tools/amazon-review-checker/guides/product-types-fake-reviews" }
+        ],
+        blogRoot: "/tools/amazon-review-checker/guides",
+        desc: "Utilitymania provides independent security lab tools to help consumers identify fake reviews and incentivized feedback patterns on Amazon.",
+        disclaimer: "Review analysis results are statistical estimates based on heuristic patterns. We are 100% independent and not affiliated with Amazon.com.",
+        brand: "Utilitymania Security Lab"
+      };
+    }
     return {
       title: "Tax Tools",
       guides: "Tax Planning Guides",
@@ -102,11 +120,11 @@ export default function Footer() {
   const config = footerConfig();
 
   return (
-    <footer className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmaContext ? "theme-research" : ""} mt-auto border-t border-border bg-card py-16`}>
+    <footer className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmaContext ? "theme-research" : isAmazonContext ? "theme-sky" : ""} mt-auto border-t border-border bg-card pt-12 pb-6`}>
       <div className="mx-auto max-w-5xl px-4 flex flex-col items-center">
         
         {/* Only show Tax SEO Sections if on main site */}
-        {!isFractionContext && !isJapaneseContext && !isAgeContext && !isCrClContext && !isAmaContext && (
+        {!isFractionContext && !isJapaneseContext && !isAgeContext && !isCrClContext && !isAmaContext && !isAmazonContext && (
           <div className="w-full max-w-4xl grid grid-cols-1 sm:grid-cols-3 gap-8 text-left mb-10 pb-10 border-b border-border/50">
             <div className="space-y-3">
               <h3 className="font-medium text-foreground text-sm">US Capital Gains Tax Calculator</h3>

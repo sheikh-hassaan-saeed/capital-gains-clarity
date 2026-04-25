@@ -31,6 +31,12 @@ export const TOOLS = [
     path: "/tools/ama-citation-generator",
     description: "High-performance AMA 11th edition citation tool for journals, books, and medical research.",
   },
+  {
+    name: "Amazon Review Checker",
+    slug: "amazon-review-checker",
+    path: "/tools/amazon-review-checker",
+    description: "AI-powered fake review detector and sentiment analysis tool for Amazon shoppers.",
+  },
 ];
 
 export const AMA_BLOG_POSTS = [
@@ -53,6 +59,29 @@ export const AMA_BLOG_POSTS = [
     title: "5 Common AMA Citation Mistakes (And How to Fix Them)",
     slug: "5-common-ama-citation-mistakes",
     path: "/tools/ama-citation-generator/blog/5-common-ama-citation-mistakes",
+  },
+];
+
+export const AMAZON_BLOG_POSTS = [
+  {
+    title: "The Review Hijacking Trick",
+    slug: "review-hijacking-explained",
+    path: "/tools/amazon-review-checker/guides/review-hijacking-explained",
+  },
+  {
+    title: "The Truth About Star Ratings",
+    slug: "amazon-star-rating-wrong",
+    path: "/tools/amazon-review-checker/guides/amazon-star-rating-wrong",
+  },
+  {
+    title: "5 Signs a Product is a Scam",
+    slug: "5-signs-product-is-scam",
+    path: "/tools/amazon-review-checker/guides/5-signs-product-is-scam",
+  },
+  {
+    title: "High Risk Amazon Categories",
+    slug: "product-types-fake-reviews",
+    path: "/tools/amazon-review-checker/guides/product-types-fake-reviews",
   },
 ];
 
@@ -154,4 +183,4 @@ export const TAX_BLOG_POSTS = taxPosts.map(post => ({
   path: `/blog/${post.slug}`,
 }));
 
-export const ALL_BLOG_POSTS = [...MATH_BLOG_POSTS, ...JAPANESE_BLOG_POSTS, ...AGE_BLOG_POSTS, ...CRCL_BLOG_POSTS, ...AMA_BLOG_POSTS, ...TAX_BLOG_POSTS];
+export const ALL_BLOG_POSTS = [...MATH_BLOG_POSTS, ...JAPANESE_BLOG_POSTS, ...AGE_BLOG_POSTS, ...CRCL_BLOG_POSTS, ...AMA_BLOG_POSTS, ...AMAZON_BLOG_POSTS, ...TAX_BLOG_POSTS];

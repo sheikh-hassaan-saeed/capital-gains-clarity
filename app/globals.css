@@ -124,6 +124,22 @@
     --radius: 1rem;
   }
 
+  /* SKY Theme for Amazon Review Checker */
+  .theme-sky {
+    --background: 210 40% 98%;
+    --foreground: 215 25% 15%;
+    --card: 0 0% 100%;
+    --primary: 199 89% 48%; /* Sky 600 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 199 89% 96%; /* Sky 50 */
+    --secondary-foreground: 199 89% 20%;
+    --accent: 199 89% 94%;
+    --accent-foreground: 199 89% 30%;
+    --muted: 210 20% 95%;
+    --muted-foreground: 215 15% 45%;
+    --ring: 199 89% 48%;
+  }
+
   .theme-research .prose p, 
   .theme-research .prose li,
   .theme-research .prose span {

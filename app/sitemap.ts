@@ -31,6 +31,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/ama-citation-generator/privacy-policy",
     "/tools/ama-citation-generator/terms-of-service",
     "/tools/ama-citation-generator/disclaimer",
+    "/tools/amazon-review-checker",
+    "/tools/amazon-review-checker/guides",
+    "/tools/amazon-review-checker/about",
+    "/tools/amazon-review-checker/contact",
+    "/tools/amazon-review-checker/privacy-policy",
+    "/tools/amazon-review-checker/terms-of-service",
+    "/tools/amazon-review-checker/disclaimer",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
