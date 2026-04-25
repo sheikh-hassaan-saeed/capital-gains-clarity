@@ -5,7 +5,7 @@ import { ChevronRight, BookOpen, ShieldAlert, Pill, MessageSquare, AlertTriangle
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "Amazon Security Lab: Safety Guides & Methodology | UtilityMania",
+  title: "Amazon Security Lab: Safety Guides & Methodology",
   description: "Learn how to spot fake reviews, avoid scams, and protect your money while shopping on Amazon with our expert guides.",
   path: "/tools/amazon-review-checker/guides",
 });

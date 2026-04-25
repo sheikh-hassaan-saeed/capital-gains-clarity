@@ -1,6 +1,13 @@
 import Link from 'next/link';
 import { MATH_BLOG_POSTS } from '@/lib/config';
 import { BookOpen } from 'lucide-react';
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Fraction & Percentage Guides: Expert Math Resources",
+  description: "Master mathematical conversions with our step-by-step guides, cheat sheets, and real-world examples. Learn the logic behind fractions and percentages.",
+  path: "/tools/fraction-to-percentage-calculator/blog",
+});
 
 export default function FractionBlog() {
   return (

@@ -1,19 +1,14 @@
 
-import { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, Clock, Tag, ChevronRight, AlertCircle, CheckCircle } from "lucide-react";
+import { constructMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = constructMetadata({
   title: "5 Common AMA Citation Mistakes & How to Fix Them (2026)",
   description: "Don't let small errors ruin your medical paper. Learn the top 5 ama style citation mistakes involving punctuation, abbreviations, and DOIs.",
-  keywords: "ama style citation, ama citing, ama bibliography, ama referencing, cite ama",
-  alternates: {
-    canonical: "https://www.utilitymania.com/tools/ama-citation-generator/blog/5-common-ama-citation-mistakes",
-  },
-  icons: {
-    icon: "/ama-citation-favicon.png",
-  },
-};
+  path: "/tools/ama-citation-generator/blog/5-common-ama-citation-mistakes",
+  icon: "/ama-citation-favicon.png",
+});
 
 export default function AMAMistakesBlog() {
   return (

@@ -1,3 +1,11 @@
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Terms of Service - Chronological Age Tool",
+  description: "Review the usage terms and intellectual property rights for our age calculation software.",
+  path: "/tools/chronological-age-calculator/terms-of-service",
+});
+
 import Link from "next/link";
 import { ArrowLeft, Scale } from "lucide-react";
 

@@ -4,7 +4,7 @@ import { BookOpen } from 'lucide-react';
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "SaaS Economics & Growth Guides | Utilitymania",
+  title: "SaaS Economics & Growth Guides",
   description: "Master LTV, CAC, and retention with our expert 2026 SaaS growth playbooks and strategy manuals.",
   path: "/tools/saas-calculator/blog",
 });

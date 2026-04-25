@@ -3,7 +3,7 @@ import { ArrowLeft, Landmark, Zap, Users } from "lucide-react";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "About Our Chronological Age Tool | Utilitymania",
+  title: "About Our Chronological Age Tool",
   description: "Learn about the precision engineering and clinical logic behind our professional age calculation suite.",
   path: "/tools/chronological-age-calculator/about",
 });
@@ -51,17 +51,33 @@ export default function AboutUs() {
           </div>
         </div>
 
-        <section className="prose prose-slate max-w-none text-slate-600 leading-relaxed font-medium space-y-8">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">The Story Behind the Ticker</h2>
-          <p>
-            Calculating chronological age seems simple until you encounter a leap year or a child born 10 weeks early. We built this tool after seeing manual math errors affect clinical reports.
-          </p>
-          <p>
-            Our "Aura Edition" represents our commitment to blending heavy-duty clinical precision with the calm, focused aesthetic of Zen. We believe that tools should not only be accurate—they should be a joy to use.
-          </p>
-          <p>
-            Utilitymania is a solo project founded in 2024, now expanding into a hub for cultural naming, complex financial math, and clinical calculators.
-          </p>
+        <section className="prose prose-slate max-w-none text-slate-600 leading-relaxed font-medium space-y-12">
+          <div className="space-y-6">
+            <h2 className="text-3xl font-black text-slate-900 tracking-tight">The Science of Chronological Precision</h2>
+            <p>
+              At first glance, calculating chronological age seems like a trivial task of subtraction. However, anyone who has worked in clinical or educational settings knows that precision isn't just a goal—it is a requirement. When you encounter complex variables like leap years, the "borrowing method" for days and months, or the high-stakes calculations required for premature infants, manual errors become a significant risk.
+            </p>
+            <p>
+              We built this tool after seeing how frequent math errors could ripple through clinical reports, potentially affecting a child's eligibility for specialized services. Our engine utilizes high-fidelity Gregorian algorithms to ensure that every result is 100% accurate, providing clinicians and researchers with the peace of mind they need to focus on their assessments rather than their arithmetic.
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            <h2 className="text-3xl font-black text-slate-900 tracking-tight">Clinical Authority: Corrected Age Logic</h2>
+            <p>
+              One of the most critical features of our platform is the advanced handling of <strong>Corrected Age</strong> for premature babies. Following pediatric guidelines, our tool accounts for gestational age, allowing parents and medical professionals to track development milestones based on a baby's due date rather than their birth date. This specialized logic is essential for ensuring that early intervention programs are appropriately tailored to a child's biological development.
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            <h2 className="text-3xl font-black text-slate-900 tracking-tight">The UtilityMania Philosophy</h2>
+            <p>
+              Our "Aura Edition" represents our broader commitment to blending heavy-duty mathematical precision with a calm, focused aesthetic. We believe that tools should not only be accurate—they should be a joy to use. By removing the cognitive load of complex calculations, we empower our users to make better, data-driven decisions.
+            </p>
+            <p>
+              UtilityMania is an independent project dedicated to the democratization of precision software. We are constantly expanding into new domains, from cultural naming generators to complex financial modeling, all while maintaining the same "privacy-first" and "free-for-all" ethos that started it all.
+            </p>
+          </div>
         </section>
 
         <div className="mt-24 p-12 rounded-[3rem] bg-slate-900 text-center relative overflow-hidden">

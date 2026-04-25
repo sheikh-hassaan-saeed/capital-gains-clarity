@@ -1,4 +1,11 @@
+import { constructMetadata } from "@/lib/seo";
 import LegalLayout from "../LegalLayout";
+
+export const metadata = constructMetadata({
+  title: "Privacy Policy - AI Token Calculator",
+  description: "Learn about our zero-retention policy and how we protect your prompt IP while calculating AI costs.",
+  path: "/tools/ai-token-calculator/privacy-policy",
+});
 
 export default function PrivacyPolicy() {
   return (

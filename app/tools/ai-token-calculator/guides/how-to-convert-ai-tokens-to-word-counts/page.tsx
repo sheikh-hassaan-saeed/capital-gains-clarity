@@ -2,10 +2,13 @@ import LegalLayout from "../../LegalLayout";
 import Link from "next/link";
 import { Cpu, Zap, BarChart3, Info, ShieldCheck, ArrowRight } from "lucide-react";
 
-export const metadata = {
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
   title: "AI Token to Word Converter: 2026 Claude & GPT Guide",
-  description: "Master the ai token vs word math. Learn 2026 ratios for Claude 4.6 and GPT-5, and stop overpaying for your AI API usage.",
-};
+  description: "Master the ai token vs word math. Learn 2026 ratios for Claude 4.6 and GPT-5.",
+  path: "/tools/ai-token-calculator/guides/how-to-convert-ai-tokens-to-word-counts",
+});
 
 export default function TokenConverterGuide() {
   return (

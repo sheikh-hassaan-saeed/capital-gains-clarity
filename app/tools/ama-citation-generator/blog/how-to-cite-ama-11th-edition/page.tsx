@@ -1,19 +1,14 @@
 
-import { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Clock, Tag, ChevronRight } from "lucide-react";
+import { constructMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = constructMetadata({
   title: "AMA 11th Edition Citation Guide: Rules, Examples & Et Al Rule",
   description: "Master the AMA citation format with our 2026 guide. Learn rules for ama in-text citation, multiple authors (et al), and journal DOI formatting.",
-  keywords: "ama citation format, ama 11th edition citation generator, ama style citation, ama in-text citation, ama format citation",
-  alternates: {
-    canonical: "https://www.utilitymania.com/tools/ama-citation-generator/blog/how-to-cite-ama-11th-edition",
-  },
-  icons: {
-    icon: "/ama-citation-favicon.png",
-  },
-};
+  path: "/tools/ama-citation-generator/blog/how-to-cite-ama-11th-edition",
+  icon: "/ama-citation-favicon.png",
+});
 
 export default function AMABlogPost() {
   return (

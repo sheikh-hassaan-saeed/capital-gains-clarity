@@ -1,19 +1,14 @@
 
-import { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, Clock, Tag, ChevronRight, CheckCircle } from "lucide-react";
+import { constructMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = constructMetadata({
   title: "AMA Works Cited vs. Reference List: 2026 Style Guide",
   description: "Confused about ama works cited? Learn the difference between a bibliography and a reference list in AMA 11th edition style.",
-  keywords: "ama works cited, ama bibliography, ama referencing, ama reference style, citation bib ama",
-  alternates: {
-    canonical: "https://www.utilitymania.com/tools/ama-citation-generator/blog/ama-works-cited-vs-reference-list",
-  },
-  icons: {
-    icon: "/ama-citation-favicon.png",
-  },
-};
+  path: "/tools/ama-citation-generator/blog/ama-works-cited-vs-reference-list",
+  icon: "/ama-citation-favicon.png",
+});
 
 export default function AMAWorksCitedBlog() {
   return (

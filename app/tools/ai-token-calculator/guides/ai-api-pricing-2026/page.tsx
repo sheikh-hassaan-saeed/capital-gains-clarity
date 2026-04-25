@@ -2,10 +2,13 @@ import LegalLayout from "../../LegalLayout";
 import Link from "next/link";
 import { DollarSign, Zap, TrendingDown, Target, ArrowRight, ShieldCheck, Calculator } from "lucide-react";
 
-export const metadata = {
-  title: "AI API Pricing Guide 2026: GPT-5 vs Claude vs DeepSeek | UtilityMania",
-  description: "Stop guessing your API spend. Compare api cost per million tokens and learn how to use Caching and Batching to save 90%.",
-};
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "AI API Pricing Guide 2026: GPT-5 & Claude",
+  description: "Compare api cost per million tokens and learn how to use Caching and Batching to save 90%.",
+  path: "/tools/ai-token-calculator/guides/ai-api-pricing-2026",
+});
 
 export default function ApiPricingGuide() {
   return (

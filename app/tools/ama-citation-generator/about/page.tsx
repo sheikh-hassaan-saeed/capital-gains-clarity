@@ -4,7 +4,7 @@ import { constructMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = constructMetadata({
-  title: "About Our High-Precision AMA Citation Maker | Utilitymania",
+  title: "About Our High-Precision AMA Citation Maker",
   description: "Learn about the mission and technical standards behind our professional AMA 11th edition citation suite.",
   path: "/tools/ama-citation-generator/about",
 });
@@ -23,14 +23,25 @@ export default function AboutPage() {
           </h1>
           <div className="mt-8 space-y-8 text-[#334155] text-lg leading-relaxed font-medium">
             <p>
-              The AMA Citation Generator is a specialized branch of Utilitymania dedicated to providing high-precision academic tools for medical and scientific researchers. 
+              The UtilityMania AMA Citation Generator is a specialized digital laboratory dedicated to providing high-precision academic tools for medical students, healthcare professionals, and scientific researchers. In an era where research integrity is paramount, we recognize that the smallest formatting error in a bibliography can undermine the perceived credibility of an otherwise groundbreaking study.
             </p>
             <p>
-              In a world where research integrity is paramount, our mission is to simplify the complex rules of the AMA Manual of Style (11th Edition) into an intuitive, real-time interface. We believe that researchers should spend their time on discovery, not on debugging bibliography punctuation.
+              Our core mission is to simplify the complex and often counter-intuitive rules of the <strong>AMA Manual of Style (11th Edition)</strong> into an intuitive, real-time interface. We believe that researchers should spend their cognitive energy on the discovery of new life-saving treatments and the analysis of clinical data—not on debugging the placement of a semicolon or the italicization of journal abbreviations.
             </p>
-            <h2 className="text-2xl font-medium text-[#1E3A8A] pt-4">Our Standard of Precision</h2>
+            
+            <h2 className="text-3xl font-medium text-[#1E3A8A] pt-8 mb-4 tracking-tight">Our Standard of Academic Precision</h2>
             <p>
-              Every algorithm behind our citation engine is manually verified against official AMA 11th edition samples. From the nuances of pluralizing "et al" to the specific placement of DOIs and access dates, our tool ensures your work meets the rigorous standards of top-tier medical journals like JAMA and The Lancet.
+              Unlike generic citation bots, every algorithm behind our engine is manually calibrated and verified against official AMA 11th edition samples. We have built specialized logic to handle the most difficult edge cases in medical publishing:
+            </p>
+            <ul className="space-y-4 list-disc pl-6">
+              <li><strong>Author Nuance:</strong> Precise handling of author lists, including the correct pluralization of "et al" and the specific ranking of corporate vs. individual authors.</li>
+              <li><strong>Digital Identifiers:</strong> Automated DOI and PMID placement that adheres to the latest 2026 digital citation standards for open-access journals.</li>
+              <li><strong>Source Diversity:</strong> From high-impact journals like JAMA and The Lancet to modern AI-assisted research papers and data repositories.</li>
+            </ul>
+
+            <h2 className="text-3xl font-medium text-[#1E3A8A] pt-8 mb-4 tracking-tight">Zero-Cost, Independent Research</h2>
+            <p>
+              UtilityMania is 100% independent. We provide these professional-grade academic tools for free because we believe in the democratization of scientific knowledge. By removing the financial and technical barriers to perfect formatting, we help ensure that students and independent researchers from every corner of the globe can present their work with the same professional polish as established medical institutions.
             </p>
           </div>
         </div>

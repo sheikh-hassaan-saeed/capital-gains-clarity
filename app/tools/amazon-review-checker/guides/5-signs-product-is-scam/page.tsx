@@ -2,10 +2,13 @@ import AmazonLegalLayout from "../../LegalLayout";
 import Link from "next/link";
 import { AlertCircle, ShieldAlert, Camera, MessageSquare, Gift, ShieldCheck } from "lucide-react";
 
-export const metadata = {
-  title: "5 Red Flags That Prove an Amazon Product is a Scam | UtilityMania",
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "5 Red Flags That Prove an Amazon Product is a Scam",
   description: "Stop getting fooled by fake 5-star ratings. Learn how to use a fake review checker to spot bot reviews and protect your money.",
-};
+  path: "/tools/amazon-review-checker/guides/5-signs-product-is-scam",
+});
 
 export default function ScamSignsGuide() {
   return (

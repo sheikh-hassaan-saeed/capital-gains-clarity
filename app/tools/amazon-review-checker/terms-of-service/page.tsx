@@ -2,7 +2,7 @@ import AmazonLegalLayout from "../LegalLayout";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "Terms of Service - Amazon Review Checker | Utilitymania",
+  title: "Terms of Service - Amazon Review Checker",
   description: "Review the usage terms for our independent AI-powered Amazon review analysis tool.",
   path: "/tools/amazon-review-checker/terms-of-service",
 });

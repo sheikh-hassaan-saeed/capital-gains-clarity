@@ -2,10 +2,13 @@ import LegalLayout from "../../LegalLayout";
 import Link from "next/link";
 import { Layers, Zap, Info, ShieldAlert, ArrowRight, BrainCircuit } from "lucide-react";
 
-export const metadata = {
-  title: "AI Context Windows: Claude vs GPT 2026 Limits | UtilityMania",
-  description: "Don't let your AI forget your data. Learn the claude 3.5 sonnet token limit and how to manage context windows for GPT-5 and Gemini 3.",
-};
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "AI Context Windows: Claude vs GPT 2026 Limits",
+  description: "Learn the Claude 3.5 sonnet token limit and how to manage context windows for GPT-5 and Gemini 3.",
+  path: "/tools/ai-token-calculator/guides/ai-context-windows-limits",
+});
 
 export default function ContextWindowsGuide() {
   return (

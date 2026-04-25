@@ -1,18 +1,14 @@
 
 import Link from "next/link";
-import { Metadata } from "next";
 import { AMA_BLOG_POSTS } from "@/lib/config";
+import { constructMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = constructMetadata({
   title: "AMA Citation Manuals & Guides Hub",
   description: "Expert guides on AMA 11th edition formatting, in-text citations, and medical research standards. Master the American Medical Association style.",
-  alternates: {
-    canonical: "https://www.utilitymania.com/tools/ama-citation-generator/blog",
-  },
-  icons: {
-    icon: "/ama-citation-favicon.png",
-  },
-};
+  path: "/tools/ama-citation-generator/blog",
+  icon: "/ama-citation-favicon.png",
+});
 import { ArrowRight, Book, Activity, CheckCircle2 } from "lucide-react";
 
 export default function AMABlogIndex() {

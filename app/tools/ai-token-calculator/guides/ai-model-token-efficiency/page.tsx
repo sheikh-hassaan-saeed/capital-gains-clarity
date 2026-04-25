@@ -2,10 +2,13 @@ import LegalLayout from "../../LegalLayout";
 import Link from "next/link";
 import { Cpu, Zap, BarChart3, TrendingUp, Info, ArrowRight, ShieldCheck } from "lucide-react";
 
-export const metadata = {
-  title: "Claude 3.7 vs GPT-5: The 2026 Token Efficiency Test | UtilityMania",
-  description: "Don't waste money on inefficient tokens. See which AI model gives you more words for your dollar in our latest 2026 benchmark.",
-};
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Claude 3.7 vs GPT-5: 2026 Token Efficiency Test",
+  description: "See which AI model gives you more words for your dollar in our latest 2026 benchmark.",
+  path: "/tools/ai-token-calculator/guides/ai-model-token-efficiency",
+});
 
 export default function TokenEfficiencyGuide() {
   return (

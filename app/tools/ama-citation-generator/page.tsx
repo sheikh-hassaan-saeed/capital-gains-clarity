@@ -1,18 +1,13 @@
 import { AMACitationGenerator } from "../../../src/components/ama-citation-generator/AMACitationGenerator";
 import { AMACitationGeneratorSEO } from "../../../src/components/ama-citation-generator/AMACitationGeneratorSEO";
-import { Metadata } from "next";
+import { constructMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = constructMetadata({
   title: "AMA Citation Generator: Free 11th Edition Reference Maker",
   description: "Stop struggling with manual AMA formatting. Our free AMA citation maker is the best tool for medical students and researchers. Fast, accurate, and ad-free.",
-  keywords: "ama citation generator, ama 11th edition generator, ama citation machine, ama format, ama citation maker, ama works cited, free ama citation generator, ama website citation, ama reference style",
-  alternates: {
-    canonical: "https://www.utilitymania.com/tools/ama-citation-generator",
-  },
-  icons: {
-    icon: "/ama-citation-favicon.png",
-  },
-};
+  path: "/tools/ama-citation-generator",
+  icon: "/ama-citation-favicon.png",
+});
 
 export default function AMAGeneratorPage() {
   const schema = {

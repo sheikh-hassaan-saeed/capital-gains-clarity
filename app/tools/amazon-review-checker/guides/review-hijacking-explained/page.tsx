@@ -2,10 +2,13 @@ import AmazonLegalLayout from "../../LegalLayout";
 import Link from "next/link";
 import { Layers, Copy, TrendingUp, ShieldX, Search, ShieldCheck } from "lucide-react";
 
-export const metadata = {
-  title: "Why Your Amazon Reviews are Talking About a Different Product | UtilityMania",
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Why Your Amazon Reviews are Talking About a Different Product",
   description: "Learn how 'Review Hijacking' tricks shoppers. Use a review analysis tool to see if those 5-star ratings were stolen from another listing.",
-};
+  path: "/tools/amazon-review-checker/guides/review-hijacking-explained",
+});
 
 export default function ReviewHijackingGuide() {
   return (

@@ -1,4 +1,11 @@
+import { constructMetadata } from "@/lib/seo";
 import LegalLayout from "../LegalLayout";
+
+export const metadata = constructMetadata({
+  title: "Terms of Service - AI Token Calculator",
+  description: "Review the usage terms and licensing for our AI token estimation and API pricing tool.",
+  path: "/tools/ai-token-calculator/terms-of-service",
+});
 
 export default function TermsOfService() {
   return (

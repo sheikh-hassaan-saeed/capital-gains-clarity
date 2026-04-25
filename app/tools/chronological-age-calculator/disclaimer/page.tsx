@@ -1,3 +1,11 @@
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Disclaimer - Chronological Age Tool",
+  description: "Read our technical disclaimer regarding clinical age precision and gestational correction logic.",
+  path: "/tools/chronological-age-calculator/disclaimer",
+});
+
 import Link from "next/link";
 import { ArrowLeft, AlertTriangle } from "lucide-react";
 

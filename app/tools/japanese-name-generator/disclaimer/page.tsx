@@ -2,7 +2,7 @@ import JapaneseLegalLayout from "../LegalLayout";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "Cultural Disclaimer - Japanese Name Generator | Utilitymania",
+  title: "Cultural Disclaimer - Japanese Name Generator",
   description: "Important information regarding the linguistic and cultural nuances of our Japanese naming algorithms.",
   path: "/tools/japanese-name-generator/disclaimer",
 });

@@ -1,3 +1,11 @@
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "Privacy Policy - Chronological Age Tool",
+  description: "Learn how we protect your birth date data with our client-side calculation security.",
+  path: "/tools/chronological-age-calculator/privacy-policy",
+});
+
 import Link from "next/link";
 import { ArrowLeft, Shield } from "lucide-react";
 

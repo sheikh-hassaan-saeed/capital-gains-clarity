@@ -1,4 +1,11 @@
+import { constructMetadata } from "@/lib/seo";
 import LegalLayout from "../LegalLayout";
+
+export const metadata = constructMetadata({
+  title: "Disclaimer - AI Token Calculator",
+  description: "Read our technical disclaimer regarding AI model pricing accuracy and tokenizer variance.",
+  path: "/tools/ai-token-calculator/disclaimer",
+});
 
 export default function Disclaimer() {
   return (

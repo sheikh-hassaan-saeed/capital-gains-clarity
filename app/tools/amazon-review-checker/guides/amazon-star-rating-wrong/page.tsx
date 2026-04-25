@@ -1,11 +1,13 @@
 import AmazonLegalLayout from "../../LegalLayout";
 import Link from "next/link";
 import { Star, Filter, FileText, CheckCircle2, BarChart, ShieldCheck } from "lucide-react";
+import { constructMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "The Truth About Your Amazon Star Rating | UtilityMania",
+export const metadata = constructMetadata({
+  title: "The Truth About Your Amazon Star Rating",
   description: "Why you can't trust the 5-star badge. Learn how an amazon star rating analyzer calculates the real score of any product.",
-};
+  path: "/tools/amazon-review-checker/guides/amazon-star-rating-wrong",
+});
 
 export default function StarRatingWrongGuide() {
   return (

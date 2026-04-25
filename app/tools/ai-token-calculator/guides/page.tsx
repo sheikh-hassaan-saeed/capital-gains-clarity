@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, Clock, Calculator, Cpu, Zap, TrendingUp, BarChart3, Layers } from "lucide-react";
 
-export const metadata = {
-  title: "AI Token & Pricing Guides | UtilityMania",
-  description: "Master the economics of Generative AI. Ratios, context windows, and cost optimization for GPT-5 and Claude 4.6.",
-};
+import { constructMetadata } from "@/lib/seo";
+
+export const metadata = constructMetadata({
+  title: "AI Token & Pricing Technical Guides",
+  description: "Master the economics of Generative AI. Context windows, and cost optimization for GPT-5 and Claude 4.6.",
+  path: "/tools/ai-token-calculator/guides",
+});
 
 const guides = [
   {

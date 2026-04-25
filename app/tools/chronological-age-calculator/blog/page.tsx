@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Clock, ArrowRight } from "lucide-react";
-import { Metadata } from "next";
+import { constructMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Age Calculation Insights & Clinical Guides – UtilityMania",
-  description: "Explore expert guides on manual age calculation, corrected age for premature babies, and the science of biological vs chronological aging.",
-};
+export const metadata = constructMetadata({
+  title: "Age Calculation Insights & Clinical Guides",
+  description: "Explore expert guides on manual age calculation and corrected age for premature babies.",
+  path: "/tools/chronological-age-calculator/blog",
+});
 
 const BlogHub = () => {
   const toolBase = "/tools/chronological-age-calculator";
