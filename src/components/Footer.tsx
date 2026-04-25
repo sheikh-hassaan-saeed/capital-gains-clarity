@@ -24,6 +24,9 @@ export default function Footer() {
   const isAmaContext = pathname?.includes("ama-citation-generator");
   const isAmazonContext = pathname?.includes("amazon-review-checker");
   const isAiContext = pathname?.includes("ai-token-calculator");
+  const isSaasPath = pathname?.includes("saas-calculator");
+  const isLegalPath = pathname?.includes("/privacy-policy") || pathname?.includes("/terms-of-service") || pathname?.includes("/disclaimer") || pathname?.includes("/about") || pathname?.includes("/contact");
+  const isSaasTheme = isSaasPath && !pathname?.includes("/blog") && !isLegalPath;
 
   const legalPath = (path: string) => {
     if (isFractionContext) return `/tools/fraction-to-percentage-calculator${path}`;
@@ -33,6 +36,7 @@ export default function Footer() {
     if (isAmaContext) return `/tools/ama-citation-generator${path}`;
     if (isAmazonContext) return `/tools/amazon-review-checker${path}`;
     if (isAiContext) return `/tools/ai-token-calculator${path}`;
+    if (isSaasPath) return `/tools/saas-calculator${path}`;
     return path;
   };
 
@@ -124,8 +128,23 @@ export default function Footer() {
         brand: "Utilitymania AI Lab"
       };
     }
+    if (isSaasPath) {
+      return {
+        title: "SaaS Tools",
+        guides: "SaaS Insights",
+        posts: [
+          { title: "The LTV:CAC Master Guide", slug: "ltv-cac-master-guide-2026", path: "/tools/saas-calculator/blog/ltv-cac-master-guide-2026" },
+          { title: "SaaS Churn Survival Manual", slug: "saas-churn-survival-manual-2026", path: "/tools/saas-calculator/blog/saas-churn-survival-manual-2026" },
+          { title: "Why the LTV CAC Ratio is Your Most Important Metric", slug: "ltv-cac-ratio-guide", path: "/tools/saas-calculator/blog/ltv-cac-ratio-guide" }
+        ],
+        blogRoot: "/tools/saas-calculator/blog",
+        desc: "Utilitymania provides precision financial tools for SaaS founders and VCs. Master your unit economics with our high-precision calculators.",
+        disclaimer: "Financial projections are for simulation purposes only. Consult with a qualified financial advisor for Series A/B planning.",
+        brand: "Utilitymania Finance"
+      };
+    }
     return {
-      title: "Tax Tools",
+      title: "Popular Tools",
       guides: "Tax Planning Guides",
       posts: TAX_BLOG_POSTS.slice(0, 6),
       blogRoot: "/blog",
@@ -138,11 +157,11 @@ export default function Footer() {
   const config = footerConfig();
 
   return (
-    <footer className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmaContext ? "theme-research" : isAmazonContext ? "theme-sky" : isAiContext ? "theme-indigo" : ""} mt-auto border-t border-border bg-card pt-12 pb-6`}>
+    <footer className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmaContext ? "theme-research" : isAmazonContext ? "theme-sky" : isAiContext ? "theme-indigo" : isSaasTheme ? "theme-saas" : ""} mt-auto border-t border-border bg-card pt-12 pb-6`}>
       <div className="mx-auto max-w-5xl px-4 flex flex-col items-center">
         
         {/* Only show Tax SEO Sections if on main site */}
-        {!isFractionContext && !isJapaneseContext && !isAgeContext && !isCrClContext && !isAmaContext && !isAmazonContext && !isAiContext && (
+        {!isFractionContext && !isJapaneseContext && !isAgeContext && !isCrClContext && !isAmaContext && !isAmazonContext && !isAiContext && !isSaasPath && (
           <div className="w-full max-w-4xl grid grid-cols-1 sm:grid-cols-3 gap-8 text-left mb-10 pb-10 border-b border-border/50">
             <div className="space-y-3">
               <h3 className="font-medium text-foreground text-sm">US Capital Gains Tax Calculator</h3>

@@ -156,6 +156,29 @@
     --ring: 239 84% 67%;
     --radius: 1.5rem;
   }
+  
+  /* SAAS Theme for Unit Economics Dashboard */
+  .theme-saas {
+    --background: 222 47% 11%;
+    --foreground: 210 20% 92%;
+    --card: 222 47% 6%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 30% 16%;
+    --secondary-foreground: 210 20% 92%;
+    --accent: 160 40% 14%;
+    --accent-foreground: 160 84% 60%;
+    --border: 222 47% 18%;
+    --ring: 160 84% 39%;
+  }
+
+  /* SaaS Blog Spacing Fixes */
+  .saas-blog-container .prose h1,
+  .saas-blog-container .prose h2,
+  .saas-blog-container .prose h3 {
+    margin-top: 4rem;
+    margin-bottom: 2rem;
+  }
 
   .theme-research .prose p, 
   .theme-research .prose li,

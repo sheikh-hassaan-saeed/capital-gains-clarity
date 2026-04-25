@@ -3,9 +3,6 @@ import CalculatorForm from '@/components/CalculatorForm';
 import ResultsPanel from '@/components/ResultsPanel';
 import ArticleSection from '@/components/ArticleSection';
 import CTABanner from '@/components/CTABanner';
-import Footer from '@/components/Footer';
-import Header from '@/components/Header';
-import AIToolsHub from '@/components/AIToolsHub';
 import ToolsGrid from '@/components/tools/ToolsGrid';
 import { calculateTax, type FilingStatus } from '@/lib/taxCalculator';
 
@@ -58,7 +55,14 @@ export default function Index() {
         </div>
       </main>
 
-      <AIToolsHub />
+      <section className="mx-auto max-w-5xl px-4 py-16">
+        <h2 className="text-3xl font-bold text-foreground mb-6">SaaS Unit Economics & Financial Calculators</h2>
+        <div className="bg-card border border-border rounded-3xl p-8 shadow-sm">
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            Master your SaaS growth with 2026's most accurate financial utilities. Whether you are prepping for a Series A or optimizing your marketing spend, our SaaS unit economics calculators provide the data you need. Calculate your <a href="/tools/saas-calculator" className="text-primary font-semibold hover:underline">LTV CAC ratio</a>, track your churn rate, and determine your CAC payback period in seconds. We help you move beyond "growth at all costs" toward sustainable, profitable scale.
+          </p>
+        </div>
+      </section>
       <ArticleSection />
       <ToolsGrid />
       <CTABanner />

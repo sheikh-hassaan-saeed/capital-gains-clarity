@@ -1,6 +1,6 @@
 "use client";
 
-import { Calculator, ChevronDown, Menu, Percent, BookOpen, Languages, Clock, Activity, CheckCircle2, ShieldCheck, Cpu } from 'lucide-react';
+import { Calculator, ChevronDown, Menu, Percent, BookOpen, Languages, Clock, Activity, CheckCircle2, ShieldCheck, Cpu, Target } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -12,7 +12,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS, JAPANESE_BLOG_POSTS, AGE_BLOG_POSTS, CRCL_BLOG_POSTS, AMA_BLOG_POSTS } from '@/lib/config';
+import { TOOLS, MATH_BLOG_POSTS, TAX_BLOG_POSTS, JAPANESE_BLOG_POSTS, AGE_BLOG_POSTS, CRCL_BLOG_POSTS, AMA_BLOG_POSTS, SAAS_BLOG_POSTS } from '@/lib/config';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -26,6 +26,9 @@ export default function Header() {
   const isAmaContext = pathname?.includes("ama-citation-generator");
   const isAmazonContext = pathname?.includes("amazon-review-checker");
   const isAiContext = pathname?.includes("ai-token-calculator");
+  const isSaasPath = pathname?.includes("saas-calculator");
+  const isLegalPath = pathname?.includes("/privacy-policy") || pathname?.includes("/terms-of-service") || pathname?.includes("/disclaimer") || pathname?.includes("/about") || pathname?.includes("/contact");
+  const isSaasTheme = isSaasPath && !pathname?.includes("/blog") && !isLegalPath;
 
   const getHeaderInfo = () => {
     if (isFractionContext) {
@@ -115,6 +118,17 @@ export default function Header() {
         blogRoot: "/tools/ai-token-calculator/guides"
       };
     }
+    if (isSaasPath) {
+      return {
+        title: "SaaS Calculator",
+        tagline: "Unit Economics & VC Mode Simulation",
+        icon: <Target size={18} className="text-primary-foreground" aria-hidden="true" />,
+        homePath: "/tools/saas-calculator",
+        blogTitle: "SaaS Guides",
+        blogs: SAAS_BLOG_POSTS,
+        blogRoot: "/tools/saas-calculator/blog"
+      };
+    }
     return {
       title: "Capital Gains Clarity",
       tagline: "2024–2026 US Federal & NJ State Estimates",
@@ -129,7 +143,7 @@ export default function Header() {
   const headerInfo = getHeaderInfo();
 
   return (
-    <header className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmaContext ? "theme-research" : isAmazonContext ? "theme-sky" : isAiContext ? "theme-indigo" : ""} border-b border-border bg-card sticky top-0 z-50`}>
+    <header className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmaContext ? "theme-research" : isAmazonContext ? "theme-sky" : isAiContext ? "theme-indigo" : isSaasTheme ? "theme-saas" : ""} border-b border-border bg-card sticky top-0 z-50`}>
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
         {/* Dynamic Logo Section */}
         <Link 
@@ -157,7 +171,7 @@ export default function Header() {
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="gap-1 font-medium text-sm">
-                Explore Tools <ChevronDown className="h-4 w-4" />
+                Popular Tools <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className={`${isAgeContext ? "theme-age" : isJapaneseContext ? "theme-jp" : isFractionContext ? "theme-math" : isCrClContext ? "theme-clinical" : isAmazonContext ? "theme-sky" : isAiContext ? "theme-indigo" : ""} w-64`}>

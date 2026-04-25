@@ -43,6 +43,12 @@ export const TOOLS = [
     path: "/tools/ai-token-calculator",
     description: "High-precision AI token and API cost estimator for GPT-5.2, Claude 4.6, and Gemini 3.1.",
   },
+  {
+    name: "SaaS Unit Economics Calculator",
+    slug: "saas-calculator",
+    path: "/tools/saas-calculator",
+    description: "Calculate LTV, CAC, and Payback periods with 2026 SaaS benchmarks and VC-mode optimization.",
+  },
 ];
 
 export const AMA_BLOG_POSTS = [
@@ -196,4 +202,11 @@ export const AI_TOKEN_BLOG_POSTS = [
   { title: "AI Token to Word Guide", slug: "how-to-convert-ai-tokens-to-word-counts", path: "/tools/ai-token-calculator/guides/how-to-convert-ai-tokens-to-word-counts" },
 ];
 
-export const ALL_BLOG_POSTS = [...MATH_BLOG_POSTS, ...JAPANESE_BLOG_POSTS, ...AGE_BLOG_POSTS, ...CRCL_BLOG_POSTS, ...AMA_BLOG_POSTS, ...AMAZON_BLOG_POSTS, ...TAX_BLOG_POSTS, ...AI_TOKEN_BLOG_POSTS];
+export const SAAS_BLOG_POSTS = [
+  { title: "The LTV:CAC Master Guide", slug: "ltv-cac-master-guide-2026", path: "/tools/saas-calculator/blog/ltv-cac-master-guide-2026" },
+  { title: "SaaS Churn Survival Manual", slug: "saas-churn-survival-manual-2026", path: "/tools/saas-calculator/blog/saas-churn-survival-manual-2026" },
+  { title: "The CAC Payback Period Guide", slug: "cac-payback-period-guide-2026", path: "/tools/saas-calculator/blog/cac-payback-period-guide-2026" },
+  { title: "AI Economics: Future-Proofing Margins", slug: "ai-economics-future-proofing-2026", path: "/tools/saas-calculator/blog/ai-economics-future-proofing-2026" },
+];
+
+export const ALL_BLOG_POSTS = [...MATH_BLOG_POSTS, ...JAPANESE_BLOG_POSTS, ...AGE_BLOG_POSTS, ...CRCL_BLOG_POSTS, ...AMA_BLOG_POSTS, ...AMAZON_BLOG_POSTS, ...TAX_BLOG_POSTS, ...AI_TOKEN_BLOG_POSTS, ...SAAS_BLOG_POSTS];
