@@ -24,12 +24,18 @@ import {
   generateJapaneseName, 
   themeLabels 
 } from "@/lib/japanese-name-data";
+import { translateNameToJapanese } from "@/lib/name-translator";
 import NameCard from "@/components/NameCard";
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Languages, UserCircle } from "lucide-react";
 
 export default function JapaneseNameGeneratorClient() {
   const [gender, setGender] = useState<Gender | "any">("female");
   const [theme, setTheme] = useState<string>("any");
   const [result, setResult] = useState<JapaneseName | null>(null);
+  const [englishName, setEnglishName] = useState("");
+  const [translationResult, setTranslationResult] = useState<{ katakana: string; romaji: string } | null>(null);
 
   // Default to showing a name on mount
   useEffect(() => {
@@ -41,6 +47,14 @@ export default function JapaneseNameGeneratorClient() {
   const handleGenerate = () => {
     const newName = generateJapaneseName(gender as Gender, theme);
     setResult(newName);
+    setTranslationResult(null);
+  };
+
+  const handleTranslate = () => {
+    if (!englishName.trim()) return;
+    const translation = translateNameToJapanese(englishName);
+    setTranslationResult(translation);
+    setResult(null);
   };
 
   const themes = Object.entries(themeLabels);
@@ -76,71 +90,159 @@ export default function JapaneseNameGeneratorClient() {
       </header>
 
       <main className="container mx-auto max-w-3xl px-4">
-        {/* Tool Section */}
-        <section className="rounded-2xl border border-border/60 bg-card p-6 shadow-soft md:p-8">
-          <div className="space-y-6">
-            <div>
-              <p className="mb-3 text-sm font-medium text-foreground">Gender Selection</p>
-              <ToggleGroup
-                type="single"
-                value={gender}
-                onValueChange={(v) => v && setGender(v as Gender)}
-                className="grid grid-cols-3 gap-2"
-              >
-                <ToggleGroupItem
-                  value="male"
-                  className="data-[state=on]:bg-primary data-[state=on]:text-white font-bold"
-                >
-                  Male
-                </ToggleGroupItem>
-                <ToggleGroupItem
-                  value="female"
-                  className="data-[state=on]:bg-primary data-[state=on]:text-white font-bold"
-                >
-                  Female
-                </ToggleGroupItem>
-                <ToggleGroupItem
-                  value="any"
-                  className="data-[state=on]:bg-primary data-[state=on]:text-white font-bold"
-                >
-                  Neutral
-                </ToggleGroupItem>
-              </ToggleGroup>
-            </div>
+        <Tabs defaultValue="generate" className="w-full">
+          <TabsList className="grid w-full grid-cols-2 mb-8 h-12 bg-card border border-border/60 rounded-xl">
+            <TabsTrigger value="generate" className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white font-bold gap-2">
+              <Sparkles className="h-4 w-4" />
+              Random Generator
+            </TabsTrigger>
+            <TabsTrigger value="translate" className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white font-bold gap-2">
+              <Languages className="h-4 w-4" />
+              Name Translator
+            </TabsTrigger>
+          </TabsList>
 
-            <div>
-              <p className="mb-3 text-sm font-medium text-foreground">Theme / Category</p>
-              <Select value={theme} onValueChange={(v) => setTheme(v)}>
-                <SelectTrigger className="w-full h-12 rounded-xl text-base">
-                  <SelectValue placeholder="Any theme" />
-                </SelectTrigger>
-                <SelectContent className="rounded-xl">
-                  <SelectItem value="any">Any theme</SelectItem>
-                  {themes.map(([value, label]) => (
-                    <SelectItem key={value} value={value}>
-                      {label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+          <TabsContent value="generate">
+            {/* Tool Section */}
+            <section className="rounded-2xl border border-border/60 bg-card p-6 shadow-soft md:p-8">
+              <div className="space-y-6">
+                <div>
+                  <p className="mb-3 text-sm font-medium text-foreground">Gender Selection</p>
+                  <ToggleGroup
+                    type="single"
+                    value={gender}
+                    onValueChange={(v) => v && setGender(v as Gender)}
+                    className="grid grid-cols-3 gap-2"
+                  >
+                    <ToggleGroupItem
+                      value="male"
+                      className="data-[state=on]:bg-primary data-[state=on]:text-white font-bold"
+                    >
+                      Male
+                    </ToggleGroupItem>
+                    <ToggleGroupItem
+                      value="female"
+                      className="data-[state=on]:bg-primary data-[state=on]:text-white font-bold"
+                    >
+                      Female
+                    </ToggleGroupItem>
+                    <ToggleGroupItem
+                      value="any"
+                      className="data-[state=on]:bg-primary data-[state=on]:text-white font-bold"
+                    >
+                      Neutral
+                    </ToggleGroupItem>
+                  </ToggleGroup>
+                </div>
 
-            <Button
-              size="lg"
-              onClick={handleGenerate}
-              className="w-full h-14 gap-2 bg-primary text-white hover:bg-primary/90 text-lg font-bold rounded-xl shadow-lg shadow-primary/20 transition-all"
-            >
-              <Sparkles className="h-5 w-5" />
-              Generate Name
-            </Button>
-          </div>
-        </section>
+                <div>
+                  <p className="mb-3 text-sm font-medium text-foreground">Theme / Category</p>
+                  <Select value={theme} onValueChange={(v) => setTheme(v)}>
+                    <SelectTrigger className="w-full h-12 rounded-xl text-base">
+                      <SelectValue placeholder="Any theme" />
+                    </SelectTrigger>
+                    <SelectContent className="rounded-xl">
+                      <SelectItem value="any">Any theme</SelectItem>
+                      {themes.map(([value, label]) => (
+                        <SelectItem key={value} value={value}>
+                          {label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
 
-        {result && (
-          <section className="mt-8 animate-in fade-in slide-in-from-top-2 duration-500">
-            <NameCard result={result} onRegenerate={handleGenerate} />
-          </section>
-        )}
+                <Button
+                  size="lg"
+                  onClick={handleGenerate}
+                  className="w-full h-14 gap-2 bg-primary text-white hover:bg-primary/90 text-lg font-bold rounded-xl shadow-lg shadow-primary/20 transition-all"
+                >
+                  <Sparkles className="h-5 w-5" />
+                  Generate Name
+                </Button>
+              </div>
+            </section>
+
+            {result && (
+              <section className="mt-8 animate-in fade-in slide-in-from-top-2 duration-500">
+                <NameCard result={result} onRegenerate={handleGenerate} />
+              </section>
+            )}
+          </TabsContent>
+
+          <TabsContent value="translate">
+            <section className="rounded-2xl border border-border/60 bg-card p-6 shadow-soft md:p-8">
+              <div className="space-y-6">
+                <div>
+                  <p className="mb-3 text-sm font-medium text-foreground">Enter Your Name in English</p>
+                  <div className="flex gap-2">
+                    <Input
+                      placeholder="e.g. John Smith"
+                      value={englishName}
+                      onChange={(e) => setEnglishName(e.target.value)}
+                      className="h-12 rounded-xl text-base border-border/60 focus-visible:ring-primary"
+                      onKeyDown={(e) => e.key === 'Enter' && handleTranslate()}
+                    />
+                  </div>
+                </div>
+
+                <Button
+                  size="lg"
+                  onClick={handleTranslate}
+                  className="w-full h-14 gap-2 bg-primary text-white hover:bg-primary/90 text-lg font-bold rounded-xl shadow-lg shadow-primary/20 transition-all"
+                >
+                  <Languages className="h-5 w-5" />
+                  See My Name in Japanese
+                </Button>
+              </div>
+            </section>
+
+            {translationResult && (
+              <section className="mt-8 animate-in fade-in slide-in-from-top-2 duration-500">
+                <div className="rounded-2xl border border-primary/20 bg-card p-8 shadow-soft text-center relative overflow-hidden group">
+                  <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <UserCircle className="h-24 w-24 text-primary" />
+                  </div>
+                  
+                  <p className="text-sm font-jp tracking-[0.2em] text-primary font-bold mb-4">YOUR NAME IN KATAKANA</p>
+                  
+                  <div className="space-y-2">
+                    <h2 className="text-6xl font-bold text-foreground font-jp mb-2">
+                      {translationResult.katakana}
+                    </h2>
+                    <p className="text-xl text-muted-foreground italic">
+                      Pronounced: <span className="text-foreground font-semibold not-italic">{translationResult.romaji}</span>
+                    </p>
+                  </div>
+
+                  <div className="mt-8 pt-6 border-t border-border/40 text-left">
+                    <div className="flex items-start gap-3">
+                      <div className="mt-1 rounded-full bg-primary/10 p-1">
+                        <Info className="h-4 w-4 text-primary" />
+                      </div>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        In Japan, foreign names are written in <span className="text-foreground font-medium">Katakana</span>, 
+                        a phonetic alphabet. This translation uses standard phonetic mappings to capture how your name sounds 
+                        to a Japanese speaker.
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <Button 
+                    variant="ghost" 
+                    className="mt-6 text-primary hover:text-primary hover:bg-primary/5 font-bold"
+                    onClick={() => {
+                      setEnglishName("");
+                      setTranslationResult(null);
+                    }}
+                  >
+                    Translate Another
+                  </Button>
+                </div>
+              </section>
+            )}
+          </TabsContent>
+        </Tabs>
 
         {/* SEO SNIPING SECTION */}
         <section id="specialized" className="mt-20 space-y-12 border-t border-border/40 pt-16 scroll-mt-20 text-left">
@@ -196,6 +298,8 @@ export default function JapaneseNameGeneratorClient() {
                 Each character carries a specific meaning, and parents often spend weeks deciding on combinations that represent their hopes,
                 such as "soaring sunlight" or "dignified beauty." While a japanese name generator from english can help
                 you find an equivalent based on phonetics, understanding the underlying Kanji is essential for true authenticity.
+                Our new <strong>Name Translator</strong> feature allows you to see exactly how your English name is written in Katakana,
+                the script used for foreign names in Japan.
               </p>
               <p>
                 Beyond Kanji, names are often represented in Hiragana for informal settings, and Katakana is
@@ -248,7 +352,8 @@ export default function JapaneseNameGeneratorClient() {
                   Can I generate a Japanese name from my English name?
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground text-left">
-                  Yes! While you can find a phonetic translation using Katakana, many people prefer to find a Japanese name that
+                  Yes! Use our <strong>Name Translator</strong> tab at the top of this tool. It will convert your English name 
+                  into Katakana phonetically. While you can find a phonetic translation, many people also prefer to find a Japanese name that
                   matches the *meaning* of their English name. For instance, if your name is "Leo" (meaning Lion), you might
                   choose a name like "Shishi" or one with powerful kanji like "Raiden" to capture that spirit.
                 </AccordionContent>
