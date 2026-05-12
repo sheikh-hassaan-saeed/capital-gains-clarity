@@ -143,19 +143,15 @@ export default function CheckerClient() {
   };
 
   return (
-    <div className="bg-slate-100/50 text-slate-600 font-sans selection:bg-sky-100 selection:text-sky-900 pb-12">
-      <main className="container mx-auto max-w-4xl px-4 pt-12">
-        {/* Main Tool Card */}
-        <div className="relative">
-          <div className="absolute -inset-1 bg-sky-500/10 rounded-[2rem] blur-2xl"></div>
-          
-          <div className="relative rounded-[2rem] border-2 border-white bg-white overflow-hidden shadow-2xl shadow-slate-300/60">
-            <div className="p-6 md:p-12">
-              <div className="text-center mb-10">
-                <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4 tracking-tight">Amazon Review Checker</h1>
-                <p className="text-slate-500 text-lg font-medium">Detect fake reviews and analyze product sincerity instantly.</p>
-              </div>
-              <div className="space-y-8">
+    <div className="container mx-auto max-w-4xl px-4">
+      {/* Main Tool Card */}
+      <div className="relative">
+        <div className="absolute -inset-1 bg-sky-500/10 rounded-[2rem] blur-2xl"></div>
+        
+        <div className="relative rounded-[2rem] border-2 border-white bg-white overflow-hidden shadow-2xl shadow-slate-300/60">
+          <div className="p-6 md:p-12">
+            <div className="space-y-8">
+
                 <div>
                   <div className="flex items-center justify-between mb-4 ml-1">
                     <label className="text-xs font-medium text-slate-600 uppercase tracking-[0.2em]">Input Review Source</label>
@@ -411,7 +407,7 @@ export default function CheckerClient() {
               </Accordion>
            </section>
         </div>
-      </main>
     </div>
   );
 }
+

@@ -111,18 +111,9 @@ export default function SaaSCalculatorView() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0f172a] text-slate-200 font-sans">
-      <main className="max-w-7xl mx-auto px-4 py-12">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">
-            SaaS <span className="text-emerald-400">Unit Economics</span> Dashboard
-          </h1>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Master your SaaS growth with 2026's most accurate financial utilities. Track CAC, LTV, and Payback periods in real-time.
-          </p>
-        </div>
+    <div className="max-w-7xl mx-auto px-4">
+      {/* Metric Cards */}
 
-        {/* Metric Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           <div className="bg-slate-800/50 border border-slate-700 p-6 rounded-2xl backdrop-blur-sm hover:border-emerald-500/50 transition-all group">
             <div className="flex justify-between items-start mb-4">
@@ -412,7 +403,7 @@ export default function SaaSCalculatorView() {
             <li><strong>Control Churn:</strong> Even a 1% reduction in churn can double your LTV over 24 months. Our SaaS unit economics calculator helps you model these scenarios.</li>
           </ul>
         </div>
-      </main>
     </div>
   );
 }
+

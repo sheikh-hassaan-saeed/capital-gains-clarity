@@ -15,9 +15,21 @@ interface Props {
 
 const states = [
   { value: 'NJ', label: 'New Jersey (NJ)' },
-  { value: 'MN', label: 'Minnesota (MN)' },
-  { value: 'VA', label: 'Virginia (VA)' },
+  { value: 'NY', label: 'New York (NY)' },
+  { value: 'CA', label: 'California (CA)' },
   { value: 'TX', label: 'Texas (TX)' },
+  { value: 'FL', label: 'Florida (FL)' },
+  { value: 'PA', label: 'Pennsylvania (PA)' },
+  { value: 'IL', label: 'Illinois (IL)' },
+  { value: 'GA', label: 'Georgia (GA)' },
+  { value: 'NC', label: 'North Carolina (NC)' },
+  { value: 'WA', label: 'Washington (WA)' },
+  { value: 'AZ', label: 'Arizona (AZ)' },
+  { value: 'MA', label: 'Massachusetts (MA)' },
+  { value: 'TN', label: 'Tennessee (TN)' },
+  { value: 'IN', label: 'Indiana (IN)' },
+  { value: 'VA', label: 'Virginia (VA)' },
+  { value: 'MN', label: 'Minnesota (MN)' },
 ];
 
 const filingOptions: { value: FilingStatus; label: string }[] = [
@@ -53,6 +65,14 @@ function CurrencyInput({ label, value, onChange, icon: Icon }: {
   );
 }
 
+const scenarioOptions = [
+  { value: 'standard', label: 'Standard (Stocks & Assets)' },
+  { value: 'real_estate', label: 'Primary Residence (Home Sale)' },
+  { value: 'inheritance', label: 'Inherited Property / Assets' },
+  { value: 'crypto', label: 'Cryptocurrency / Digital Assets' },
+  { value: 'rsus', label: 'RSUs / Employee Stock Options' },
+];
+
 export default function CalculatorForm({ purchasePrice, salePrice, sellingFees, annualIncome, filingStatus, isLongTerm, state, assetClass, onUpdate }: Props) {
   const isStocks = assetClass === 'Stocks & Crypto';
   const buyLabel = isStocks ? 'Cost Basis' : 'Purchase Price';
@@ -87,6 +107,20 @@ export default function CalculatorForm({ purchasePrice, salePrice, sellingFees, 
             ))}
           </div>
         </div>
+      </div>
+
+      {/* Scenario Selection */}
+      <div className="space-y-1.5">
+        <label className="text-sm font-medium text-muted-foreground">Detailed Scenario</label>
+        <select
+          value={(onUpdate as any).scenario || 'standard'}
+          onChange={e => onUpdate('scenario', e.target.value)}
+          className="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary font-medium"
+        >
+          {scenarioOptions.map(o => (
+            <option key={o.value} value={o.value}>{o.label}</option>
+          ))}
+        </select>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">

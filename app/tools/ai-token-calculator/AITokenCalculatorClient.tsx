@@ -87,22 +87,17 @@ export default function AITokenCalculatorClient() {
   }, [inputText, outputWords, selectedModelId]);
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900">
-      <main className="container mx-auto max-w-6xl px-4 py-12 md:py-20">
+    <div>
+      <div className="container mx-auto max-w-6xl px-4 py-12">
         
-        {/* Hero Section */}
-        <div className="text-center mb-16 space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 text-xs font-semibold uppercase tracking-wider animate-fade-in">
+        {/* Price Status Indicator */}
+        <div className="flex justify-center mb-8">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-4 h-4" />
             2026 AI Price Repository Active
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-slate-900">
-            AI Token & <span className="text-indigo-600">API Cost Estimator</span>
-          </h1>
-          <p className="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto font-medium">
-            Calculate precise token usage and API billing for GPT-5.2, Claude 4.6, and Gemini 3.1 based on April 2026 rates.
-          </p>
         </div>
+
 
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           
@@ -345,7 +340,7 @@ export default function AITokenCalculatorClient() {
           </section>
         </div>
 
-      </main>
     </div>
   );
 }
+

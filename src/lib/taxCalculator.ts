@@ -90,11 +90,54 @@ const VA_BRACKETS = [
   { min: 17000, max: Infinity, rate: 0.0575 },
 ];
 
+const NY_BRACKETS = [
+  { min: 0, max: 8500, rate: 0.04 },
+  { min: 8500, max: 11700, rate: 0.045 },
+  { min: 11700, max: 13900, rate: 0.0525 },
+  { min: 13900, max: 21400, rate: 0.0585 },
+  { min: 21400, max: 80650, rate: 0.0625 },
+  { min: 80650, max: 215400, rate: 0.0685 },
+  { min: 215400, max: 1077550, rate: 0.0965 },
+  { min: 1077550, max: 5000000, rate: 0.103 },
+  { min: 5000000, max: Infinity, rate: 0.109 },
+];
+
+const PA_RATE = 0.0307;
+
+const CA_BRACKETS = [
+  { min: 0, max: 10412, rate: 0.01 },
+  { min: 10412, max: 24684, rate: 0.02 },
+  { min: 24684, max: 38959, rate: 0.04 },
+  { min: 38959, max: 54081, rate: 0.06 },
+  { min: 54081, max: 68350, rate: 0.08 },
+  { min: 68350, max: 349137, rate: 0.093 },
+  { min: 349137, max: 418961, rate: 0.103 },
+  { min: 418961, max: 698271, rate: 0.113 },
+  { min: 698271, max: Infinity, rate: 0.123 },
+];
+
+const IL_RATE = 0.0495;
+const GA_RATE = 0.0549;
+const NC_RATE = 0.045;
+const AZ_RATE = 0.025;
+const IN_RATE = 0.0305;
+
 function calcStateTax(gain: number, income: number, state: string): number {
-  if (state === 'TX') return 0;
+  if (['TX', 'FL', 'TN', 'NV', 'SD', 'WY'].includes(state)) return 0;
+  if (state === 'PA') return gain * PA_RATE;
+  if (state === 'IL') return gain * IL_RATE;
+  if (state === 'GA') return gain * GA_RATE;
+  if (state === 'NC') return gain * NC_RATE;
+  if (state === 'AZ') return gain * AZ_RATE;
+  if (state === 'IN') return gain * IN_RATE;
+  
+  // WA 7% on gains > $250k
+  if (state === 'WA') return gain > 250000 ? (gain - 250000) * 0.07 : 0;
   
   let brackets: TaxBracket[] = [];
   if (state === 'NJ') brackets = NJ_BRACKETS;
+  else if (state === 'NY') brackets = NY_BRACKETS;
+  else if (state === 'CA') brackets = CA_BRACKETS;
   else if (state === 'MN') brackets = MN_BRACKETS;
   else if (state === 'VA') brackets = VA_BRACKETS;
   else return 0;
@@ -159,7 +202,10 @@ export interface TaxResult {
   totalTax: number;
   netProfit: number;
   effectiveRate: number;
+  scenarioNotes?: string[];
 }
+
+export type AssetScenario = 'standard' | 'inheritance' | 'real_estate' | 'crypto' | 'rsus';
 
 export function calculateTax(
   purchasePrice: number,
@@ -168,13 +214,33 @@ export function calculateTax(
   annualIncome: number,
   filingStatus: FilingStatus,
   isLongTerm: boolean,
-  state: string
+  state: string,
+  scenario: AssetScenario = 'standard'
 ): TaxResult {
-  const grossGain = salePrice - purchasePrice;
-  const netGain = salePrice - purchasePrice - sellingFees;
+  let adjustedPurchasePrice = purchasePrice;
+  let scenarioNotes: string[] = [];
+
+  // Logic for Inheritance (Step-up in basis)
+  if (scenario === 'inheritance') {
+    adjustedPurchasePrice = salePrice; // Simplified: Basis becomes market value
+    scenarioNotes.push("Inherited assets usually receive a 'step-up in basis' to fair market value at the date of death.");
+  }
+
+  const grossGain = salePrice - adjustedPurchasePrice;
+  let netGain = salePrice - adjustedPurchasePrice - sellingFees;
+
+  // Real Estate Section 121 Exclusion (NJ/Federal)
+  if (scenario === 'real_estate' && isLongTerm) {
+    const exclusion = filingStatus === 'married_jointly' ? 500000 : 250000;
+    if (netGain > 0) {
+      const exclusionApplied = Math.min(netGain, exclusion);
+      netGain -= exclusionApplied;
+      scenarioNotes.push(`Primary residence exclusion applied: -$${exclusionApplied.toLocaleString()}.`);
+    }
+  }
 
   if (netGain <= 0) {
-    return { grossGain, netGain, federalTax: 0, stateTax: 0, totalTax: 0, netProfit: netGain, effectiveRate: 0 };
+    return { grossGain, netGain: Math.max(0, netGain), federalTax: 0, stateTax: 0, totalTax: 0, netProfit: netGain, effectiveRate: 0, scenarioNotes };
   }
 
   const federalBase = isLongTerm
@@ -189,5 +255,5 @@ export function calculateTax(
   const netProfit = netGain - totalTax;
   const effectiveRate = netGain > 0 ? (totalTax / netGain) * 100 : 0;
 
-  return { grossGain, netGain, federalTax, stateTax, totalTax, netProfit, effectiveRate };
+  return { grossGain, netGain, federalTax, stateTax, totalTax, netProfit, effectiveRate, scenarioNotes };
 }

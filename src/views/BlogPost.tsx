@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ArrowLeft, Clock, Calendar } from 'lucide-react';
+import { ArrowLeft, Clock, Calendar, ShieldCheck } from 'lucide-react';
+
 
 interface BlogPostProps {
   post: {
@@ -41,6 +42,11 @@ export default function BlogPost({ post, backPath = "/blog", backLabel = "Back t
         <div className="h-1.5 w-24 bg-primary rounded-full mb-16" />
       </div>
 
+      <div className="flex items-center gap-2 mb-8 px-4 py-2 bg-emerald-50 text-emerald-700 rounded-lg border border-emerald-100 text-xs font-bold uppercase tracking-widest w-fit">
+        <ShieldCheck size={14} />
+        Expert Reviewed & Fact-Checked
+      </div>
+
       <article 
         className="prose prose-slate max-w-none 
           prose-headings:font-bold
@@ -57,10 +63,25 @@ export default function BlogPost({ post, backPath = "/blog", backLabel = "Back t
         dangerouslySetInnerHTML={{ __html: post.content }}
       />
       
-      <div className="mt-20 p-8 rounded-3xl bg-slate-50 border border-slate-100 flex flex-col md:flex-row items-center justify-between gap-8">
+      {/* Author Box */}
+      <section className="mt-20 border-t border-slate-100 pt-12">
+        <div className="flex flex-col md:flex-row gap-8 items-start md:items-center bg-slate-50/50 p-8 rounded-3xl border border-slate-100">
+          <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-primary text-2xl font-bold shrink-0">
+            SH
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-lg font-bold text-slate-900">Sheikh Hassaan</h3>
+            <p className="text-sm text-slate-500 leading-relaxed max-w-xl">
+              Financial Web Developer & Tax Strategy Specialist. Sheikh designs high-precision utilities for asset management and regulatory compliance. Every guide is fact-checked against 2026 IRS publications.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="mt-20 p-8 rounded-3xl bg-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl shadow-slate-200">
         <div>
-          <h2 className="text-2xl font-bold mb-2 text-slate-900">Ready to calculate your taxes?</h2>
-          <p className="text-slate-600">Use our free 2026 calculator for precision state and federal estimates.</p>
+          <h2 className="text-2xl font-bold mb-2 text-white">Ready to calculate your taxes?</h2>
+          <p className="text-slate-400">Use our free 2026 calculator for precision state and federal estimates.</p>
         </div>
         <Link 
           href="/" 
@@ -72,3 +93,4 @@ export default function BlogPost({ post, backPath = "/blog", backLabel = "Back t
     </main>
   );
 }
+

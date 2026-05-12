@@ -31,25 +31,30 @@ export default function AMAGeneratorPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F9FAFB]">
+    <main className="min-h-screen bg-slate-50">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <div className="container mx-auto px-4 py-10 md:py-16">
-        <header className="text-center mb-10 md:mb-14 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A] text-[10px] md:text-xs uppercase tracking-wider mb-5 border border-[#1E3A8A]/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#1E3A8A] animate-pulse" />
-            AMA 11th Edition Standard
+      
+      {/* Premium Hero Section */}
+      <section className="relative overflow-hidden bg-[#0a192f] py-20 md:py-28 text-center text-white">
+        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,#1e3a8a_0%,transparent_80%)]" />
+        <div className="container relative z-10 mx-auto px-4 max-w-4xl">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 text-blue-400 text-[10px] md:text-xs uppercase tracking-[0.2em] font-bold mb-8 border border-blue-500/20 backdrop-blur-sm">
+            <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+            AMA 11th Edition Clinical Standard
           </div>
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-medium text-[#1E3A8A] font-sans flex flex-col items-center gap-1">
-            <span className="leading-tight">AMA Citation</span>
-            <span className="text-[#475569] leading-tight">Generator.</span>
+          <h1 className="text-4xl md:text-7xl font-black tracking-tight mb-8 leading-[1.1]">
+            AMA Citation <span className="text-blue-400">Generator</span>
           </h1>
-          <p className="mt-5 text-base md:text-lg text-[#475569] max-w-xl mx-auto font-medium">
-            Create professional-grade citations instantly for your medical and scientific research.
+          <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed font-medium">
+            The fastest, most accurate citation engine for medical researchers and students. Built to 2026 publishing standards.
           </p>
-        </header>
+        </div>
+      </section>
+
+      <div className="container mx-auto px-4 py-16 -mt-10 relative z-20">
 
         <AMACitationGenerator />
         <AMACitationGeneratorSEO />

@@ -70,27 +70,8 @@ export default function JapaneseNameGeneratorClient() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-zen pb-10 pt-4 font-sans">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      
-      <header id="top" className="mx-auto max-w-5xl px-8 pt-8 pb-6 text-center md:pt-12 scroll-mt-32">
-        <p className="font-jp text-sm tracking-[0.3em] text-primary font-bold">
-          名前ジェネレーター
-        </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-foreground md:text-5xl leading-tight">
-          Authentic Japanese Name Generator 2026: Names with Meanings & Kanji
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground md:text-lg">
-          Discover a random japanese name generator that provides authentic kanji,
-          meanings, and pronunciation guides for every result.
-        </p>
-      </header>
-
-      <main className="container mx-auto max-w-3xl px-4">
-        <Tabs defaultValue="generate" className="w-full">
+    <div className="container mx-auto max-w-3xl px-4">
+      <Tabs defaultValue="generate" className="w-full">
           <TabsList className="grid w-full grid-cols-2 mb-8 h-12 bg-card border border-border/60 rounded-xl">
             <TabsTrigger value="generate" className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white font-bold gap-2">
               <Sparkles className="h-4 w-4" />
@@ -391,7 +372,7 @@ export default function JapaneseNameGeneratorClient() {
             </Accordion>
           </div>
         </section>
-      </main>
     </div>
   );
 }
+

@@ -25,6 +25,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}${tool.path}/disclaimer`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.3 },
   ])
 
+  const states = [
+    'new-jersey', 'new-york', 'california', 'texas', 'florida', 'pennsylvania', 
+    'illinois', 'washington', 'georgia', 'north-carolina', 'arizona', 
+    'massachusetts', 'tennessee', 'indiana', 'virginia', 'minnesota'
+  ].map(state => ({
+    url: `${baseUrl}/tax/${state}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }))
+
   return [
     {
       url: baseUrl,
@@ -40,6 +51,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...tools,
     ...blogs,
+    ...states,
     ...policies,
   ]
+
 }

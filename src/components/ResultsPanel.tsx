@@ -53,6 +53,48 @@ export default function ResultsPanel({ result, state, isLongTerm }: Props) {
           })}
         </div>
       </div>
+
+      {/* Strategic Recommendations - The Tool Moat */}
+      <div className="mt-8 rounded-2xl bg-indigo-50 border border-indigo-100 p-6 space-y-4 shadow-sm animate-fade-in">
+        <div className="flex items-center gap-2 text-indigo-900 font-bold text-sm">
+          <PiggyBank size={18} />
+          <span>Tax Optimization Strategy</span>
+        </div>
+        
+        <ul className="space-y-3">
+          {result.netGain > 3000 && !isLongTerm && (
+            <li className="text-xs text-indigo-800 leading-relaxed bg-white/50 p-3 rounded-lg border border-indigo-100/50">
+              <span className="font-bold block mb-1">💡 HODL for Long-Term Rates:</span>
+              Your current short-term gains are taxed at ordinary income rates. Holding for 1 year could reduce your federal rate to 0%, 15%, or 20%.
+            </li>
+          )}
+          {result.stateTax > 5000 && (
+            <li className="text-xs text-indigo-800 leading-relaxed bg-white/50 p-3 rounded-lg border border-indigo-100/50">
+              <span className="font-bold block mb-1">🏠 Residency Strategy:</span>
+              Your state tax liability is significant. If you are planning a move to a tax-free state like TX or FL, consider the timing of your asset sale.
+            </li>
+          )}
+          {result.netGain > 50000 && (
+            <li className="text-xs text-indigo-800 leading-relaxed bg-white/50 p-3 rounded-lg border border-indigo-100/50">
+              <span className="font-bold block mb-1">📉 Tax-Loss Harvesting:</span>
+              You have over $50k in gains. Review your portfolio for underperforming assets to sell before year-end to offset these liabilities.
+            </li>
+          )}
+          <li className="text-xs text-indigo-800 leading-relaxed opacity-75">
+            This report is for educational purposes. Consult a CPA for personalized advice.
+          </li>
+        </ul>
+
+        <div className="pt-2 flex gap-2">
+          <button 
+            onClick={() => window.print()}
+            className="flex-1 px-4 py-2 bg-white text-indigo-600 rounded-lg text-xs font-bold border border-indigo-100 hover:bg-indigo-50 transition-colors flex items-center justify-center gap-2"
+          >
+            Print PDF Report
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
+

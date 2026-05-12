@@ -34,21 +34,21 @@ export default function ArticleSection() {
       <article className="space-y-4">
         <h2 className="text-2xl font-bold text-foreground">How is Capital Gains Tax Calculated in 2026?</h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          Capital gains tax is triggered when you sell an asset (like stocks, crypto, or real estate) for more than its adjusted basis. In 2026, the tax rate depends heavily on your 'Holding Period'. Assets held for 365 days or less are 'Short-term' and taxed at ordinary federal income rates (10% to 37%). Assets held for over a year qualify for 'Long-term' rates, which are significantly lower (0%, 15%, or 20%).
+          Capital gains tax is triggered when you sell a 'capital asset' (like <a href="/blog/crypto-and-stock-capital-gains-tax-2026" className="text-primary hover:underline">stocks, crypto</a>, or <a href="/blog/capital-gains-tax-on-real-estate-guide" className="text-primary hover:underline">real estate</a>) for more than its <strong>adjusted cost basis</strong>. In 2026, the tax rate depends heavily on your 'Holding Period'. Assets held for 365 days or less are 'Short-term' and taxed at ordinary federal income rates (10% to 37%). Assets held for over a year qualify for 'Long-term' rates, which are significantly lower (0%, 15%, or 20%).
         </p>
       </article>
 
       <article className="space-y-4">
         <h2 className="text-2xl font-bold text-foreground">New Jersey (NJ) Capital Gains Tax Rules</h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          Unlike the federal government, New Jersey does not offer a discounted rate for long-term investments. In NJ, all capital gains are treated as 'Ordinary Income' and taxed at the state's progressive brackets, ranging from 1.4% to 10.75%. If you are a high-earner in NJ, your combined state and federal long-term rate can exceed 26%.
+          Unlike the federal government, New Jersey does not offer a discounted rate for long-term investments. In NJ, all capital gains are treated as 'Ordinary Income' and taxed at the state's progressive brackets, ranging from 1.4% to 10.75%. If you are a high-earner in NJ, your combined state and federal long-term rate can exceed 26%. <a href="https://www.nj.gov/treasury/taxation/njit11.shtml" rel="noopener noreferrer" target="_blank" className="text-primary hover:underline font-medium">Source: NJ Division of Taxation</a>. For comparisons, see our guide on <a href="/blog/understanding-capital-gains-taxes-2026" className="text-primary hover:underline">states with no capital gains tax</a>.
         </p>
       </article>
 
       <article className="space-y-4">
         <h2 className="text-2xl font-bold text-foreground">2026 Federal Long-Term Tax Brackets</h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          For the 2026 tax year, the 0% long-term rate applies to Single filers earning up to $49,450 and Married couples earning up to $98,900. The 15% rate applies to the majority of taxpayers, while the 20% rate is reserved for top-tier earners (over $545,500 for individuals).
+          For the 2026 tax year, the 0% long-term rate applies to Single filers earning up to $49,450 and Married couples earning up to $98,900. The 15% rate applies to the majority of taxpayers, while the 20% rate is reserved for top-tier earners. <a href="https://www.irs.gov/taxtopics/tc409" rel="noopener noreferrer" target="_blank" className="text-primary hover:underline font-medium">Source: IRS Topic No. 409</a>
         </p>
       </article>
 
