@@ -340,6 +340,7 @@ export default function AITokenCalculatorClient() {
           </section>
         </div>
 
+      </div>
     </div>
   );
 }
