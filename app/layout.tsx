@@ -4,26 +4,34 @@ import "./globals.css";
 import { Providers } from "./providers";
 import ThemeWrapper from "./ThemeWrapper";
 
-const poppins = Poppins({ 
-  subsets: ["latin"], 
+const poppins = Poppins({
+  subsets: ["latin"],
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-poppins" 
+  variable: "--font-poppins"
 });
 
-import JsonLd, { constructOrganizationSchema, constructPersonSchema } from "@/components/JsonLd";
-
 export const metadata: Metadata = {
-  title: "NJ Capital Gains Tax Calculator 2026 | Utilitymania.",
-  description: "Accurately calculate your New Jersey capital gains tax for 2026. A free professional tool by Utilitymania for real estate and asset planning.",
-  authors: [{ name: "Sheikh Hassaan", url: "https://www.sheikhhassaan.com" }],
   metadataBase: new URL("https://www.utilitymania.com"),
+  title: {
+    default: "Utilitymania — AI & SaaS Operations Hub",
+    template: "%s | Utilitymania",
+  },
+  description: "Precision calculators for AI builders and SaaS operators. Estimate token costs, model context usage, burn rate, runway, and unit economics.",
+  authors: [{ name: "Sheikh Hassaan", url: "https://www.sheikhhassaan.com" }],
   openGraph: {
-    title: "Capital Gains Tax Calculator 2026 | Federal & NJ",
-    description: "Estimate your capital gains tax for 2024-2026 with federal and NJ state calculations.",
+    title: "Utilitymania — AI & SaaS Operations Hub",
+    description: "Precision calculators for AI builders and SaaS operators.",
     type: "website",
+    siteName: "Utilitymania",
+    url: "https://www.utilitymania.com",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Utilitymania — AI & SaaS Operations Hub",
+    description: "Precision calculators for AI builders and SaaS operators.",
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: "/favicon.png",
   },
 };
 
@@ -34,12 +42,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <body 
+      <body
         className={`${poppins.variable} bg-background text-foreground font-sans antialiased`}
         suppressHydrationWarning
       >
-        <JsonLd data={constructOrganizationSchema()} />
-        <JsonLd data={constructPersonSchema()} />
         <Providers>
           <ThemeWrapper>
             {children}
@@ -49,4 +55,3 @@ export default function RootLayout({
     </html>
   );
 }
-

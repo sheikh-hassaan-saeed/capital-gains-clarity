@@ -7,24 +7,90 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Redirect legacy off-topic routes to home
       {
-        source: '/fraction-to-percentage-calculator',
-        destination: '/tools/fraction-to-percentage-calculator',
+        source: '/tools/crcl-calculator',
+        destination: '/',
         permanent: true,
       },
       {
-        source: '/fraction-to-percentage-calculator/:path*',
-        destination: '/tools/fraction-to-percentage-calculator/:path*',
+        source: '/tools/crcl-calculator/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/tools/japanese-name-generator',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/tools/japanese-name-generator/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/tools/ama-citation-generator',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/tools/ama-citation-generator/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/tools/fraction-to-percentage-calculator',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/tools/fraction-to-percentage-calculator/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/tools/chronological-age-calculator',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/tools/chronological-age-calculator/:path*',
+        destination: '/',
         permanent: true,
       },
       {
         source: '/crcl-calculator',
-        destination: '/tools/crcl-calculator',
+        destination: '/',
         permanent: true,
       },
       {
         source: '/crcl-calculator/:path*',
-        destination: '/tools/crcl-calculator/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/fraction-to-percentage-calculator',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/fraction-to-percentage-calculator/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/tax/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/blog',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/blog/:path*',
+        destination: '/',
         permanent: true,
       },
     ];

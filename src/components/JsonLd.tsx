@@ -27,11 +27,6 @@ export function constructSoftwareSchema(name: string, description: string, url: 
       "price": "0",
       "priceCurrency": "USD"
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "1280"
-    },
     "author": {
       "@type": "Person",
       "name": "Sheikh Hassaan",
