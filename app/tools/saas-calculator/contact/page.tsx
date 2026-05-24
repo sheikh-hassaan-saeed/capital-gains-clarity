@@ -38,7 +38,7 @@ export default function Contact() {
             <p className="text-slate-600 font-medium leading-relaxed">
               Need help interpreting your Magic Number or report results? Our technical finance leads are available to help you understand the logic behind our 2026 SaaS benchmarks.
             </p>
-            <a href="mailto:sheikhhassaansaeed@gmail.com" className="inline-block pt-2">
+            <a href="mailto:sheikh@sheikhhassaan.com" className="inline-block pt-2">
               <button className="h-12 px-8 rounded-xl bg-indigo-600 text-white font-bold text-sm uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-600/20 active:scale-[0.98]">
                 Email Support
               </button>
@@ -53,7 +53,7 @@ export default function Contact() {
             <p className="text-slate-600 font-medium leading-relaxed">
               Are you an accelerator or venture firm looking for white-labeled financial tools? We partner with organizations that prioritize data transparency for their portfolio founders.
             </p>
-            <a href="mailto:sheikhhassaansaeed@gmail.com" className="inline-block pt-2">
+            <a href="mailto:sheikh@sheikhhassaan.com" className="inline-block pt-2">
               <button className="h-12 px-8 rounded-xl bg-slate-900 text-white font-bold text-sm uppercase tracking-widest hover:bg-slate-800 transition-all shadow-xl shadow-slate-900/20 active:scale-[0.98]">
                 Partner With Us
               </button>

@@ -10,7 +10,7 @@ export default function ContactUs() {
   const isFraction = pathname?.includes("fraction");
 
   const handleEmailClick = () => {
-    const email = "sheikhhassaansaeed@gmail.com";
+    const email = "sheikh@sheikhhassaan.com";
     const subject = isSaas ? "Query from SaaS Calculator" : isFraction ? "Query from Fraction Calculator" : "Query from Utilitymania User";
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(subject)}`;
     window.open(gmailUrl, '_blank');
@@ -66,9 +66,6 @@ export default function ContactUs() {
             Email us
           </Button>
           
-          <p className="mt-8 text-sm text-slate-500 font-medium italic">
-            Direct channel: <a href="mailto:sheikhhassaansaeed@gmail.com" className="text-sky-400 hover:underline">sheikhhassaansaeed@gmail.com</a>
-          </p>
         </div>
       </div>
 

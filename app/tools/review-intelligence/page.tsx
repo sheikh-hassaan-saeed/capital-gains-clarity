@@ -6,12 +6,12 @@ export const metadata: Metadata = {
   title: "Product Review Intelligence Analyzer — Detect Review Manipulation",
   description: "Analyze review text for incentivized phrasing, detect rating distribution anomalies, and identify velocity spikes. A platform-agnostic review quality tool for e-commerce operators.",
   alternates: {
-    canonical: "https://www.utilitymania.com/tools/amazon-review-checker",
+    canonical: "https://www.utilitymania.com/tools/review-intelligence",
   },
   openGraph: {
     title: "Product Review Intelligence Analyzer | Utilitymania",
     description: "Detect fake review signals through language analysis, rating distribution patterns, and velocity anomalies.",
-    url: "https://www.utilitymania.com/tools/amazon-review-checker",
+    url: "https://www.utilitymania.com/tools/review-intelligence",
     type: "website",
   },
   twitter: {
@@ -29,7 +29,7 @@ const jsonLd = [
     "description": "Analyze e-commerce review quality through three lenses: text authenticity scoring, rating distribution anomaly detection, and review velocity pattern analysis.",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "All",
-    "url": "https://www.utilitymania.com/tools/amazon-review-checker",
+    "url": "https://www.utilitymania.com/tools/review-intelligence",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   },
   {
@@ -38,7 +38,7 @@ const jsonLd = [
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.utilitymania.com" },
       { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.utilitymania.com/tools" },
-      { "@type": "ListItem", "position": 3, "name": "Review Intelligence Analyzer", "item": "https://www.utilitymania.com/tools/amazon-review-checker" },
+      { "@type": "ListItem", "position": 3, "name": "Review Intelligence Analyzer", "item": "https://www.utilitymania.com/tools/review-intelligence" },
     ],
   },
   {

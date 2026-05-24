@@ -31,8 +31,8 @@ export const TOOLS = [
   },
   {
     name: "Review Intelligence Analyzer",
-    slug: "amazon-review-checker",
-    path: "/tools/amazon-review-checker",
+    slug: "review-intelligence",
+    path: "/tools/review-intelligence",
     description: "Detect review manipulation through language analysis, distribution patterns, and velocity anomalies.",
   },
 ];

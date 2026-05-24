@@ -49,7 +49,7 @@ export default function PrivacyPolicy() {
         <section className="space-y-3 border-t border-slate-100 pt-8">
           <h2 className="text-lg font-bold text-[#1a1a2e]">Contact Us</h2>
           <p>
-            If you have any questions about this Privacy Policy, please <a href="mailto:sheikhhassaansaeed@gmail.com" className="text-primary font-bold hover:underline">email us</a>.
+            If you have any questions about this Privacy Policy, please <a href="mailto:sheikh@sheikhhassaan.com" className="text-primary font-bold hover:underline">email us</a>.
           </p>
         </section>
       </div>

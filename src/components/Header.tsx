@@ -22,7 +22,7 @@ const SAAS_TOOLS = [
   { name: "SaaS Unit Economics", path: "/tools/saas-calculator", icon: BarChart3 },
   { name: "MRR & ARR Calculator", path: "/tools/mrr-arr-calculator", icon: TrendingUp },
   { name: "Burn Rate & Runway", path: "/tools/burn-rate-simulator", icon: TrendingDown },
-  { name: "Review Intelligence Analyzer", path: "/tools/amazon-review-checker", icon: ShieldCheck },
+  { name: "Review Intelligence Analyzer", path: "/tools/review-intelligence", icon: ShieldCheck },
 ];
 
 const ALL_TOOLS = [...AI_TOOLS, ...SAAS_TOOLS];

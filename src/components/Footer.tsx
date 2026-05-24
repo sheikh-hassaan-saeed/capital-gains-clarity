@@ -12,7 +12,7 @@ const SAAS_TOOLS = [
   { name: "SaaS Unit Economics", path: "/tools/saas-calculator" },
   { name: "MRR & ARR Calculator", path: "/tools/mrr-arr-calculator" },
   { name: "Burn Rate & Runway", path: "/tools/burn-rate-simulator" },
-  { name: "Review Intelligence Analyzer", path: "/tools/amazon-review-checker" },
+  { name: "Review Intelligence Analyzer", path: "/tools/review-intelligence" },
 ];
 
 export default function Footer() {
@@ -24,7 +24,7 @@ export default function Footer() {
   const legalBase = (() => {
     if (pathname?.includes("/tools/ai-token-calculator")) return "/tools/ai-token-calculator";
     if (pathname?.includes("/tools/saas-calculator")) return "/tools/saas-calculator";
-    if (pathname?.includes("/tools/amazon-review-checker")) return "/tools/amazon-review-checker";
+    if (pathname?.includes("/tools/review-intelligence")) return "/tools/review-intelligence";
     return "";
   })();
 

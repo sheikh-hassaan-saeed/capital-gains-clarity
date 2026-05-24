@@ -12,7 +12,7 @@ export default function ThemeWrapper({ children }: { children: React.ReactNode }
   const isJapaneseContext = pathname?.includes("japanese-name-generator");
   const isCrClContext = pathname?.includes("crcl-calculator");
   const isAmaContext = pathname?.includes("ama-citation-generator");
-  const isAmazonContext = pathname?.includes("amazon-review-checker");
+  const isAmazonContext = pathname?.includes("review-intelligence");
   const isAiContext = pathname?.includes("ai-token-calculator");
   const isLegalPath = pathname?.includes("/privacy-policy") || pathname?.includes("/terms-of-service") || pathname?.includes("/disclaimer") || pathname?.includes("/about") || pathname?.includes("/contact");
   const isSaasTheme = pathname?.includes("saas-calculator") && !pathname?.includes("/blog") && !isLegalPath;

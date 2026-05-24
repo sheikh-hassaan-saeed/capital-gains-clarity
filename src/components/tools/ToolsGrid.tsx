@@ -19,7 +19,7 @@ const ICON_MAP: Record<string, any> = {
   "chronological-age-calculator": { icon: Calendar, color: "text-emerald-600", bg: "bg-emerald-50" },
   "crcl-calculator": { icon: Stethoscope, color: "text-cyan-600", bg: "bg-cyan-50" },
   "ama-citation-generator": { icon: Quote, color: "text-indigo-600", bg: "bg-indigo-50" },
-  "amazon-review-checker": { icon: ShoppingCart, color: "text-orange-600", bg: "bg-orange-50" },
+  "review-intelligence": { icon: ShoppingCart, color: "text-sky-600", bg: "bg-sky-50" },
   "ai-token-calculator": { icon: Cpu, color: "text-violet-600", bg: "bg-violet-50" },
   "saas-calculator": { icon: BarChart3, color: "text-slate-900", bg: "bg-slate-100" },
 };

@@ -102,7 +102,7 @@ export default function SaaSCalculatorView() {
   };
 
   const handleAuditClick = () => {
-    const email = "sheikhhassaansaeed@gmail.com";
+    const email = "sheikh@sheikhhassaan.com";
     const subject = "SaaS Growth Audit Request";
     const body = `Hi Utility Mania Team,\n\nI'm interested in booking a Growth Audit for my SaaS. Here are my current metrics from the dashboard:\n\n- MRR: $${mrr}\n- CAC: $${stats.cac.toFixed(2)}\n- LTV: $${stats.ltv.toFixed(0)}\n- LTV:CAC Ratio: ${stats.ratio.toFixed(2)}x\n- CAC Payback: ${stats.payback.toFixed(1)} Months\n\nLooking forward to hearing from you!`;
     

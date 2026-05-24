@@ -6,9 +6,6 @@ import {
   AlertTriangle,
   CheckCircle2,
   Clock,
-  MessageSquare,
-  BarChart3,
-  Info,
 } from "lucide-react";
 import Link from "next/link";
 import { Progress } from "@/components/ui/progress";
@@ -54,7 +51,7 @@ function analyzeText(text: string) {
   });
 
   if (excitementRatio > 0.05) riskScore += 20;
-  if (wordCount > 0 && wordCount < 15) riskScore += 15; // suspiciously short
+  if (wordCount > 0 && wordCount < 15) riskScore += 15;
 
   const authenticity = Math.max(0, 100 - riskScore);
 
@@ -78,10 +75,9 @@ function analyzeDistribution(counts: number[]) {
   if (total === 0) return null;
 
   const pct = counts.map((c) => (c / total) * 100);
-  const fiveStar = pct[4]; // index 4 = 5★
+  const fiveStar = pct[4];
   const oneStar = pct[0];
 
-  // Suspicion signals
   let distRisk = 0;
   const flags: string[] = [];
 
@@ -128,15 +124,12 @@ const DEFAULT_VELOCITY: VelocityEntry[] = Array.from({ length: 7 }, (_, i) => ({
 export default function ReviewIntelligenceClient() {
   const [tab, setTab] = useState<Tab>("text");
 
-  // Text tab
   const [reviewText, setReviewText] = useState("");
   const [textResult, setTextResult] = useState<ReturnType<typeof analyzeText> | null>(null);
 
-  // Distribution tab
-  const [starCounts, setStarCounts] = useState([5, 8, 15, 40, 120]); // 1★ to 5★
+  const [starCounts, setStarCounts] = useState([5, 8, 15, 40, 120]);
   const distResult = useMemo(() => analyzeDistribution(starCounts), [starCounts]);
 
-  // Velocity tab
   const [velocityEntries, setVelocityEntries] = useState<VelocityEntry[]>(DEFAULT_VELOCITY);
   const velocityResult = useMemo(() => analyzeVelocity(velocityEntries), [velocityEntries]);
 
@@ -190,18 +183,16 @@ export default function ReviewIntelligenceClient() {
 
           {textResult && (
             <div className="grid md:grid-cols-3 gap-5">
-              {/* Grade */}
               <div className="bg-white border-2 border-slate-100 rounded-3xl p-8 flex flex-col items-center justify-center text-center shadow-sm">
                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Authenticity Grade</p>
                 <div className="text-7xl font-bold mb-3" style={{ color: textResult.color }}>
                   {textResult.grade}
                 </div>
-                <p className={`text-xs font-bold px-3 py-1 rounded-full`} style={{ color: textResult.color, background: textResult.color + "18" }}>
+                <p className="text-xs font-bold px-3 py-1 rounded-full" style={{ color: textResult.color, background: textResult.color + "18" }}>
                   {textResult.grade === "A" ? "Likely Genuine" : textResult.grade === "B" ? "Minor Signals" : textResult.grade === "C" ? "Questionable" : textResult.grade === "D" ? "Likely Incentivized" : "High Risk"}
                 </p>
               </div>
 
-              {/* Metrics */}
               <div className="md:col-span-2 bg-white border-2 border-slate-100 rounded-3xl p-8 shadow-sm space-y-6">
                 <div>
                   <div className="flex justify-between text-xs font-semibold text-slate-500 mb-2">
@@ -358,7 +349,6 @@ export default function ReviewIntelligenceClient() {
                   />
                 </div>
               ))}
-              {/* Add period button */}
               {velocityEntries.length < 14 && (
                 <div className="flex items-end">
                   <button
@@ -427,7 +417,7 @@ export default function ReviewIntelligenceClient() {
                 )}
                 {velocityResult.velocityRisk === 0 && (
                   <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 flex gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                     <p className="text-xs text-emerald-700 leading-relaxed">Review velocity looks organic. No anomalous spikes detected.</p>
                   </div>
                 )}

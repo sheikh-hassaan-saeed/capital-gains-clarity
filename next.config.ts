@@ -93,6 +93,16 @@ const nextConfig: NextConfig = {
         destination: '/',
         permanent: true,
       },
+      {
+        source: '/tools/amazon-review-checker',
+        destination: '/tools/review-intelligence',
+        permanent: true,
+      },
+      {
+        source: '/tools/amazon-review-checker/:path*',
+        destination: '/tools/review-intelligence',
+        permanent: true,
+      },
     ];
   },
 };

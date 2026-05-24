@@ -69,7 +69,7 @@ const saasTools = [
     tags: ["Gross burn", "Net burn", "Runway forecast"],
   },
   {
-    href: "/tools/amazon-review-checker",
+    href: "/tools/review-intelligence",
     icon: ShieldCheck,
     color: "sky",
     name: "Review Intelligence Analyzer",

@@ -33,7 +33,7 @@ export default function PrivacyPolicy() {
       <p>Our 2026 server infrastructure utilizes advanced TLS encryption to protect your connection to our financial lab. While we do not collect your business data, we maintain strict security measures to protect the integrity of our benchmarking algorithms and valuation engines.</p>
 
       <div className="p-8 rounded-[2rem] bg-emerald-50 border-2 border-emerald-100 italic mt-12">
-        If you have specific questions regarding our 2026 financial data safety protocols or the privacy of our modeling logic, please contact our Data Security Lab: <a href="mailto:sheikhhassaansaeed@gmail.com" className="text-emerald-600 font-bold underline">Email Security Support</a>
+        If you have specific questions regarding our 2026 financial data safety protocols or the privacy of our modeling logic, please contact our Data Security Lab: <a href="mailto:sheikh@sheikhhassaan.com" className="text-emerald-600 font-bold underline">Email Security Support</a>
       </div>
     </LegalLayout>
   );

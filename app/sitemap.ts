@@ -11,18 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }))
 
-  const reviewGuides = [
-    'review-hijacking-explained',
-    'amazon-star-rating-wrong',
-    '5-signs-product-is-scam',
-    'product-types-fake-reviews',
-  ].map((slug) => ({
-    url: `${baseUrl}/tools/amazon-review-checker/guides/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.5,
-  }))
-
   const staticPages = [
     { url: `${baseUrl}/about`, priority: 0.4 },
     { url: `${baseUrl}/contact`, priority: 0.3 },
@@ -43,7 +31,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     ...tools,
-    ...reviewGuides,
     ...staticPages,
   ]
 }

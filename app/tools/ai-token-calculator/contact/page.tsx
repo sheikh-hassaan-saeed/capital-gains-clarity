@@ -27,7 +27,7 @@ export default function Contact() {
           <p className="text-slate-600 font-medium leading-relaxed">
             Are you integrating our logic into your own internal dashboards? Reach out for detailed documentation, technical support regarding our word-to-token multipliers, or to report any unexpected tool behavior. We prioritize developers who are building at scale.
           </p>
-          <a href="mailto:sheikhhassaansaeed@gmail.com" className="inline-block pt-2">
+          <a href="mailto:sheikh@sheikhhassaan.com" className="inline-block pt-2">
             <button className="h-12 px-8 rounded-xl bg-indigo-600 text-white font-bold text-sm uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-600/20 active:scale-[0.98]">
               Email Engineering
             </button>
@@ -42,7 +42,7 @@ export default function Contact() {
           <p className="text-slate-600 font-medium leading-relaxed">
             The AI landscape moves fast. If you've discovered a new model rate, a major API price drop, or a specialized tokenizer change that isn't reflected in our current 2026 repository, please let us know. Your contributions help maintain the highest accuracy for the entire community.
           </p>
-          <a href="mailto:sheikhhassaansaeed@gmail.com" className="inline-block pt-2">
+          <a href="mailto:sheikh@sheikhhassaan.com" className="inline-block pt-2">
             <button className="h-12 px-8 rounded-xl bg-slate-900 text-white font-bold text-sm uppercase tracking-widest hover:bg-slate-800 transition-all shadow-xl shadow-slate-900/20 active:scale-[0.98]">
               Send Rate Feedback
             </button>
