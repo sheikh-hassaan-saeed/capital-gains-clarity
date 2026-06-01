@@ -1,0 +1,19 @@
+# UtilityMania
+
+> A suite of free, browser-based calculators and analyzers built for AI developers, SaaS founders, and product teams. No sign-up required — all tools run entirely in the browser.
+
+## Tools
+- [AI Token Calculator](https://www.utilitymania.com/tools/ai-token-calculator) — Calculate precise token usage and API costs for GPT, Claude, Gemini, and DeepSeek models.
+- [Context Window Estimator](https://www.utilitymania.com/tools/context-window-estimator) — Estimate prompt payload size, remaining context capacity, and model overflow risk.
+- [SaaS Unit Economics Calculator](https://www.utilitymania.com/tools/saas-calculator) — Calculate LTV, CAC payback periods, and gross margin health for your SaaS business.
+- [MRR & ARR Calculator](https://www.utilitymania.com/tools/mrr-arr-calculator) — Model net new MRR, ARR, NRR, and MoM growth with full MRR movement breakdown.
+- [Burn Rate & Runway Simulator](https://www.utilitymania.com/tools/burn-rate-simulator) — Model gross burn, net burn, and funding runway with monthly projections.
+- [Review Intelligence Analyzer](https://www.utilitymania.com/tools/review-intelligence) — Detect review manipulation through language analysis, distribution patterns, and velocity anomalies.
+
+## Site Pages
+- [Homepage](https://www.utilitymania.com/) — Overview of all available tools.
+- [About](https://www.utilitymania.com/about) — Background on the project and its purpose.
+- [Contact](https://www.utilitymania.com/contact) — Get in touch with the team.
+- [Privacy Policy](https://www.utilitymania.com/privacy-policy)
+- [Terms of Service](https://www.utilitymania.com/terms-of-service)
+- [Disclaimer](https://www.utilitymania.com/disclaimer)
