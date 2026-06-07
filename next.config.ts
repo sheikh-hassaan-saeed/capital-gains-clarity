@@ -84,16 +84,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: '/blog',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/blog/:path*',
-        destination: '/',
-        permanent: true,
-      },
-      {
         source: '/tools/amazon-review-checker',
         destination: '/tools/review-intelligence',
         permanent: true,

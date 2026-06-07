@@ -55,6 +55,10 @@ export default function Header() {
             Home
           </Link>
 
+          <Link href="/blog" className={`px-3 py-2 rounded-md transition-colors ${pathname?.startsWith("/blog") ? (isSaasDark ? "text-white" : "text-primary") : (isSaasDark ? "text-slate-300 hover:text-white" : "text-muted-foreground hover:text-foreground")}`}>
+            Guides
+          </Link>
+
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className={`gap-1 font-medium text-sm ${isSaasDark ? "text-slate-300 hover:text-white hover:bg-slate-800" : ""}`}>
@@ -103,6 +107,7 @@ export default function Header() {
             <SheetContent side="right" className="w-[280px]">
               <nav className="flex flex-col gap-3 mt-8">
                 <Link href="/" onClick={() => setOpen(false)} className="text-base font-semibold text-foreground mb-2">Home</Link>
+                <Link href="/blog" onClick={() => setOpen(false)} className="text-base font-semibold text-foreground mb-2">Guides</Link>
                 <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">AI Tools</p>
                 {AI_TOOLS.map((tool) => (
                   <Link key={tool.path} href={tool.path} onClick={() => setOpen(false)} className="flex items-center gap-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">

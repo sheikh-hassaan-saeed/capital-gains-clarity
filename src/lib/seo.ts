@@ -19,7 +19,9 @@ export function constructMetadata({
   icon,
 }: SeoProps): Metadata {
   const metadata: Metadata = {
-    title: `${title} | ${SITE_NAME}`,
+    // The root layout applies a "%s | Utilitymania" title template — pass the raw title
+    // so it isn't suffixed with the site name twice.
+    title,
     description,
     robots: {
       index: !noindex,

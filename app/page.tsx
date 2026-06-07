@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cpu, Zap, BarChart3, TrendingDown, TrendingUp, ShieldCheck, ArrowRight, Calculator } from "lucide-react";
+import { Cpu, Zap, BarChart3, TrendingDown, TrendingUp, ShieldCheck, ArrowRight, Calculator, BookOpen } from "lucide-react";
+import { ALL_BLOG_POSTS } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Utilitymania — AI & SaaS Operations Hub",
@@ -155,6 +156,37 @@ export default function HomePage() {
           </div>
           <div className="grid md:grid-cols-2 gap-5">
             {saasTools.map((tool) => <ToolCard key={tool.href} tool={tool} />)}
+          </div>
+        </section>
+
+        {/* Guides */}
+        <section className="mx-auto max-w-5xl px-4 pb-20">
+          <div className="flex items-center justify-between mb-5">
+            <div className="flex items-center gap-3">
+              <div className="w-1.5 h-5 rounded-full bg-slate-300" />
+              <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest">Latest Guides</h2>
+            </div>
+            <Link href="/blog" className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-800 transition-colors">
+              All guides <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid md:grid-cols-2 gap-5">
+            {ALL_BLOG_POSTS.slice(0, 2).map((post) => (
+              <Link
+                key={post.slug}
+                href={post.path}
+                className="group flex flex-col gap-3 p-7 rounded-3xl border-2 border-slate-100 bg-white shadow-sm hover:shadow-md hover:border-slate-200 transition-all duration-200"
+              >
+                <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                  <BookOpen className="w-3.5 h-3.5" /> {post.category} • {post.readTime}
+                </div>
+                <h3 className="text-base font-bold text-slate-900 leading-snug">{post.title}</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">{post.description}</p>
+                <div className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-slate-800 mt-auto pt-1">
+                  Read guide <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
 

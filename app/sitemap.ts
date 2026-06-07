@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next'
-import { TOOLS } from '@/lib/config'
+import { TOOLS, ALL_BLOG_POSTS } from '@/lib/config'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.utilitymania.com'
@@ -11,7 +11,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }))
 
+  const blogPosts = ALL_BLOG_POSTS.map((post) => ({
+    url: `${baseUrl}${post.path}`,
+    lastModified: new Date(post.publishedAt),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }))
+
   const staticPages = [
+    { url: `${baseUrl}/blog`, priority: 0.6 },
     { url: `${baseUrl}/about`, priority: 0.4 },
     { url: `${baseUrl}/contact`, priority: 0.3 },
     { url: `${baseUrl}/privacy-policy`, priority: 0.2 },
@@ -31,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     ...tools,
+    ...blogPosts,
     ...staticPages,
   ]
 }

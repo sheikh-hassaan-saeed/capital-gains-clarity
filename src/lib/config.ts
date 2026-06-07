@@ -37,4 +37,72 @@ export const TOOLS = [
   },
 ];
 
-export const ALL_BLOG_POSTS: { title: string; slug: string; path: string }[] = [];
+export interface BlogPost {
+  title: string;
+  shortTitle: string;
+  slug: string;
+  path: string;
+  description: string;
+  category: "AI Tools" | "SaaS Tools";
+  readTime: string;
+  publishedAt: string;
+  relatedTool: { name: string; path: string };
+}
+
+export const ALL_BLOG_POSTS: BlogPost[] = [
+  {
+    title: "AI API Token Costs Explained: How GPT, Claude & Gemini Pricing Actually Works",
+    shortTitle: "AI Token Costs Explained",
+    slug: "ai-token-costs-explained",
+    path: "/blog/ai-token-costs-explained",
+    description: "A practical breakdown of how LLM API pricing works, what actually drives your bill up, and how to estimate and cut costs across GPT, Claude, Gemini, and DeepSeek.",
+    category: "AI Tools",
+    readTime: "9 min read",
+    publishedAt: "2026-06-08",
+    relatedTool: { name: "AI Token Calculator", path: "/tools/ai-token-calculator" },
+  },
+  {
+    title: "LLM Context Windows Explained: How Much Can You Actually Fit in a Prompt?",
+    shortTitle: "LLM Context Windows Explained",
+    slug: "llm-context-windows-explained",
+    path: "/blog/llm-context-windows-explained",
+    description: "What a context window really measures, how system prompts, chat history, and RAG chunks eat into it, and how to avoid silent truncation and overflow errors.",
+    category: "AI Tools",
+    readTime: "8 min read",
+    publishedAt: "2026-06-08",
+    relatedTool: { name: "Context Window Estimator", path: "/tools/context-window-estimator" },
+  },
+  {
+    title: "MRR vs ARR: The Complete Guide to SaaS Revenue Metrics",
+    shortTitle: "MRR vs ARR Guide",
+    slug: "mrr-vs-arr-guide",
+    path: "/blog/mrr-vs-arr-guide",
+    description: "How MRR and ARR are calculated, when to use each, and how to break revenue down into new, expansion, contraction, and churned MRR for an accurate growth picture.",
+    category: "SaaS Tools",
+    readTime: "8 min read",
+    publishedAt: "2026-06-08",
+    relatedTool: { name: "MRR & ARR Calculator", path: "/tools/mrr-arr-calculator" },
+  },
+  {
+    title: "What Is a Good LTV:CAC Ratio? A Founder's Guide to SaaS Unit Economics",
+    shortTitle: "LTV:CAC Ratio Guide",
+    slug: "ltv-cac-ratio-guide",
+    path: "/blog/ltv-cac-ratio-guide",
+    description: "How to calculate customer lifetime value, CAC, and payback period — and the LTV:CAC benchmarks investors actually look for at each stage of growth.",
+    category: "SaaS Tools",
+    readTime: "9 min read",
+    publishedAt: "2026-06-08",
+    relatedTool: { name: "SaaS Unit Economics Calculator", path: "/tools/saas-calculator" },
+  },
+  {
+    title: "Burn Rate and Runway: How to Calculate How Long Your Startup Has Left",
+    shortTitle: "Burn Rate & Runway Guide",
+    slug: "burn-rate-runway-explained",
+    path: "/blog/burn-rate-runway-explained",
+    description: "Gross burn vs net burn, how to calculate runway correctly, and the warning signs that tell you it's time to start fundraising — explained with real formulas.",
+    category: "SaaS Tools",
+    readTime: "8 min read",
+    publishedAt: "2026-06-08",
+    relatedTool: { name: "Burn Rate & Runway Simulator", path: "/tools/burn-rate-simulator" },
+  },
+];

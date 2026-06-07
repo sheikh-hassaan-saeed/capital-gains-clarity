@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { ALL_BLOG_POSTS } from '@/lib/config';
 
 const AI_TOOLS = [
   { name: "AI Token Calculator", path: "/tools/ai-token-calculator" },
@@ -36,7 +37,7 @@ export default function Footer() {
   return (
     <footer className={`mt-auto border-t ${isSaasDark ? "border-slate-700 bg-slate-900" : "border-border bg-card"} pt-12 pb-6`}>
       <div className={`mx-auto max-w-5xl px-4 ${isSaasDark ? "text-slate-300" : "text-muted-foreground"}`}>
-        <div className="flex flex-col sm:flex-row justify-center gap-10 md:gap-16 text-left mb-12">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-10 md:gap-16 text-left mb-12">
 
           {/* AI cluster */}
           <div className="space-y-4">
@@ -51,6 +52,14 @@ export default function Footer() {
             <h3 className={headingClass}>SaaS Tools</h3>
             <ul className="flex flex-col gap-2 text-xs">
               {SAAS_TOOLS.map((t) => <li key={t.path}><Link href={t.path} className={linkClass}>{t.name}</Link></li>)}
+            </ul>
+          </div>
+
+          {/* Guides */}
+          <div className="space-y-4">
+            <h3 className={headingClass}>Guides</h3>
+            <ul className="flex flex-col gap-2 text-xs">
+              {ALL_BLOG_POSTS.map((p) => <li key={p.slug}><Link href={p.path} className={linkClass}>{p.shortTitle}</Link></li>)}
             </ul>
           </div>
 
