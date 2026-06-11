@@ -75,7 +75,7 @@ export default function Page() {
           This guide lays out exactly how MRR and ARR are calculated, the movement components that explain <em>why</em> a number changed (not just that it did), and the related metrics — NRR in particular — that tell you whether your growth is durable or borrowed from next quarter.
         </p>
 
-        <h2>MRR and ARR, defined precisely</h2>
+        <h2>How to Calculate MRR and ARR</h2>
         <p>
           <strong>Monthly Recurring Revenue (MRR)</strong> is the predictable revenue your business can expect to receive every month from active subscriptions, normalized to a monthly figure. <strong>Annual Recurring Revenue (ARR)</strong> is the same concept annualized — the recurring revenue your subscription base represents over a full year.
         </p>
