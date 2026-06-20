@@ -27,6 +27,7 @@ const jsonLd = {
 const categoryStyles: Record<string, { dot: string; tag: string; text: string }> = {
   "AI Tools": { dot: "bg-indigo-500", tag: "bg-indigo-50 text-indigo-600", text: "text-indigo-600" },
   "SaaS Tools": { dot: "bg-emerald-500", tag: "bg-emerald-50 text-emerald-600", text: "text-emerald-600" },
+  "Calculators": { dot: "bg-blue-500", tag: "bg-blue-50 text-blue-600", text: "text-blue-600" },
 };
 
 export default function BlogIndexPage() {

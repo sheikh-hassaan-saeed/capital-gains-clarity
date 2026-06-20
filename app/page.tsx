@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cpu, Zap, BarChart3, TrendingDown, TrendingUp, ShieldCheck, ArrowRight, Calculator, BookOpen } from "lucide-react";
+import { Cpu, Zap, BarChart3, TrendingDown, TrendingUp, ShieldCheck, ArrowRight, Calculator, BookOpen, Clock, Ruler, Percent, Thermometer, Receipt, Cake, CalendarRange, GraduationCap, HeartPulse, Divide } from "lucide-react";
 import { ALL_BLOG_POSTS } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -79,6 +79,89 @@ const saasTools = [
   },
 ];
 
+const generalTools = [
+  {
+    href: "/tools/work-hours-calculator",
+    icon: Clock,
+    color: "blue",
+    name: "Work Hours Calculator",
+    description: "Calculate work hours with lunch break deduction, decimal hours, and weekly or monthly projections.",
+    tags: ["Lunch deduction", "Decimal hours", "Weekly projection"],
+  },
+  {
+    href: "/tools/square-footage-calculator",
+    icon: Ruler,
+    color: "amber",
+    name: "Square Footage Calculator",
+    description: "Calculate area for rectangles, triangles, circles, and irregular L-shaped rooms.",
+    tags: ["Irregular rooms", "Unit conversion", "Visual diagram"],
+  },
+  {
+    href: "/tools/percentage-increase-calculator",
+    icon: Percent,
+    color: "fuchsia",
+    name: "Percentage Increase Calculator",
+    description: "Calculate percentage increase, decrease, and absolute change between two values.",
+    tags: ["Two-way calc", "Formula shown", "% change"],
+  },
+  {
+    href: "/tools/temperature-converter",
+    icon: Thermometer,
+    color: "cyan",
+    name: "Temperature Converter",
+    description: "Convert Celsius, Fahrenheit, and Kelvin with body temperature and cooking reference charts.",
+    tags: ["Celsius", "Fahrenheit", "Kelvin"],
+  },
+  {
+    href: "/tools/tip-calculator",
+    icon: Receipt,
+    color: "lime",
+    name: "Tip Calculator",
+    description: "Calculate tip amount, total bill, and per-person cost with split bill support.",
+    tags: ["Split bill", "Preset tips", "Etiquette guide"],
+  },
+  {
+    href: "/tools/age-calculator",
+    icon: Cake,
+    color: "purple",
+    name: "Age Calculator",
+    description: "Calculate exact age in years, months, and days from a date of birth, with fun facts.",
+    tags: ["Birthday countdown", "Fun facts", "Generation label"],
+  },
+  {
+    href: "/tools/days-between-dates",
+    icon: CalendarRange,
+    color: "teal",
+    name: "Days Between Dates",
+    description: "Calculate total days, business days, and a month-by-month breakdown between two dates.",
+    tags: ["Business days", "Month breakdown", "Weeks & days"],
+  },
+  {
+    href: "/tools/gpa-calculator",
+    icon: GraduationCap,
+    color: "orange",
+    name: "GPA Calculator",
+    description: "Calculate your GPA on a 4.0 scale from letter or percentage grades and credit hours.",
+    tags: ["Letter or %", "Credit hours", "Academic standing"],
+  },
+  {
+    href: "/tools/bmi-calculator",
+    icon: HeartPulse,
+    color: "pink",
+    name: "BMI Calculator",
+    description: "Calculate body mass index, category, and healthy weight range with metric and imperial units.",
+    tags: ["Visual gauge", "Healthy range", "Metric & imperial"],
+  },
+  {
+    href: "/tools/decimal-to-fraction-calculator",
+    icon: Divide,
+    color: "yellow",
+    name: "Decimal to Fraction",
+    description: "Convert decimals to simplified fractions and mixed numbers, with reverse fraction-to-decimal mode.",
+    tags: ["Simplification steps", "Mixed numbers", "Reverse mode"],
+  },
+];
+
 const colorMap: Record<string, { bg: string; text: string; border: string; tag: string }> = {
   indigo: { bg: "bg-indigo-50", text: "text-indigo-600", border: "border-indigo-100 hover:border-indigo-300", tag: "bg-indigo-50 text-indigo-600" },
   violet: { bg: "bg-violet-50", text: "text-violet-600", border: "border-violet-100 hover:border-violet-300", tag: "bg-violet-50 text-violet-600" },
@@ -86,6 +169,16 @@ const colorMap: Record<string, { bg: string; text: string; border: string; tag: 
   green: { bg: "bg-green-50", text: "text-green-600", border: "border-green-100 hover:border-green-300", tag: "bg-green-50 text-green-600" },
   rose: { bg: "bg-rose-50", text: "text-rose-600", border: "border-rose-100 hover:border-rose-300", tag: "bg-rose-50 text-rose-600" },
   sky: { bg: "bg-sky-50", text: "text-sky-600", border: "border-sky-100 hover:border-sky-300", tag: "bg-sky-50 text-sky-600" },
+  blue: { bg: "bg-blue-50", text: "text-blue-600", border: "border-blue-100 hover:border-blue-300", tag: "bg-blue-50 text-blue-600" },
+  amber: { bg: "bg-amber-50", text: "text-amber-600", border: "border-amber-100 hover:border-amber-300", tag: "bg-amber-50 text-amber-600" },
+  fuchsia: { bg: "bg-fuchsia-50", text: "text-fuchsia-600", border: "border-fuchsia-100 hover:border-fuchsia-300", tag: "bg-fuchsia-50 text-fuchsia-600" },
+  cyan: { bg: "bg-cyan-50", text: "text-cyan-600", border: "border-cyan-100 hover:border-cyan-300", tag: "bg-cyan-50 text-cyan-600" },
+  lime: { bg: "bg-lime-50", text: "text-lime-700", border: "border-lime-200 hover:border-lime-400", tag: "bg-lime-50 text-lime-700" },
+  purple: { bg: "bg-purple-50", text: "text-purple-600", border: "border-purple-100 hover:border-purple-300", tag: "bg-purple-50 text-purple-600" },
+  teal: { bg: "bg-teal-50", text: "text-teal-600", border: "border-teal-100 hover:border-teal-300", tag: "bg-teal-50 text-teal-600" },
+  orange: { bg: "bg-orange-50", text: "text-orange-600", border: "border-orange-100 hover:border-orange-300", tag: "bg-orange-50 text-orange-600" },
+  pink: { bg: "bg-pink-50", text: "text-pink-600", border: "border-pink-100 hover:border-pink-300", tag: "bg-pink-50 text-pink-600" },
+  yellow: { bg: "bg-yellow-50", text: "text-yellow-700", border: "border-yellow-200 hover:border-yellow-400", tag: "bg-yellow-50 text-yellow-700" },
 };
 
 function ToolCard({ tool }: { tool: typeof aiTools[0] }) {
@@ -149,13 +242,24 @@ export default function HomePage() {
         </section>
 
         {/* SaaS Cluster */}
-        <section className="mx-auto max-w-5xl px-4 pb-24">
+        <section className="mx-auto max-w-5xl px-4 pb-10">
           <div className="flex items-center gap-3 mb-5">
             <div className="w-1.5 h-5 rounded-full bg-emerald-500" />
             <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest">SaaS & Startup Economics</h2>
           </div>
           <div className="grid md:grid-cols-2 gap-5">
             {saasTools.map((tool) => <ToolCard key={tool.href} tool={tool} />)}
+          </div>
+        </section>
+
+        {/* General Calculators Cluster */}
+        <section className="mx-auto max-w-5xl px-4 pb-24">
+          <div className="flex items-center gap-3 mb-5">
+            <div className="w-1.5 h-5 rounded-full bg-blue-500" />
+            <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest">General Calculators & Converters</h2>
+          </div>
+          <div className="grid md:grid-cols-2 gap-5">
+            {generalTools.map((tool) => <ToolCard key={tool.href} tool={tool} />)}
           </div>
         </section>
 

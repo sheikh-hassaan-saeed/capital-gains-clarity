@@ -5,6 +5,7 @@ import { BlogPost } from "@/lib/config";
 const categoryStyles: Record<string, { dot: string; text: string }> = {
   "AI Tools": { dot: "bg-indigo-500", text: "text-indigo-600" },
   "SaaS Tools": { dot: "bg-emerald-500", text: "text-emerald-600" },
+  "Calculators": { dot: "bg-blue-500", text: "text-blue-600" },
 };
 
 interface BlogArticleLayoutProps {
