@@ -80,6 +80,9 @@ export default function Page() {
         <p>
           GPA, or grade point average, condenses every grade you have earned into a single number on a standardized scale, almost always out of 4.0 in the United States. Each letter grade converts to a numeric point value, and each course contributes to the average in proportion to its credit hours, so a 4-credit course affects your GPA more than a 1-credit course does.
         </p>
+        <p>
+          This single number gets used for a wide range of decisions that have very little to do with each other on the surface: academic standing within a school, eligibility for scholarships, admission into competitive programs, and sometimes even job applications early in a career. That broad usage is exactly why it is worth understanding the mechanics behind the number rather than treating it as an opaque score handed down by a registrar's office.
+        </p>
 
         <h2>The GPA Formula Explained</h2>
         <div className="bg-indigo-50/60 border-l-4 border-indigo-500 p-6 rounded-r-2xl">
@@ -88,6 +91,9 @@ export default function Page() {
         </div>
         <p>
           In plain terms: multiply each course's grade point value by its credit hours, add all of those results together, then divide by the total number of credit hours across all courses. This weighting is exactly why two students with the same letter grades can end up with different GPAs if their courses carried different credit loads.
+        </p>
+        <p>
+          It helps to contrast this with a simple, unweighted average of letter grades, which would just add up the grade points and divide by the number of courses, ignoring credit hours entirely. That simpler approach would treat a 1-credit seminar exactly the same as a 4-credit core course, which does not reflect how much of your total academic workload each one actually represents. The credit-hour weighting is what makes GPA a genuinely proportional summary of a semester or a degree, rather than a count of how many good grades you happened to receive.
         </p>
 
         <h2>How to Calculate GPA Step by Step</h2>
@@ -107,6 +113,9 @@ export default function Page() {
         <p>
           Adding the rightmost column gives 12.0 + 13.2 + 11.1 = 36.3. Adding the credit hours gives 3 + 4 + 3 = 10. Dividing 36.3 by 10 gives a GPA of <strong>3.63</strong> for the semester.
         </p>
+        <p>
+          Now suppose a fourth course gets added: a C in a 3-credit class, worth 2.0 grade points. The new points-times-credits total becomes 36.3 + (2.0 × 3) = 42.3, and the new total credit hours becomes 10 + 3 = 13. Dividing 42.3 by 13 gives a revised GPA of approximately <strong>3.25</strong>, a meaningful drop from 3.63 caused by a single additional course. This is a useful demonstration of how sensitive GPA can be to one weaker grade, especially earlier in an academic record when the total accumulated credit hours are still relatively small.
+        </p>
 
         <BlogToolCTA
           toolName="GPA Calculator"
@@ -117,6 +126,9 @@ export default function Page() {
         <h2>Weighted vs Unweighted GPA: What Is the Difference?</h2>
         <p>
           An <strong>unweighted GPA</strong> uses the standard 4.0 scale for every course, regardless of its difficulty level. A <strong>weighted GPA</strong> adds extra points for honors, AP, or IB courses, often allowing an A in one of these courses to count as 5.0 instead of 4.0, recognizing the added rigor. The calculation method (multiplying grade points by credit hours and dividing by total credits) stays exactly the same in both systems; the only difference is which numeric value gets assigned to each letter grade before the math begins.
+        </p>
+        <p>
+          This is why a weighted GPA can sometimes exceed 4.0, which often confuses people seeing it for the first time, since the unweighted scale caps out exactly at 4.0 for a perfect A average. When comparing GPAs across different students or schools, it matters whether both figures are weighted or unweighted, since a 3.8 weighted GPA built on a heavy load of advanced courses is not directly comparable to a 3.8 unweighted GPA from a standard course load.
         </p>
 
         <h2>GPA Scale: Letter Grades to GPA Points</h2>
@@ -136,12 +148,15 @@ export default function Page() {
           </tbody>
         </table>
         <p>
-          This is the most common scale used across US high schools and colleges, though exact percentage cutoffs can vary slightly between institutions.
+          This is the most common scale used across US high schools and colleges, though exact percentage cutoffs can vary slightly between institutions. Some schools also use plus and minus grades at the D level, or omit them entirely, so it is worth confirming your specific school's exact scale before assuming this table applies without adjustment.
         </p>
 
         <h2>What Is a Good GPA for College Admissions?</h2>
         <p>
           Admissions standards vary enormously between schools, but a GPA in the 3.5 to 4.0 range is generally viewed as strong for competitive college admissions, while a GPA around 3.0 is often considered the baseline for many four-year programs. Selective schools typically expect GPAs toward the higher end of that range, often alongside weighted GPAs that reflect advanced coursework. Because requirements differ so much by institution and program, it is worth checking the specific admissions data published by schools you are targeting rather than relying on a single general rule.
+        </p>
+        <p>
+          It is also worth remembering that admissions offices rarely look at GPA in isolation. Course rigor, trends over time (an upward trajectory across semesters reads differently than a flat or declining one), standardized test scores where required, and extracurricular context all factor into a holistic review at most selective schools. A slightly lower GPA earned in a demanding course load is often viewed favorably compared to a higher GPA built entirely on easier electives, which is part of why two applicants with similar numbers can receive very different outcomes.
         </p>
 
         <h2>Frequently asked questions</h2>

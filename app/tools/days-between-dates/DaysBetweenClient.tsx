@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CalendarRange, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import CopyButton from "@/components/tools/CopyButton";
@@ -16,12 +16,15 @@ function daysInMonth(year: number, month: number) {
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export default function DaysBetweenClient() {
-  const [startDate, setStartDate] = useState(todayISO());
-  const [endDate, setEndDate] = useState(() => {
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+
+  useEffect(() => {
+    setStartDate(todayISO());
     const d = new Date();
     d.setMonth(d.getMonth() + 3);
-    return d.toISOString().slice(0, 10);
-  });
+    setEndDate(d.toISOString().slice(0, 10));
+  }, []);
 
   const result = useMemo(() => {
     const start = new Date(startDate + "T00:00:00");

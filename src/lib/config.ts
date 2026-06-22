@@ -12,6 +12,12 @@ export const TOOLS = [
     description: "Estimate prompt payload size, remaining context capacity, and model overflow risk.",
   },
   {
+    name: "LLMs.txt Generator",
+    slug: "llms-txt-generator",
+    path: "/tools/llms-txt-generator",
+    description: "Crawl any website and generate a ready-to-download llms.txt file for AI search engines and chatbots.",
+  },
+  {
     name: "SaaS Unit Economics Calculator",
     slug: "saas-calculator",
     path: "/tools/saas-calculator",

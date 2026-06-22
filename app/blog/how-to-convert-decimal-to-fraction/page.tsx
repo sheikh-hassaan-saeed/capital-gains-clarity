@@ -80,6 +80,9 @@ export default function Page() {
         <p>
           A decimal expresses a value using place values to the right of a decimal point, such as tenths, hundredths, and thousandths. A fraction expresses the same value as one number divided by another, a numerator over a denominator. Both are simply different notations for the same underlying quantity, which is exactly why a clean conversion between the two is always possible for terminating and repeating decimals.
         </p>
+        <p>
+          Choosing between the two notations usually comes down to context rather than correctness. Measurement tools like tape measures and drill bit sets are typically marked in fractions, particularly eighths, sixteenths, and thirty-seconds of an inch, while calculators, spreadsheets, and most everyday arithmetic default to decimals. Knowing how to move cleanly between the two means you are never stuck when a project or problem hands you one format but expects the other.
+        </p>
 
         <h2>How to Convert a Terminating Decimal to a Fraction</h2>
         <div className="bg-indigo-50/60 border-l-4 border-indigo-500 p-6 rounded-r-2xl">
@@ -88,6 +91,12 @@ export default function Page() {
         </div>
         <p>
           Count how many digits sit after the decimal point, then place the decimal's digits (without the decimal point) over a denominator of 10 raised to that count. For 0.625, there are 3 digits after the decimal point, so it becomes 625 over 1,000, written as <strong>625/1000</strong>. This is the unsimplified fraction, and it is mathematically correct, just not in its simplest form yet.
+        </p>
+        <p>
+          The number of decimal places always determines the power of 10 in the denominator: one digit after the decimal point means a denominator of 10, two digits means 100, three digits means 1,000, and so on. This pattern holds no matter how long the decimal is, which means even a longer terminating decimal like 0.0375 follows the exact same process, becoming 375/10000 before any simplification.
+        </p>
+        <p>
+          A decimal with a whole number portion, such as 1.625, follows the same logic but produces a mixed number instead of a simple fraction. The whole number, 1, stays on its own, and only the decimal portion, 0.625, gets converted using the method above, giving a mixed number of <strong>1 5/8</strong> once 625/1000 is simplified to 5/8.
         </p>
 
         <h2>How to Simplify a Fraction to Its Lowest Terms</h2>
@@ -100,6 +109,9 @@ export default function Page() {
         </div>
         <p>
           If you do not immediately know the greatest common divisor, you can divide by any common factor you can spot (like 5 or 25 first), and repeat the process with the smaller numbers until no common factor remains.
+        </p>
+        <p>
+          A fraction is considered fully simplified, or "in lowest terms," once the numerator and denominator share no common factor other than 1. One way to confirm you have reached that point is to check whether the numerator and denominator are both still divisible by any small prime number, such as 2, 3, 5, or 7. If none of those divide evenly into both numbers, the fraction is almost certainly in its simplest form.
         </p>
 
         <BlogToolCTA
@@ -121,6 +133,9 @@ export default function Page() {
         <p>
           The key step is multiplying by a power of 10 that shifts the repeating block exactly one full cycle to the left, so that subtracting the original value cancels out the infinite repeating part entirely, leaving a normal, solvable equation.
         </p>
+        <p>
+          The same method extends to longer repeating blocks, just with a different multiplier. For a decimal where two digits repeat, such as 0.142857142857... (which is 1/7), you would multiply by 1,000,000 to shift the block far enough, since six digits repeat in that particular case before the pattern starts over. The general rule is to multiply by 10 raised to the power of however many digits make up the repeating block, so that subtracting the original equation lines up the repeating digits exactly and cancels them out.
+        </p>
 
         <h2>How to Convert a Fraction Back to a Decimal</h2>
         <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
@@ -129,6 +144,9 @@ export default function Page() {
         </div>
         <p>
           This direction is simpler: divide the numerator by the denominator using long division or a calculator. For 5/8, dividing 5 by 8 gives 0.625, confirming the same value we started with in the earlier example, just in the opposite notation.
+        </p>
+        <p>
+          Some fractions divide out evenly and terminate, like 5/8, while others fall into a repeating pattern, like 1/3 or 1/7. Whether a fraction terminates or repeats depends entirely on its denominator: in its simplest form, a fraction terminates if its denominator's only prime factors are 2 and 5 (matching the base-10 number system), and it repeats if the denominator contains any other prime factor, such as 3 or 7.
         </p>
 
         <h2>Common Decimal to Fraction Conversions Reference Table</h2>

@@ -80,6 +80,9 @@ export default function Page() {
         <p>
           BMI, or body mass index, is a simple ratio of weight to height, used as a quick screening number to flag whether someone's weight falls within a typical range for their height. It does not measure body fat directly, and it does not account for muscle mass, bone density, or where weight is distributed on the body, which is why it works best as a starting point rather than a complete health assessment.
         </p>
+        <p>
+          The measure has been in use for a long time precisely because it is cheap and fast to calculate, requiring nothing more than a scale and a tape measure rather than specialized equipment. That accessibility is exactly why it remains a standard part of routine health checkups and population health research, even as more detailed body composition tools have become available for situations where a more precise picture is needed.
+        </p>
 
         <h2>The BMI Formula (Metric and Imperial)</h2>
         <div className="bg-indigo-50/60 border-l-4 border-indigo-500 p-6 rounded-r-2xl">
@@ -91,7 +94,7 @@ export default function Page() {
           <p className="m-0 text-slate-600 leading-relaxed font-mono text-[15px]">BMI = 703 × Weight (lb) ÷ Height (in)²</p>
         </div>
         <p>
-          Both formulas produce the same BMI for the same person, since the 703 multiplier in the imperial version exists specifically to convert pounds and inches into the equivalent of the metric calculation.
+          Both formulas produce the same BMI for the same person, since the 703 multiplier in the imperial version exists specifically to convert pounds and inches into the equivalent of the metric calculation. If you ever need to double-check a calculation by hand, working through the metric formula tends to involve smaller, more manageable numbers, since converting your height to meters first avoids the large intermediate values that show up when multiplying by 703.
         </p>
 
         <h2>Step-by-Step BMI Calculation Example</h2>
@@ -110,6 +113,9 @@ export default function Page() {
         </table>
         <p>
           This person's BMI is approximately <strong>23.5</strong>, which falls into the Normal category on the standard scale.
+        </p>
+        <p>
+          Running the same height through the metric formula confirms the result. 67 inches converts to about 1.70 meters, and 150 pounds converts to about 68 kilograms. Squaring the height gives 1.70² = 2.89, and dividing 68 by 2.89 gives approximately <strong>23.5</strong>, the same answer as the imperial calculation, just reached through smaller intermediate numbers.
         </p>
 
         <BlogToolCTA
@@ -131,12 +137,15 @@ export default function Page() {
           </tbody>
         </table>
         <p>
-          These categories are the standard reference ranges used in most general health contexts, though some healthcare providers apply adjusted thresholds for specific populations or age groups.
+          These categories are the standard reference ranges used in most general health contexts, though some healthcare providers apply adjusted thresholds for specific populations or age groups. The healthy weight range for a given height, the span of weights that would fall inside the 18.5 to 24.9 Normal band, is calculated by solving the BMI formula in reverse, finding the minimum and maximum weight that keep the result inside that range for a fixed height.
         </p>
 
         <h2>BMI for Women vs Men: Are There Differences?</h2>
         <p>
           The BMI formula itself is identical regardless of sex, calculated the same way for everyone using only height and weight. Research indicates that body composition often differs between men and women on average, such as typical differences in muscle mass and fat distribution, which is part of why some health professionals interpret a given BMI number somewhat differently depending on sex and other individual factors. The calculation does not adjust for this automatically, so the number itself is identical, even if its interpretation in a broader health context sometimes is not.
+        </p>
+        <p>
+          This is also why some BMI calculators, including the one on this site, collect sex and age purely as contextual information rather than feeding them into the formula. Doing so keeps the underlying calculation transparent and consistent, while still giving you a place to note information that a healthcare provider might want when discussing your overall results in a fuller clinical context.
         </p>
 
         <h2>Limitations of BMI as a Health Measure</h2>
@@ -147,7 +156,7 @@ export default function Page() {
           <li><strong>It was not originally designed as an individual diagnostic tool.</strong> BMI has historically been used more as a population-level screening measure than a precise individual health verdict.</li>
         </ul>
         <p>
-          None of this makes BMI useless. It remains a fast, free, and widely understood starting point, as long as it is treated as one data point among several rather than a complete verdict on someone's health.
+          None of this makes BMI useless. It remains a fast, free, and widely understood starting point, as long as it is treated as one data point among several rather than a complete verdict on someone's health. Pairing it with other signals, such as how clothes fit, energy levels, and routine bloodwork results, generally gives a more complete picture than focusing on any single number in isolation.
         </p>
 
         <h2>Frequently asked questions</h2>

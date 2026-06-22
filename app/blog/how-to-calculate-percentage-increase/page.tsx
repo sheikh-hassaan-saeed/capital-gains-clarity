@@ -131,6 +131,9 @@ export default function Page() {
         <p>
           In practice, the terms are often used interchangeably, but there is a subtle distinction worth knowing. <strong>Percent change</strong> is the general, neutral term that covers both increases and decreases. <strong>Percentage increase</strong> specifically describes a positive change, where the new value is larger than the original. If someone asks for "percent change" and the answer comes out negative, that simply means the change was a decrease rather than an increase, using the same underlying calculation either way.
         </p>
+        <p>
+          This distinction matters most in writing and reporting, where precision in language affects how a reader interprets a number before they even see the math. Describing a result as a "12% percent change" leaves the reader unsure of direction until they read further, while "12% increase" or "12% decrease" communicates the direction immediately. When the sign of the result is not yet known, or when a single sentence needs to describe both possible outcomes generically, "percent change" is the more accurate and more honest term to use.
+        </p>
 
         <h2>Real-World Uses of Percentage Increase</h2>
         <ul>
@@ -140,6 +143,9 @@ export default function Page() {
           <li><strong>Academic and scientific reporting,</strong> describing growth in measurements, populations, or experimental results in a way that is comparable across different starting sizes.</li>
           <li><strong>Business performance reviews,</strong> comparing revenue, costs, or headcount period over period in a standardized way.</li>
         </ul>
+        <p>
+          Across every one of these uses, the same underlying habit applies: a percentage on its own is far more useful when the reader also knows the original baseline value it was calculated from. A 50% increase sounds dramatic regardless of context, but a 50% increase on a tiny starting number can still be a small absolute change, while a 5% increase on a very large starting number can represent a substantial one. Reporting both the percentage and at least one of the underlying values gives a much fuller picture than the percentage alone.
+        </p>
 
         <h2>Frequently asked questions</h2>
         <div className="space-y-6">

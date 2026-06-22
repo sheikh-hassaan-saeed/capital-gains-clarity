@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Cake, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import CopyButton from "@/components/tools/CopyButton";
@@ -25,7 +25,11 @@ function generationFor(year: number): string {
 
 export default function AgeClient() {
   const [dob, setDob] = useState("1995-06-15");
-  const [targetDate, setTargetDate] = useState(todayISO());
+  const [targetDate, setTargetDate] = useState("");
+
+  useEffect(() => {
+    setTargetDate(todayISO());
+  }, []);
 
   const result = useMemo(() => {
     const birth = new Date(dob + "T00:00:00");

@@ -84,6 +84,9 @@ export default function Page() {
         <p>
           The cleanest way to do this by hand is to count the remaining days in the start month, add the full days in every month entirely between the two dates, then add the days elapsed in the end month. For example, from January 15 to March 10: 16 remaining days in January, 28 full days in February, and 10 days into March, for a total of <strong>54 days</strong>. Trying to do this by simply counting on a physical calendar works for short spans, but it becomes slow and error-prone once the gap stretches across multiple months.
         </p>
+        <p>
+          A second important detail is whether the count should be inclusive of both endpoints. A straightforward end-minus-start subtraction counts the number of days elapsed between the two dates, not including the start date itself. If you need a count that includes both the first and last day, such as the total number of calendar days a hotel stay covers, add one to the result. Knowing which convention a specific situation calls for is just as important as getting the subtraction itself right.
+        </p>
 
         <h2>How to Calculate Business Days Only (Excluding Weekends)</h2>
         <p>
@@ -91,6 +94,9 @@ export default function Page() {
         </p>
         <p>
           Using the same January 15 to March 10 example, the 54 total days break down to roughly <strong>39 business days</strong> once Saturdays and Sundays are excluded. The exact number depends on which specific day of the week the range starts and ends on, since a 7-day span could contain anywhere from 5 to 7 business days depending on alignment.
+        </p>
+        <p>
+          This alignment sensitivity is exactly why the "divide by 7 and multiply by 5" shortcut only gets you an estimate rather than an exact figure for ranges that do not divide evenly into full weeks. The full weeks portion of the calculation is always reliable, since every complete 7-day block always contains exactly 5 weekdays. It is the leftover partial week at the end that needs to be checked day by day, since that is the only part of the range where the weekday alignment actually varies.
         </p>
 
         <BlogToolCTA
@@ -106,6 +112,9 @@ export default function Page() {
         <p>
           This step matters most for things like legal notice periods or shipping estimates that are explicitly defined in terms of business days, since miscounting even one holiday can shift a deadline by a full day.
         </p>
+        <p>
+          It is worth deciding upfront which holiday calendar applies, since federal, state, and company-observed holidays do not always match. A contract that references "business days" without specifying a holiday calendar can lead to genuine disagreement about the exact deadline, which is why precise legal and business documents often spell out exactly which holiday list governs the calculation.
+        </p>
 
         <h2>Calculating Weeks and Months Between Dates</h2>
         <p>
@@ -113,6 +122,9 @@ export default function Page() {
         </p>
         <p>
           Converting to months and days is slightly more involved, since months are not a fixed number of days. Subtract the start month from the end month to get a rough month count, then check whether the end date's day number is smaller than the start date's day number. If it is, subtract one month from your count and add the appropriate number of days from the previous month to account for the difference, the same borrowing logic used when calculating age in years, months, and days.
+        </p>
+        <p>
+          For the January 15 to March 10 example, the month count starts at March (3) minus January (1), which is 2 months. Since the end day (10) is smaller than the start day (15), borrow one month, leaving 1 month, and add the days remaining in February (28 minus 15, plus 10) to get 23 days. The result, <strong>1 month and 23 days</strong>, is a different way of expressing the exact same 54-day span, just broken into calendar units that are often easier to communicate in everyday conversation than a raw day count.
         </p>
 
         <h2>Common Uses for Date Difference Calculations</h2>

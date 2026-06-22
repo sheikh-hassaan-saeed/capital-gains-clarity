@@ -83,6 +83,9 @@ export default function Page() {
         <p>
           An inaccurate square footage figure can mean ordering too little flooring and running short mid-project, ordering too much and wasting money, or listing a property with a number that does not match what a buyer's agent measures during an inspection. The good news is that the underlying math is always the same handful of formulas, applied piece by piece.
         </p>
+        <p>
+          Square footage also affects pricing comparisons. Two listings at the same total price are not equally good deals if one has noticeably more usable floor space than the other, and price per square foot is one of the most common ways buyers and renters normalize that comparison across properties of different sizes. Getting the underlying area calculation right is what makes that per-square-foot comparison meaningful in the first place.
+        </p>
 
         <h2>How to Measure Square Footage of a Rectangle Room</h2>
         <div className="bg-indigo-50/60 border-l-4 border-indigo-500 p-6 rounded-r-2xl">
@@ -145,6 +148,9 @@ export default function Page() {
           <li><strong>Rounding measurements too aggressively.</strong> Rounding 10 feet 6 inches down to 10 feet might seem harmless, but across a whole room and multiple walls, small roundings stack up into a meaningfully wrong total.</li>
           <li><strong>Using the wrong radius for circular spaces.</strong> The radius is half the diameter. Measuring the full diameter and plugging it directly into the circle formula as if it were the radius will roughly quadruple the calculated area.</li>
         </ul>
+        <p>
+          A simple habit that catches most of these errors before they become a problem: sketch the room first, label every measurement directly on the sketch, and calculate each piece's area right there on paper before moving to the next section. Working from a labeled sketch makes it far easier to spot a missing wall, a doubled-up measurement, or a section that got skipped entirely, compared to trying to hold the whole floor plan in your head while measuring.
+        </p>
 
         <h2>Frequently asked questions</h2>
         <div className="space-y-6">

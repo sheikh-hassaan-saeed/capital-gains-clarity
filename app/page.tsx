@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cpu, Zap, BarChart3, TrendingDown, TrendingUp, ShieldCheck, ArrowRight, Calculator, BookOpen, Clock, Ruler, Percent, Thermometer, Receipt, Cake, CalendarRange, GraduationCap, HeartPulse, Divide } from "lucide-react";
+import { Cpu, Zap, BarChart3, TrendingDown, TrendingUp, ShieldCheck, ArrowRight, Calculator, BookOpen, Clock, Ruler, Percent, Thermometer, Receipt, Cake, CalendarRange, GraduationCap, HeartPulse, Divide, FileText } from "lucide-react";
 import { ALL_BLOG_POSTS } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -41,6 +41,14 @@ const aiTools = [
     name: "Context Window Estimator",
     description: "Break down prompt payload — system prompt, history, RAG chunks, and output — to measure remaining context capacity.",
     tags: ["Payload analysis", "Overflow detection", "Multi-model"],
+  },
+  {
+    href: "/tools/llms-txt-generator",
+    icon: FileText,
+    color: "cyan",
+    name: "LLMs.txt Generator",
+    description: "Generate an AI-ready llms.txt file for any website in seconds.",
+    tags: ["Site crawl", "Markdown output", "AI SEO"],
   },
 ];
 

@@ -87,6 +87,9 @@ export default function Page() {
         <p>
           For example, someone born on June 15, 1995, calculated on June 20, 2026: the simple subtraction gives 2026 − 1995 = 31. Since June 15th has already passed this year (the calculation date is June 20th), no adjustment is needed, and the age is confirmed at <strong>31</strong>.
         </p>
+        <p>
+          Now compare that to someone born on June 15, 1995, but calculated on June 10, 2026, five days before that year's birthday. The simple subtraction still gives 2026 − 1995 = 31, but this time the birthday has not happened yet, so one year has to be subtracted from that initial result, giving a true age of <strong>30</strong>. This is the exact scenario where naive year subtraction silently overstates someone's age by one, and it is the single most common manual age-calculation mistake.
+        </p>
 
         <h2>Calculating Age in Years, Months, and Days</h2>
         <p>
@@ -100,6 +103,9 @@ export default function Page() {
         <p>
           This three-step borrowing process is exactly how calendar subtraction works in general, similar to borrowing across columns in long subtraction, just applied to years, months, and days instead of ordinary digits.
         </p>
+        <p>
+          Walking through a full example: someone born June 15, 1995, measured on April 3, 2026. The year subtraction gives 2026 − 1995 = 31. The month subtraction, April (4) minus June (6), is negative, so borrow a year (now 30) and add 12 to get 10 months. The day subtraction, 3 minus 15, is also negative, so borrow a month (now 9 months) and add the number of days in March, 31, to get 3 − 15 + 31 = 19 days. The final result is <strong>30 years, 9 months, and 19 days</strong>.
+        </p>
 
         <BlogToolCTA
           toolName="Age Calculator"
@@ -111,10 +117,16 @@ export default function Page() {
         <p>
           Sometimes you need an age calculation that is not based on today's date at all, such as figuring out how old someone was at the time of a historical event, or how old a child will be on the first day of school. The method is identical to calculating current age, except you substitute the specific target date everywhere "today" would normally be used, comparing the target date's year, month, and day against the birth date's year, month, and day in exactly the same order.
         </p>
+        <p>
+          This version of the calculation comes up constantly in practical, non-trivial situations. School enrollment cutoffs often specify a minimum age as of a fixed date rather than the application date. Insurance and legal eligibility rules frequently reference age as of a specific qualifying date rather than the current date. In every one of these cases, plugging the correct target date into the same year, month, and day comparison produces the right answer, even though the date in question might be months or years away from today.
+        </p>
 
         <h2>What Day of the Week Were You Born?</h2>
         <p>
           Determining the day of the week for an arbitrary historical date involves a calendar algorithm, since the day of the week shifts in a pattern tied to leap years and the specific number of days in each month. Doing this by hand is genuinely tedious, which is part of why it is one of the more popular "fun fact" outputs in age calculators, alongside generational labels based on birth year ranges.
+        </p>
+        <p>
+          The underlying reason this is hard to do mentally is that the calendar does not repeat on a perfectly clean cycle. A non-leap year has 365 days, which is 52 weeks plus one extra day, so the same calendar date shifts forward by one weekday in most years, except leap years, where it shifts by two. Tracking that shift accurately across decades by hand requires carefully counting every leap year in between, which is exactly the kind of repetitive bookkeeping a calculator handles instantly and without error.
         </p>
 
         <h2>How to Calculate Age in Total Days or Hours</h2>
@@ -122,7 +134,7 @@ export default function Page() {
           To express age as a single number of elapsed days, calculate the number of days between the birth date and the target date directly, accounting for the exact number of days in every month and year in between, including leap years. From there, total hours is simply the total days multiplied by 24, and total minutes is total hours multiplied by 60.
         </p>
         <p>
-          This kind of total-elapsed-time figure is mostly used for novelty purposes, such as celebrating a "10,000th day" milestone, but the underlying date-difference calculation is the same one used for more practical purposes like contract terms or eligibility windows.
+          This kind of total-elapsed-time figure is mostly used for novelty purposes, such as celebrating a "10,000th day" milestone, but the underlying date-difference calculation is the same one used for more practical purposes like contract terms or eligibility windows. A related fun fact some age calculators include is an estimate of how many weekend days a person has lived through so far, calculated by counting every Saturday and Sunday between the birth date and the target date, which gives a rough sense of how much of a lifetime has actually been "off the clock" so far.
         </p>
 
         <h2>Frequently asked questions</h2>
