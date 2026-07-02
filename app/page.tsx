@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cpu, Zap, BarChart3, TrendingDown, TrendingUp, ShieldCheck, ArrowRight, Calculator, BookOpen, Clock, Ruler, Percent, Thermometer, Receipt, Cake, CalendarRange, GraduationCap, HeartPulse, Divide, FileText } from "lucide-react";
+import { Cpu, Zap, BarChart3, TrendingDown, TrendingUp, ShieldCheck, ArrowRight, Calculator, BookOpen, Clock, Ruler, Percent, Thermometer, Receipt, Cake, CalendarRange, GraduationCap, HeartPulse, Divide, FileText, Scale, ShoppingBag, DollarSign } from "lucide-react";
 import { ALL_BLOG_POSTS } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -78,6 +78,14 @@ const saasTools = [
     tags: ["Gross burn", "Net burn", "Runway forecast"],
   },
   {
+    href: "/tools/s-corp-tax-calculator",
+    icon: Scale,
+    color: "emerald",
+    name: "S Corp Tax Savings",
+    description: "Calculate tax savings from electing S Corporation status in 2026. Compare W-2 salary, QBI deductions, and state corp fees.",
+    tags: ["SE Tax vs FICA", "Salary optimization", "QBI comparison"],
+  },
+  {
     href: "/tools/review-intelligence",
     icon: ShieldCheck,
     color: "sky",
@@ -95,6 +103,38 @@ const generalTools = [
     name: "Work Hours Calculator",
     description: "Calculate work hours with lunch break deduction, decimal hours, and weekly or monthly projections.",
     tags: ["Lunch deduction", "Decimal hours", "Weekly projection"],
+  },
+  {
+    href: "/tools/weighted-overtime-calculator",
+    icon: Percent,
+    color: "blue",
+    name: "Weighted Overtime",
+    description: "Calculate blended regular rates and FLSA-compliant overtime pay for employees working multiple hourly rates.",
+    tags: ["Blended rate", "FLSA compliance", "Multi-rate jobs"],
+  },
+  {
+    href: "/tools/france-vat-refund-calculator",
+    icon: ShoppingBag,
+    color: "rose",
+    name: "France VAT Refund",
+    description: "Calculate estimated tourist tax refunds (détaxe) on purchases in France. Compare cash, credit card, and digital app payout rates.",
+    tags: ["Détaxe savings", "VAT refund eligibility", "Airport kiosk PABLO"],
+  },
+  {
+    href: "/tools/vat-calculator-ireland",
+    icon: Calculator,
+    color: "teal",
+    name: "VAT Calculator Ireland",
+    description: "Calculate Irish Value-Added Tax (VAT) for retail and services. Add or remove VAT, updated with 2026 Revenue schedules.",
+    tags: ["23% Standard", "9% Hairdressing/Meals", "Irish Revenue rules"],
+  },
+  {
+    href: "/tools/bonus-tax-calculator",
+    icon: DollarSign,
+    color: "amber",
+    name: "Bonus Tax Calculator",
+    description: "Estimate net take-home pay on your employer bonus check using 2026 supplemental tax rates and FICA limits.",
+    tags: ["22% supplemental flat", "FICA caps", "Aggregate method"],
   },
   {
     href: "/tools/square-footage-calculator",

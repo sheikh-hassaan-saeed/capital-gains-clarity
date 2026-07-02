@@ -9,7 +9,10 @@ import {
   ShoppingCart, 
   Cpu, 
   BarChart3,
-  ChevronRight
+  ChevronRight,
+  Scale,
+  ShoppingBag,
+  DollarSign
 } from "lucide-react";
 import { TOOLS } from "@/lib/config";
 
@@ -22,6 +25,11 @@ const ICON_MAP: Record<string, any> = {
   "review-intelligence": { icon: ShoppingCart, color: "text-sky-600", bg: "bg-sky-50" },
   "ai-token-calculator": { icon: Cpu, color: "text-violet-600", bg: "bg-violet-50" },
   "saas-calculator": { icon: BarChart3, color: "text-slate-900", bg: "bg-slate-100" },
+  "s-corp-tax-calculator": { icon: Scale, color: "text-emerald-600", bg: "bg-emerald-50" },
+  "weighted-overtime-calculator": { icon: Percent, color: "text-blue-600", bg: "bg-blue-50" },
+  "france-vat-refund-calculator": { icon: ShoppingBag, color: "text-rose-600", bg: "bg-rose-50" },
+  "vat-calculator-ireland": { icon: Calculator, color: "text-teal-600", bg: "bg-teal-50" },
+  "bonus-tax-calculator": { icon: DollarSign, color: "text-amber-600", bg: "bg-amber-50" },
 };
 
 export default function ToolsGrid() {

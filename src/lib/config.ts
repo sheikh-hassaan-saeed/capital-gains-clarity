@@ -101,6 +101,36 @@ export const TOOLS = [
     path: "/tools/decimal-to-fraction-calculator",
     description: "Convert decimals to simplified fractions and mixed numbers, with reverse fraction-to-decimal mode.",
   },
+  {
+    name: "S Corp Tax Calculator",
+    slug: "s-corp-tax-calculator",
+    path: "/tools/s-corp-tax-calculator",
+    description: "Calculate tax savings, reasonable W-2 salary limits, corporate fees, and QBI differences of S Corporation election vs. Sole Proprietorship.",
+  },
+  {
+    name: "Weighted Overtime Calculator",
+    slug: "weighted-overtime-calculator",
+    path: "/tools/weighted-overtime-calculator",
+    description: "Calculate weighted overtime rates (blended rate) and total pay under FLSA rules for multiple hourly jobs.",
+  },
+  {
+    name: "France VAT Refund Calculator",
+    slug: "france-vat-refund-calculator",
+    path: "/tools/france-vat-refund-calculator",
+    description: "Calculate estimated tourist VAT tax refunds (détaxe) for France retail purchases under the €100 minimum rules.",
+  },
+  {
+    name: "VAT Calculator Ireland",
+    slug: "vat-calculator-ireland",
+    path: "/tools/vat-calculator-ireland",
+    description: "Calculate Irish Value-Added Tax (VAT) using standard and reduced rates. Add or remove VAT instantly.",
+  },
+  {
+    name: "Bonus Tax Calculator",
+    slug: "bonus-tax-calculator",
+    path: "/tools/bonus-tax-calculator",
+    description: "Calculate tax withholding and net take-home pay for employee bonuses using 2026 supplemental tax rates.",
+  },
 ];
 
 export interface BlogPost {
