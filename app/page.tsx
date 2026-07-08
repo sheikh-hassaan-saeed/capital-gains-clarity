@@ -86,17 +86,6 @@ const saasTools = [
     tags: ["SE Tax vs FICA", "Salary optimization", "QBI comparison"],
   },
   {
-    href: "/tools/review-intelligence",
-    icon: ShieldCheck,
-    color: "sky",
-    name: "Review Intelligence Analyzer",
-    description: "Detect review manipulation through language authenticity scoring, rating distribution patterns, and velocity anomaly detection.",
-    tags: ["Language analysis", "Distribution", "Velocity patterns"],
-  },
-];
-
-const generalTools = [
-  {
     href: "/tools/work-hours-calculator",
     icon: Clock,
     color: "blue",
@@ -111,6 +100,14 @@ const generalTools = [
     name: "Weighted Overtime",
     description: "Calculate blended regular rates and FLSA-compliant overtime pay for employees working multiple hourly rates.",
     tags: ["Blended rate", "FLSA compliance", "Multi-rate jobs"],
+  },
+  {
+    href: "/tools/bonus-tax-calculator",
+    icon: DollarSign,
+    color: "amber",
+    name: "Bonus Tax Calculator",
+    description: "Estimate net take-home pay on your employer bonus check using 2026 supplemental tax rates and FICA limits.",
+    tags: ["22% supplemental flat", "FICA caps", "Aggregate method"],
   },
   {
     href: "/tools/france-vat-refund-calculator",
@@ -129,13 +126,16 @@ const generalTools = [
     tags: ["23% Standard", "9% Hairdressing/Meals", "Irish Revenue rules"],
   },
   {
-    href: "/tools/bonus-tax-calculator",
-    icon: DollarSign,
-    color: "amber",
-    name: "Bonus Tax Calculator",
-    description: "Estimate net take-home pay on your employer bonus check using 2026 supplemental tax rates and FICA limits.",
-    tags: ["22% supplemental flat", "FICA caps", "Aggregate method"],
+    href: "/tools/review-intelligence",
+    icon: ShieldCheck,
+    color: "sky",
+    name: "Review Intelligence Analyzer",
+    description: "Detect review manipulation through language authenticity scoring, rating distribution patterns, and velocity anomaly detection.",
+    tags: ["Language analysis", "Distribution", "Velocity patterns"],
   },
+];
+
+const generalTools = [
   {
     href: "/tools/square-footage-calculator",
     icon: Ruler,
@@ -293,7 +293,7 @@ export default function HomePage() {
         <section className="mx-auto max-w-5xl px-4 pb-10">
           <div className="flex items-center gap-3 mb-5">
             <div className="w-1.5 h-5 rounded-full bg-emerald-500" />
-            <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest">SaaS & Startup Economics</h2>
+            <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest">SaaS & Business Operations</h2>
           </div>
           <div className="grid md:grid-cols-2 gap-5">
             {saasTools.map((tool) => <ToolCard key={tool.href} tool={tool} />)}
