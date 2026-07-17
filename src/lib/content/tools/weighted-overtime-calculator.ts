@@ -36,5 +36,5 @@ export const weightedOvertimeCalculator: Tool = {
     { q: "How does California calculate weighted overtime differently?", a: "For multiple hourly rates, California generally aligns with the federal weighted average method. However, for flat-sum bonuses, California requires the bonus to be divided by straight-time hours only (not total hours) and multiplies the overtime rate by 1.5 instead of 0.5. California also mandates daily overtime (over 8 hours in a day) and double-time premiums." },
   ],
   relatedToolsHeading: "Related Calculators",
-  relatedTools: ["work-hours-calculator", "s-corp-tax-calculator", "tip-calculator"],
+  relatedTools: ["overtime-calculator", "work-hours-calculator", "timesheet-calculator"],
 };

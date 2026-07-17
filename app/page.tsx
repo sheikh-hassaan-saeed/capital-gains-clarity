@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cpu, Zap, BarChart3, TrendingDown, TrendingUp, ShieldCheck, ArrowRight, Calculator, BookOpen, Clock, Ruler, Percent, Thermometer, Receipt, Cake, CalendarRange, GraduationCap, HeartPulse, Divide, FileText, Scale, ShoppingBag, DollarSign, Database, Sparkles, Network, Globe } from "lucide-react";
+import { Cpu, Zap, BarChart3, TrendingDown, TrendingUp, ShieldCheck, ArrowRight, Calculator, BookOpen, Clock, Ruler, Percent, Thermometer, Receipt, Cake, CalendarRange, GraduationCap, HeartPulse, Divide, FileText, Scale, ShoppingBag, DollarSign, Database, Sparkles, Network, Globe, Timer, ClipboardList, Palmtree, Hourglass, Users, Terminal } from "lucide-react";
 import { ALL_BLOG_POSTS } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -215,6 +215,62 @@ const generalTools = [
     name: "Time Zone Converter",
     description: "Convert a date and time between 13 major world time zones, with daylight saving time handled correctly.",
     tags: ["DST-aware", "13 zones", "World clock"],
+  },
+  {
+    href: "/tools/time-duration-calculator",
+    icon: Timer,
+    color: "blue",
+    name: "Time Duration Calculator",
+    description: "Calculate the exact duration between two clock times, in hours, minutes, and decimal hours.",
+    tags: ["Elapsed time", "Crosses midnight", "Decimal hours"],
+  },
+  {
+    href: "/tools/timesheet-calculator",
+    icon: ClipboardList,
+    color: "indigo",
+    name: "Timesheet Calculator",
+    description: "Enter real clock-in and clock-out times for each day of the week and get your actual weekly total.",
+    tags: ["Daily entries", "Weekly total", "Gross pay"],
+  },
+  {
+    href: "/tools/overtime-calculator",
+    icon: TrendingUp,
+    color: "green",
+    name: "Overtime Calculator",
+    description: "Calculate overtime pay at a single hourly rate — regular pay, overtime pay, and total gross pay.",
+    tags: ["Time-and-a-half", "Adjustable threshold", "Gross pay"],
+  },
+  {
+    href: "/tools/pto-calculator",
+    icon: Palmtree,
+    color: "emerald",
+    name: "PTO Calculator",
+    description: "Calculate your accrued PTO balance from your annual allotment, pay period frequency, and days used.",
+    tags: ["Accrual rate", "Vacation & sick", "Balance"],
+  },
+  {
+    href: "/tools/countdown-calculator",
+    icon: Hourglass,
+    color: "rose",
+    name: "Countdown Calculator",
+    description: "Count down to any date and time in days, hours, minutes, and seconds — updating live.",
+    tags: ["Live countdown", "Event presets", "Days until"],
+  },
+  {
+    href: "/tools/meeting-time-finder",
+    icon: Users,
+    color: "violet",
+    name: "Meeting Time Finder",
+    description: "Find overlapping working hours across up to 3 time zones to schedule a meeting everyone can attend.",
+    tags: ["Multi-zone overlap", "DST-aware", "Scheduling"],
+  },
+  {
+    href: "/tools/unix-timestamp-converter",
+    icon: Terminal,
+    color: "cyan",
+    name: "Unix Timestamp Converter",
+    description: "Convert Unix timestamps to human-readable dates and back, with automatic unit detection.",
+    tags: ["Epoch time", "ISO 8601", "Dev tool"],
   },
   {
     href: "/tools/gpa-calculator",

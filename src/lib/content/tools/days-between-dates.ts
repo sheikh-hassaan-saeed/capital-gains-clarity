@@ -37,5 +37,5 @@ export const daysBetweenDates: Tool = {
     { q: "Does this calculator include both the start and end date?", a: "The total days figure represents the full span between the two dates. The month-by-month breakdown includes both the start date and end date in their respective months." },
     { q: "Can I use this for project deadlines or contract terms?", a: "Yes. Many people use a days between dates calculator to count down to deadlines, calculate notice periods, or verify the length of a lease or contract term." },
   ],
-  relatedTools: ["age-calculator", "work-hours-calculator", "time-zone-converter"],
+  relatedTools: ["age-calculator", "countdown-calculator", "unix-timestamp-converter"],
 };

@@ -72,6 +72,48 @@ export const TOOLS = [
     description: "Convert a date and time between 13 major world time zones, with daylight saving time handled correctly for the exact date entered.",
   },
   {
+    name: "Time Duration Calculator",
+    slug: "time-duration-calculator",
+    path: "/tools/time-duration-calculator",
+    description: "Calculate the exact duration between two clock times, in hours, minutes, and decimal hours.",
+  },
+  {
+    name: "Timesheet Calculator",
+    slug: "timesheet-calculator",
+    path: "/tools/timesheet-calculator",
+    description: "Enter real clock-in and clock-out times for each day of the week and get your actual weekly total hours and gross pay.",
+  },
+  {
+    name: "Overtime Calculator",
+    slug: "overtime-calculator",
+    path: "/tools/overtime-calculator",
+    description: "Calculate overtime pay at a single hourly rate — regular pay, overtime pay, and total gross pay for the week.",
+  },
+  {
+    name: "PTO Calculator",
+    slug: "pto-calculator",
+    path: "/tools/pto-calculator",
+    description: "Calculate your accrued PTO balance from your annual allotment, pay period frequency, and days already used.",
+  },
+  {
+    name: "Countdown Calculator",
+    slug: "countdown-calculator",
+    path: "/tools/countdown-calculator",
+    description: "Count down to any date and time in days, hours, minutes, and seconds — live-updating, with popular date presets.",
+  },
+  {
+    name: "Meeting Time Finder",
+    slug: "meeting-time-finder",
+    path: "/tools/meeting-time-finder",
+    description: "Find overlapping working hours across up to 3 time zones to schedule a meeting everyone can actually attend.",
+  },
+  {
+    name: "Unix Timestamp Converter",
+    slug: "unix-timestamp-converter",
+    path: "/tools/unix-timestamp-converter",
+    description: "Convert Unix timestamps to human-readable dates and back, with automatic seconds/milliseconds detection.",
+  },
+  {
     name: "Square Footage Calculator",
     slug: "square-footage-calculator",
     path: "/tools/square-footage-calculator",

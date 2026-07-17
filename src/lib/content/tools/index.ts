@@ -5,6 +5,7 @@ import { bmiCalculator } from "./bmi-calculator";
 import { bonusTaxCalculator } from "./bonus-tax-calculator";
 import { burnRateSimulator } from "./burn-rate-simulator";
 import { contextWindowEstimator } from "./context-window-estimator";
+import { countdownCalculator } from "./countdown-calculator";
 import { daysBetweenDates } from "./days-between-dates";
 import { decimalToFractionCalculator } from "./decimal-to-fraction-calculator";
 import { embeddingCostCalculator } from "./embedding-cost-calculator";
@@ -12,15 +13,21 @@ import { fineTuningCostCalculator } from "./fine-tuning-cost-calculator";
 import { franceVatRefundCalculator } from "./france-vat-refund-calculator";
 import { gpaCalculator } from "./gpa-calculator";
 import { llmsTxtGenerator } from "./llms-txt-generator";
+import { meetingTimeFinder } from "./meeting-time-finder";
 import { mrrArrCalculator } from "./mrr-arr-calculator";
+import { overtimeCalculator } from "./overtime-calculator";
 import { percentageIncreaseCalculator } from "./percentage-increase-calculator";
+import { ptoCalculator } from "./pto-calculator";
 import { reviewIntelligence } from "./review-intelligence";
 import { sCorpTaxCalculator } from "./s-corp-tax-calculator";
 import { saasCalculator } from "./saas-calculator";
 import { squareFootageCalculator } from "./square-footage-calculator";
 import { temperatureConverter } from "./temperature-converter";
+import { timeDurationCalculator } from "./time-duration-calculator";
 import { timeZoneConverter } from "./time-zone-converter";
+import { timesheetCalculator } from "./timesheet-calculator";
 import { tipCalculator } from "./tip-calculator";
+import { unixTimestampConverter } from "./unix-timestamp-converter";
 import { vatCalculatorIreland } from "./vat-calculator-ireland";
 import { vectorDatabaseCostCalculator } from "./vector-database-cost-calculator";
 import { weightedOvertimeCalculator } from "./weighted-overtime-calculator";
@@ -38,6 +45,7 @@ export const TOOLS_FULL: Tool[] = [
   bonusTaxCalculator,
   burnRateSimulator,
   contextWindowEstimator,
+  countdownCalculator,
   daysBetweenDates,
   decimalToFractionCalculator,
   embeddingCostCalculator,
@@ -45,15 +53,21 @@ export const TOOLS_FULL: Tool[] = [
   franceVatRefundCalculator,
   gpaCalculator,
   llmsTxtGenerator,
+  meetingTimeFinder,
   mrrArrCalculator,
+  overtimeCalculator,
   percentageIncreaseCalculator,
+  ptoCalculator,
   reviewIntelligence,
   sCorpTaxCalculator,
   saasCalculator,
   squareFootageCalculator,
   temperatureConverter,
+  timeDurationCalculator,
   timeZoneConverter,
+  timesheetCalculator,
   tipCalculator,
+  unixTimestampConverter,
   vatCalculatorIreland,
   vectorDatabaseCostCalculator,
   weightedOvertimeCalculator,

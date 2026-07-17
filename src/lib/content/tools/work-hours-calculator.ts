@@ -35,5 +35,5 @@ export const workHoursCalculator: Tool = {
     { q: "How is the weekly and monthly projection calculated?", a: "The weekly projection multiplies your daily decimal hours by the number of days you enter. The monthly projection multiplies the weekly total by 4.33, the average number of weeks in a month." },
     { q: "Can I use this for unpaid breaks other than lunch?", a: "Yes. The lunch break field accepts any unpaid break duration in minutes, including multiple breaks combined into a single total." },
   ],
-  relatedTools: ["days-between-dates", "tip-calculator", "age-calculator"],
+  relatedTools: ["timesheet-calculator", "overtime-calculator", "time-duration-calculator"],
 };
