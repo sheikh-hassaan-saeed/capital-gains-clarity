@@ -7,6 +7,10 @@ import { ALL_BLOG_POSTS } from '@/lib/config';
 const AI_TOOLS = [
   { name: "AI Token Calculator", path: "/tools/ai-token-calculator" },
   { name: "Context Window Estimator", path: "/tools/context-window-estimator" },
+  { name: "Embedding Cost Calculator", path: "/tools/embedding-cost-calculator" },
+  { name: "Fine-Tuning Cost Calculator", path: "/tools/fine-tuning-cost-calculator" },
+  { name: "Vector Database Cost Calculator", path: "/tools/vector-database-cost-calculator" },
+  { name: "LLMs.txt Generator", path: "/tools/llms-txt-generator" },
 ];
 
 const SAAS_TOOLS = [

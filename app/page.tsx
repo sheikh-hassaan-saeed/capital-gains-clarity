@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cpu, Zap, BarChart3, TrendingDown, TrendingUp, ShieldCheck, ArrowRight, Calculator, BookOpen, Clock, Ruler, Percent, Thermometer, Receipt, Cake, CalendarRange, GraduationCap, HeartPulse, Divide, FileText, Scale, ShoppingBag, DollarSign } from "lucide-react";
+import { Cpu, Zap, BarChart3, TrendingDown, TrendingUp, ShieldCheck, ArrowRight, Calculator, BookOpen, Clock, Ruler, Percent, Thermometer, Receipt, Cake, CalendarRange, GraduationCap, HeartPulse, Divide, FileText, Scale, ShoppingBag, DollarSign, Database, Sparkles, Network, Globe } from "lucide-react";
 import { ALL_BLOG_POSTS } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -49,6 +49,30 @@ const aiTools = [
     name: "LLMs.txt Generator",
     description: "Generate an AI-ready llms.txt file for any website in seconds.",
     tags: ["Site crawl", "Markdown output", "AI SEO"],
+  },
+  {
+    href: "/tools/embedding-cost-calculator",
+    icon: Database,
+    color: "blue",
+    name: "Embedding Cost Calculator",
+    description: "Calculate the cost of embedding your documents for RAG or semantic search, and compare rates across providers.",
+    tags: ["RAG pricing", "Vector search", "Multi-provider"],
+  },
+  {
+    href: "/tools/fine-tuning-cost-calculator",
+    icon: Sparkles,
+    color: "fuchsia",
+    name: "Fine-Tuning Cost Calculator",
+    description: "Estimate the one-time training cost of fine-tuning an LLM on your own dataset.",
+    tags: ["Training cost", "Epoch modeling", "Multi-model"],
+  },
+  {
+    href: "/tools/vector-database-cost-calculator",
+    icon: Network,
+    color: "purple",
+    name: "Vector Database Cost Calculator",
+    description: "Estimate the monthly cost of storing and querying your vectors across Pinecone, Weaviate, and Qdrant.",
+    tags: ["Storage cost", "Query pricing", "Provider comparison"],
   },
 ];
 
@@ -183,6 +207,14 @@ const generalTools = [
     name: "Days Between Dates",
     description: "Calculate total days, business days, and a month-by-month breakdown between two dates.",
     tags: ["Business days", "Month breakdown", "Weeks & days"],
+  },
+  {
+    href: "/tools/time-zone-converter",
+    icon: Globe,
+    color: "sky",
+    name: "Time Zone Converter",
+    description: "Convert a date and time between 13 major world time zones, with daylight saving time handled correctly.",
+    tags: ["DST-aware", "13 zones", "World clock"],
   },
   {
     href: "/tools/gpa-calculator",

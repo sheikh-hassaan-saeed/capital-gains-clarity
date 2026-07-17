@@ -2,7 +2,35 @@ import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { constructMetadata, BASE_URL } from "@/lib/seo";
 import { ALL_BLOG_POSTS } from "@/lib/config";
+import { NEW_GUIDES } from "@/lib/content/guides";
+import { getCategory } from "@/lib/content/categories";
 import JsonLd from "@/components/JsonLd";
+
+interface DisplayPost {
+  slug: string;
+  path: string;
+  title: string;
+  description: string;
+  readTime: string;
+  publishedAt: string;
+  categoryLabel: string;
+}
+
+/**
+ * New guides (Phase 4, living at /guides/[slug]) are merged into this same
+ * listing rather than getting a second index page — a 2-item duplicate hub
+ * would be thinner than just extending this one. See architecture/routing-flow.md.
+ */
+const displayPosts: DisplayPost[] = [
+  ...ALL_BLOG_POSTS.map((post) => ({
+    slug: post.slug, path: post.path, title: post.title, description: post.description,
+    readTime: post.readTime, publishedAt: post.publishedAt, categoryLabel: post.category,
+  })),
+  ...NEW_GUIDES.map((guide) => ({
+    slug: guide.slug, path: guide.path, title: guide.title, description: guide.description,
+    readTime: guide.readTime, publishedAt: guide.publishedAt ?? "", categoryLabel: getCategory(guide.category).title,
+  })),
+].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 export const metadata = constructMetadata({
   title: "Guides: AI Costs, SaaS Metrics & Startup Economics",
@@ -16,11 +44,11 @@ const jsonLd = {
   "name": "Utilitymania Guides",
   "url": `${BASE_URL}/blog`,
   "description": "In-depth guides on AI economics and SaaS metrics for builders and operators.",
-  "hasPart": ALL_BLOG_POSTS.map((post) => ({
+  "hasPart": displayPosts.map((post) => ({
     "@type": "Article",
     "headline": post.title,
     "url": `${BASE_URL}${post.path}`,
-    "datePublished": post.publishedAt,
+    "datePublished": post.publishedAt || undefined,
   })),
 };
 
@@ -28,7 +56,9 @@ const categoryStyles: Record<string, { dot: string; tag: string; text: string }>
   "AI Tools": { dot: "bg-indigo-500", tag: "bg-indigo-50 text-indigo-600", text: "text-indigo-600" },
   "SaaS Tools": { dot: "bg-emerald-500", tag: "bg-emerald-50 text-emerald-600", text: "text-emerald-600" },
   "Calculators": { dot: "bg-blue-500", tag: "bg-blue-50 text-blue-600", text: "text-blue-600" },
+  "AI & Automation": { dot: "bg-indigo-500", tag: "bg-indigo-50 text-indigo-600", text: "text-indigo-600" },
 };
+const defaultCategoryStyle = { dot: "bg-slate-400", tag: "bg-slate-50 text-slate-600", text: "text-slate-600" };
 
 export default function BlogIndexPage() {
   return (
@@ -53,8 +83,8 @@ export default function BlogIndexPage() {
 
         <section className="mx-auto max-w-5xl px-4 pb-24">
           <div className="grid md:grid-cols-2 gap-5">
-            {ALL_BLOG_POSTS.map((post) => {
-              const c = categoryStyles[post.category];
+            {displayPosts.map((post) => {
+              const c = categoryStyles[post.categoryLabel] ?? defaultCategoryStyle;
               return (
                 <Link
                   key={post.slug}
@@ -63,7 +93,7 @@ export default function BlogIndexPage() {
                 >
                   <div className="flex items-center gap-2.5">
                     <span className={`w-1.5 h-1.5 rounded-full ${c.dot}`} />
-                    <span className={`text-[11px] font-bold uppercase tracking-widest ${c.text}`}>{post.category}</span>
+                    <span className={`text-[11px] font-bold uppercase tracking-widest ${c.text}`}>{post.categoryLabel}</span>
                     <span className="text-[11px] text-slate-300">•</span>
                     <span className="text-[11px] font-semibold text-slate-400">{post.readTime}</span>
                   </div>

@@ -18,6 +18,24 @@ export const TOOLS = [
     description: "Crawl any website and generate a ready-to-download llms.txt file for AI search engines and chatbots.",
   },
   {
+    name: "Embedding Cost Calculator",
+    slug: "embedding-cost-calculator",
+    path: "/tools/embedding-cost-calculator",
+    description: "Calculate the cost of embedding your documents for RAG or semantic search, and compare rates across providers.",
+  },
+  {
+    name: "Fine-Tuning Cost Calculator",
+    slug: "fine-tuning-cost-calculator",
+    path: "/tools/fine-tuning-cost-calculator",
+    description: "Estimate the one-time training cost of fine-tuning an LLM on your own dataset, and compare rates across model tiers.",
+  },
+  {
+    name: "Vector Database Cost Calculator",
+    slug: "vector-database-cost-calculator",
+    path: "/tools/vector-database-cost-calculator",
+    description: "Estimate the monthly cost of storing and querying your vectors across Pinecone, Weaviate, and Qdrant.",
+  },
+  {
     name: "SaaS Unit Economics Calculator",
     slug: "saas-calculator",
     path: "/tools/saas-calculator",
@@ -46,6 +64,12 @@ export const TOOLS = [
     slug: "work-hours-calculator",
     path: "/tools/work-hours-calculator",
     description: "Calculate work hours with lunch break deduction, decimal hours, and weekly or monthly projections.",
+  },
+  {
+    name: "Time Zone Converter",
+    slug: "time-zone-converter",
+    path: "/tools/time-zone-converter",
+    description: "Convert a date and time between 13 major world time zones, with daylight saving time handled correctly for the exact date entered.",
   },
   {
     name: "Square Footage Calculator",
