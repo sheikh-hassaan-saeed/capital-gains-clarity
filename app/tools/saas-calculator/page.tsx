@@ -1,104 +1,11 @@
-import type { Metadata } from "next";
 import SaaSCalculatorView from "@/views/SaaSCalculatorView";
 import Link from "next/link";
+import { saasCalculator } from "@/lib/content/tools/saas-calculator";
+import { buildContentMetadata, buildContentJsonLd } from "@/lib/content/seo-service";
 
-export const metadata: Metadata = {
-  title: "SaaS Unit Economics Calculator — LTV, CAC & Payback Period",
-  description: "Calculate LTV, CAC payback period, and gross margin health for your SaaS. Model churn impact on customer lifetime value and simulate VC-mode churn reduction.",
-  alternates: {
-    canonical: "https://www.utilitymania.com/tools/saas-calculator",
-  },
-  openGraph: {
-    title: "SaaS Unit Economics Calculator | Utilitymania",
-    description: "Calculate LTV:CAC ratio, CAC payback period, and gross margin. Model churn scenarios in real time.",
-    url: "https://www.utilitymania.com/tools/saas-calculator",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "SaaS Unit Economics Calculator | Utilitymania",
-    description: "Real-time SaaS LTV, CAC, payback period, and churn impact calculator.",
-  },
-};
+export const metadata = buildContentMetadata(saasCalculator);
 
-const jsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "SaaS Unit Economics Calculator",
-    "description": "Calculate LTV, CAC, payback period, and gross margin health for SaaS businesses. Includes churn modeling and VC optimization mode.",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "All",
-    "url": "https://www.utilitymania.com/tools/saas-calculator",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.utilitymania.com" },
-      { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.utilitymania.com/tools" },
-      { "@type": "ListItem", "position": 3, "name": "SaaS Unit Economics Calculator", "item": "https://www.utilitymania.com/tools/saas-calculator" },
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is a healthy LTV:CAC ratio?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The benchmark is 3:1 — you should generate $3 of lifetime customer value for every $1 spent acquiring them. A ratio below 3:1 signals unsustainable acquisition spend. Above 5:1 often means you are under-spending on growth and leaving market share for competitors."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How is LTV calculated for SaaS?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "SaaS LTV = (ARPU × Gross Margin %) ÷ Monthly Churn Rate. For example: ARPU of $100, 80% gross margin, 2% monthly churn → LTV = ($100 × 0.80) ÷ 0.02 = $4,000."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is CAC payback period?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "CAC payback period is how many months it takes to recover the cost of acquiring a customer. Formula: CAC ÷ (ARPU × Gross Margin). A payback period under 12 months is considered excellent for SaaS; over 24 months is a red flag for capital efficiency."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why does a 1% churn reduction have such a large LTV impact?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "LTV is inversely proportional to churn rate — small churn reductions produce outsized LTV gains because the formula divides by churn. At 3% monthly churn, LTV = ARPU × margin ÷ 0.03. At 2% churn, LTV = ARPU × margin ÷ 0.02 — a 50% increase in LTV from a 1 percentage point reduction."
-        }
-      },
-    ],
-  },
-];
-
-const faqs = [
-  {
-    q: "What is a healthy LTV:CAC ratio?",
-    a: "The benchmark is 3:1 — you should generate $3 of lifetime customer value for every $1 spent acquiring them. A ratio below 3:1 signals unsustainable acquisition spend. Above 5:1 often means you are under-spending on growth and leaving market share for competitors.",
-  },
-  {
-    q: "How is LTV calculated for SaaS?",
-    a: "SaaS LTV = (ARPU × Gross Margin %) ÷ Monthly Churn Rate. For example: ARPU of $100, 80% gross margin, 2% monthly churn → LTV = ($100 × 0.80) ÷ 0.02 = $4,000.",
-  },
-  {
-    q: "What is CAC payback period?",
-    a: "CAC payback period is how many months it takes to recover the cost of acquiring a customer. Formula: CAC ÷ (ARPU × Gross Margin). A payback period under 12 months is considered excellent for SaaS; over 24 months is a red flag for capital efficiency.",
-  },
-  {
-    q: "Why does a 1% churn reduction have such a large LTV impact?",
-    a: "LTV is inversely proportional to churn rate — small churn reductions produce outsized LTV gains because the formula divides by churn. At 3% monthly churn, LTV = ARPU × margin ÷ 0.03. At 2% churn, LTV = ARPU × margin ÷ 0.02 — a 50% increase in LTV from a 1 percentage point reduction.",
-  },
-];
+const jsonLd = buildContentJsonLd(saasCalculator);
 
 export default function SaaSCalculatorPage() {
   return (
@@ -174,7 +81,7 @@ export default function SaaSCalculatorPage() {
           <section className="space-y-5">
             <h2 className="text-2xl font-bold text-white">Frequently Asked Questions</h2>
             <div className="space-y-4">
-              {faqs.map((faq) => (
+              {saasCalculator.faqs.map((faq) => (
                 <div key={faq.q} className="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
                   <h3 className="font-bold text-white mb-2">{faq.q}</h3>
                   <p className="text-slate-400 text-sm leading-relaxed">{faq.a}</p>

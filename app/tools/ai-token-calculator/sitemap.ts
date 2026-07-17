@@ -1,15 +1,6 @@
-import { MetadataRoute } from 'next'
+import { MetadataRoute } from "next";
+import { buildToolLegalSitemap } from "@/lib/content/legal-sitemap";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://www.utilitymania.com/tools/ai-token-calculator'
-  const lastModified = new Date()
-
-  return [
-    { url: base, lastModified, changeFrequency: 'weekly', priority: 1 },
-    { url: `${base}/about`, lastModified, changeFrequency: 'monthly', priority: 0.3 },
-    { url: `${base}/contact`, lastModified, changeFrequency: 'monthly', priority: 0.3 },
-    { url: `${base}/disclaimer`, lastModified, changeFrequency: 'monthly', priority: 0.2 },
-    { url: `${base}/privacy-policy`, lastModified, changeFrequency: 'monthly', priority: 0.2 },
-    { url: `${base}/terms-of-service`, lastModified, changeFrequency: 'monthly', priority: 0.2 },
-  ]
+  return buildToolLegalSitemap("/tools/ai-token-calculator");
 }

@@ -1,112 +1,16 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import { sCorpTaxCalculator } from "@/lib/content/tools/s-corp-tax-calculator";
+import { buildContentMetadata } from "@/lib/content/seo-service";
+import ToolPageLayout from "@/components/tool-page/ToolPageLayout";
 import SCorpClient from "./SCorpClient";
 
-export const metadata: Metadata = {
-  title: "S Corp Tax Calculator – Compare Tax Savings & Salary (2026 Rules)",
-  description: "Calculate tax savings from electing S Corporation status in 2026. Compare self-employment tax, W-2 reasonable salaries, QBI deductions, and state corp fees.",
-  alternates: {
-    canonical: "https://www.utilitymania.com/tools/s-corp-tax-calculator",
-  },
-  openGraph: {
-    title: "S Corp Tax Calculator – Compare Tax Savings & Salary (2026 Rules)",
-    description: "Compare Sole Proprietorship vs. S Corporation tax liabilities, FICA payroll taxes, state-specific franchise fees, and QBI deductions in 2026.",
-    url: "https://www.utilitymania.com/tools/s-corp-tax-calculator",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "S Corp Tax Savings Calculator (2026 Rules)",
-    description: "Real-time S Corp tax comparison tool with 2026 tax brackets, Social Security caps, and QBI phase-ins.",
-  },
-};
-
-const faqs = [
-  {
-    q: "What is the difference between an LLC and an S Corp?",
-    a: "An LLC (Limited Liability Company) is a legal business entity formed at the state level. An S Corp (S Corporation) is not a business entity type, but rather a tax status election that an LLC or a C Corporation can make with the IRS by filing Form 2553.",
-  },
-  {
-    q: "What is a 'reasonable salary' for an S Corp owner?",
-    a: "The IRS requires S Corp shareholder-employees to be paid a reasonable W-2 salary for the services they perform. A common guideline is the 60/40 rule (60% salary, 40% distribution), but it must also align with market rates for similar positions in your industry and geographic area.",
-  },
-  {
-    q: "How does the QBI deduction differ between a Sole Proprietorship and an S Corp?",
-    a: "For a Sole Proprietor, Qualified Business Income (QBI) is generally net profit minus the 50% self-employment tax deduction. For an S Corp, QBI is the pass-through K-1 profit, which excludes the owner's W-2 salary. However, for high earners, S Corp W-2 wages help unlock the QBI deduction because the deduction is limited to 50% of W-2 wages once taxable income exceeds the 2026 phase-in threshold ($201,750 for Single, $403,500 for Married).",
-  },
-  {
-    q: "When does it make sense to elect S Corp status?",
-    a: "Electing S Corp status typically becomes beneficial once net business income (before owner salary) reaches $70,000 to $80,000. Below this level, the administrative costs—such as running payroll software, paying additional CPA fees for corporate tax returns (Form 1120S), and state franchise fees—usually wipe out any self-employment tax savings.",
-  },
-  {
-    q: "Does an S Corp pay federal income taxes directly?",
-    a: "Generally, no. An S Corp is a pass-through entity. The corporation files an informational tax return (Form 1120S), but the net income or loss passes through to the owners on Schedule K-1. The owners then report this income on their personal tax returns and pay income taxes at their individual rates.",
-  },
-];
-
-const jsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "S Corp Tax Calculator",
-    "description": "Calculate tax savings, reasonable W-2 salary allocations, QBI deductions, and state-specific corporate taxes for S Corporation elections in 2026.",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "All",
-    "url": "https://www.utilitymania.com/tools/s-corp-tax-calculator",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.utilitymania.com" },
-      { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.utilitymania.com/tools" },
-      { "@type": "ListItem", "position": 3, "name": "S Corp Tax Calculator", "item": "https://www.utilitymania.com/tools/s-corp-tax-calculator" },
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map((f) => ({
-      "@type": "Question",
-      "name": f.q,
-      "acceptedAnswer": { "@type": "Answer", "text": f.a },
-    })),
-  },
-];
+export const metadata = buildContentMetadata(sCorpTaxCalculator);
 
 export default function SCorpTaxCalculatorPage() {
   return (
-    <>
-      {jsonLd.map((schema, i) => (
-        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      ))}
-      <main className="bg-[#f8fafc] min-h-screen">
-        {/* Hero Header */}
-        <div className="container mx-auto max-w-5xl px-4 pt-12 pb-2 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-600 text-xs font-bold uppercase tracking-widest">
-            SaaS & Business
-          </div>
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-slate-900">
-            S Corp Tax <span className="text-emerald-600">Savings Calculator</span>
-          </h1>
-          <p className="text-lg text-slate-500 max-w-2xl mx-auto">
-            Compare Sole Proprietorship vs. S Corporation tax liabilities, model reasonable salaries, QBI deductions, and state corp fees using the latest 2026 rules.
-          </p>
-        </div>
-
-        {/* Short Introduction */}
-        <div className="container mx-auto max-w-4xl px-4 pt-8 pb-2">
-          <p className="text-slate-600 leading-relaxed text-[15px]">
-            Operating as a Sole Proprietor or a single-member LLC exposes your entire net business income to self-employment tax. For the 2026 tax year, this includes a 12.4% Social Security tax on earnings up to $184,500, a 2.9% Medicare tax on all earnings, and an additional 0.9% tax for high-income earners. By electing S Corporation status under IRS rules, you split your business profits into a W-2 salary and pass-through distributions. Self-employment tax (FICA) is only paid on the salary component, shielding the remaining profits. However, these savings must be balanced against S Corp administrative costs, state-level franchise taxes (like California's $800 minimum), and shifts in your Section 199A Qualified Business Income (QBI) deduction. Use this calculator to simulate your exact tax comparison and find your financial break-even point.
-          </p>
-        </div>
-
-        {/* Interactive Calculator Client Component */}
-        <SCorpClient />
-
-        {/* Long Form Article Content */}
-        <div className="container mx-auto max-w-4xl px-4 pb-20 space-y-16">
+    <ToolPageLayout
+      tool={sCorpTaxCalculator}
+      extraContent={
+        <>
           <section className="space-y-5">
             <h2 className="text-2xl font-bold text-slate-900">How This Calculator Compares Taxes</h2>
             <p className="text-slate-600 leading-relaxed text-[15px]">
@@ -180,16 +84,16 @@ export default function SCorpTaxCalculatorPage() {
           </section>
 
           <section className="space-y-5">
-            <h2 className="text-2xl font-bold text-slate-900">Understanding \"Reasonable Compensation\"</h2>
+            <h2 className="text-2xl font-bold text-slate-900">Understanding &quot;Reasonable Compensation&quot;</h2>
             <p className="text-slate-600 leading-relaxed text-[15px]">
-              Because S Corp distributions are exempt from FICA taxes, owners are incentivized to set their salary as low as possible. To prevent tax avoidance, the IRS mandates that shareholder-employees receive **\"reasonable compensation\"** for their labor.
+              Because S Corp distributions are exempt from FICA taxes, owners are incentivized to set their salary as low as possible. To prevent tax avoidance, the IRS mandates that shareholder-employees receive <strong>&quot;reasonable compensation&quot;</strong> for their labor.
             </p>
             <div className="bg-amber-50 border border-amber-100 rounded-2xl p-6 space-y-3">
               <h3 className="font-bold text-amber-900 text-[15px] flex items-center gap-2">
                 ⚠️ IRS Reasonable Salary Benchmarks
               </h3>
               <p className="text-amber-800 text-sm leading-relaxed">
-                If your W-2 salary is deemed unreasonably low (for instance, allocating a $10,000 salary against $150,000 in net business profit), the IRS has the authority to reclassify your K-1 distributions as wages. This triggers retroactively due payroll taxes, penalties, and interest. 
+                If your W-2 salary is deemed unreasonably low (for instance, allocating a $10,000 salary against $150,000 in net business profit), the IRS has the authority to reclassify your K-1 distributions as wages. This triggers retroactively due payroll taxes, penalties, and interest.
               </p>
               <p className="text-amber-800 text-sm leading-relaxed">
                 To remain compliant:
@@ -205,7 +109,7 @@ export default function SCorpTaxCalculatorPage() {
           <section className="space-y-5">
             <h2 className="text-2xl font-bold text-slate-900">QBI Deduction Rules (Permanent in 2026)</h2>
             <p className="text-slate-600 leading-relaxed text-[15px]">
-              Section 199A allows eligible small business owners to deduct up to 20% of their Qualified Business Income from federal tax. While scheduled to sunset, the **One Big Beautiful Bill Act (OBBBA)** of 2025 made this deduction permanent.
+              Section 199A allows eligible small business owners to deduct up to 20% of their Qualified Business Income from federal tax. While scheduled to sunset, the <strong>One Big Beautiful Bill Act (OBBBA)</strong> of 2025 made this deduction permanent.
             </p>
             <p className="text-slate-600 leading-relaxed text-[15px]">
               However, electing S Corp status shifts this calculation. S Corp W-2 wages paid to yourself are deducted from business net income, which reduces the K-1 profit subject to the 20% QBI deduction. Conversely, for high earners, having W-2 wages is necessary. For incomes exceeding $276,750 (Single) or $553,500 (Married), the QBI deduction is capped at 50% of the W-2 wages paid by the business. A Sole Proprietorship with no employees gets zero QBI deduction at these high brackets, whereas an S Corp with a $100,000 salary can unlock up to a $50,000 QBI deduction.
@@ -257,51 +161,22 @@ export default function SCorpTaxCalculatorPage() {
               </li>
             </ul>
           </section>
-
-          <section className="space-y-5">
-            <h2 className="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
-            <div className="space-y-4">
-              {faqs.map((faq) => (
-                <div key={faq.q} className="bg-white border border-slate-100 rounded-2xl p-6">
-                  <h3 className="font-bold text-slate-800 mb-2">{faq.q}</h3>
-                  <p className="text-slate-500 text-sm leading-relaxed">{faq.a}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Related Tools */}
-          <section className="bg-slate-50 border border-slate-100 rounded-3xl p-8">
-            <h2 className="text-lg font-bold text-slate-800 mb-4">Related Calculators</h2>
-            <div className="grid sm:grid-cols-3 gap-4">
-              <Link href="/tools/saas-calculator" className="bg-white border border-slate-100 hover:border-emerald-200 rounded-2xl p-5 transition-colors group">
-                <p className="font-semibold text-slate-800 group-hover:text-emerald-600 text-sm mb-1">SaaS Unit Economics</p>
-                <p className="text-slate-400 text-xs">Calculate LTV:CAC, payback periods, and churn impacts.</p>
-              </Link>
-              <Link href="/tools/burn-rate-simulator" className="bg-white border border-slate-100 hover:border-rose-200 rounded-2xl p-5 transition-colors group">
-                <p className="font-semibold text-slate-800 group-hover:text-rose-600 text-sm mb-1">Burn Rate & Runway</p>
-                <p className="text-slate-400 text-xs">Simulate Gross & Net Burn and project funding runway.</p>
-              </Link>
-              <Link href="/tools/work-hours-calculator" className="bg-white border border-slate-100 hover:border-blue-200 rounded-2xl p-5 transition-colors group">
-                <p className="font-semibold text-slate-800 group-hover:text-blue-600 text-sm mb-1">Work Hours Calculator</p>
-                <p className="text-slate-400 text-xs">Calculate hourly payroll, lunch breaks, and schedules.</p>
-              </Link>
-            </div>
-          </section>
-
-          {/* E-E-A-T References */}
-          <section className="text-xs text-slate-400 space-y-2 border-t border-slate-200 pt-8">
-            <p className="font-bold uppercase tracking-wider text-slate-500">Official References & Legal Guidance</p>
-            <p>Calculations are based on 2026 federal schedules and IRS revenue guidelines. Consult a CPA or tax attorney before making election decisions.</p>
-            <ul className="space-y-1 pl-4 list-disc">
-              <li><a href="https://www.irs.gov/forms-pubs/about-form-2553" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-600">IRS Form 2553: Election by a Small Business Corporation</a></li>
-              <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/s-corporations" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-600">IRS S Corporation Business Standards</a></li>
-              <li><a href="https://www.irs.gov/newsroom/qualified-business-income-deduction" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-600">IRS Section 199A: Qualified Business Income Deduction (QBI) Guide</a></li>
-              <li><a href="https://www.ssa.gov/news/press/factsheets/colafacts2026.pdf" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-600">Social Security Administration: 2026 Social Security Cost-of-Living & Wage Caps</a></li>
-            </ul>
-          </section>
-        </div>
-      </main>
-    </>
+        </>
+      }
+      footerContent={
+        <section className="text-xs text-slate-400 space-y-2 border-t border-slate-200 pt-8">
+          <p className="font-bold uppercase tracking-wider text-slate-500">Official References & Legal Guidance</p>
+          <p>Calculations are based on 2026 federal schedules and IRS revenue guidelines. Consult a CPA or tax attorney before making election decisions.</p>
+          <ul className="space-y-1 pl-4 list-disc">
+            <li><a href="https://www.irs.gov/forms-pubs/about-form-2553" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-600">IRS Form 2553: Election by a Small Business Corporation</a></li>
+            <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/s-corporations" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-600">IRS S Corporation Business Standards</a></li>
+            <li><a href="https://www.irs.gov/newsroom/qualified-business-income-deduction" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-600">IRS Section 199A: Qualified Business Income Deduction (QBI) Guide</a></li>
+            <li><a href="https://www.ssa.gov/news/press/factsheets/colafacts2026.pdf" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-600">Social Security Administration: 2026 Social Security Cost-of-Living & Wage Caps</a></li>
+          </ul>
+        </section>
+      }
+    >
+      <SCorpClient />
+    </ToolPageLayout>
   );
 }
