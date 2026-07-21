@@ -410,4 +410,15 @@ export const ALL_BLOG_POSTS: BlogPost[] = [
     publishedAt: "2026-06-20",
     relatedTool: { name: "Decimal to Fraction Calculator", path: "/tools/decimal-to-fraction-calculator" },
   },
+  {
+    title: "Understanding Capital Gains Taxes 2026: Rates, Brackets & Tax Strategies",
+    shortTitle: "Capital Gains Taxes 2026",
+    slug: "understanding-capital-gains-taxes-2026",
+    path: "/blog/understanding-capital-gains-taxes-2026",
+    description: "A comprehensive guide to 2026 capital gains tax rates, standard and long-term brackets, holding periods, and strategies to minimize your tax bill.",
+    category: "Calculators",
+    readTime: "10 min read",
+    publishedAt: "2026-07-21",
+    relatedTool: { name: "S Corp Tax Calculator", path: "/tools/s-corp-tax-calculator" },
+  },
 ];
