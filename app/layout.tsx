@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { Providers } from "./providers";
 import ThemeWrapper from "./ThemeWrapper";
@@ -36,6 +35,7 @@ export const metadata: Metadata = {
   },
   other: {
     monetag: "db4e8b2e7671286e53359a4ea66fa293",
+    "google-adsense-account": "ca-pub-2722346158425205",
   },
 };
 
@@ -50,12 +50,6 @@ export default function RootLayout({
         className={`${poppins.variable} bg-background text-foreground font-sans antialiased`}
         suppressHydrationWarning
       >
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2722346158425205"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
         <Providers>
           <ThemeWrapper>
             {children}
