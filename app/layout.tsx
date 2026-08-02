@@ -50,6 +50,12 @@ export default function RootLayout({
         className={`${poppins.variable} bg-background text-foreground font-sans antialiased`}
         suppressHydrationWarning
       >
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2722346158425205"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
         <Providers>
           <ThemeWrapper>
             {children}
