@@ -33,6 +33,9 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.png",
   },
+  other: {
+    monetag: "db4e8b2e7671286e53359a4ea66fa293",
+  },
 };
 
 export default function RootLayout({
