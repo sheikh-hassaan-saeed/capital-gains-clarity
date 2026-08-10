@@ -1,0 +1,71 @@
+import { Tool } from "../types";
+
+export const racineCarreeCalculator: Tool = {
+  type: "tool",
+  slug: "racine-carree-calculator",
+  path: "/racine-carree-calculator",
+  title: "Racine Carrée Calculator | Square Root Calculator",
+  description:
+    "Calculate the square root of any non-negative number instantly. This racine carrée calculator shows exact or rounded results, adjustable precision, and the working behind every answer.",
+  category: "math",
+  subcategory: "Roots & Radicals",
+  accentColor: "fuchsia",
+  keywords: ["racine carree calculator", "racine carrée calculator", "square root calculator", "racine carree", "calculate square root", "sqrt calculator"],
+  aliases: ["square root calculator", "sqrt calculator", "racine carrée"],
+  tags: ["math", "square-root", "radicals"],
+  concepts: ["square-root", "perfect-square", "radical", "principal-square-root", "exponent"],
+  searchIntent: ["transactional"],
+  difficulty: "beginner",
+  hero: {
+    badge: "Roots & Radicals",
+    titleMain: "Racine Carrée",
+    titleHighlight: "Calculator",
+    subtitle: "Square Root Calculator — find the exact or rounded square root of any number, with the working shown.",
+  },
+  intro:
+    "Use this racine carrée calculator to find the square root of any non-negative number instantly. Enter a value below to get its exact or rounded result, see the calculation worked out, and choose how many decimal places to display. \"Racine carrée\" is French for \"square root\" — this calculator and every explanation on this page cover both terms interchangeably.",
+  howToUseHeading: "How to Use the Racine Carrée Calculator",
+  howToUse: [
+    { step: "1. Enter a number", detail: "Type any non-negative number into the input — a whole number like 144, or a decimal like 2.25. Negative numbers are also accepted and explained separately." },
+    { step: "2. Choose a precision", detail: "Select how many decimal places to show, from 2 to 10. Perfect squares always display as a clean whole number no matter which precision is selected." },
+    { step: "3. Calculate", detail: "Click Calculate Square Root, or press Enter, to get the result and add it to your calculation history." },
+    { step: "4. Review or copy the result", detail: "Check the multiplication that proves the answer, then copy the final result with one click." },
+  ],
+  formulas: [
+    {
+      id: "square-root-formula",
+      label: "Square Root Formula",
+      title: "The Basic Relationship",
+      expression: "If x² = n, then √n = x (for x ≥ 0)",
+      example: "Example: since 12 × 12 = 144, the square root of 144 is 12 — written √144 = 12.",
+    },
+    {
+      label: "Square Root Formula",
+      title: "Principal vs. All Square Roots",
+      expression: "x² = 144 → x = ±12, but √144 = 12",
+      example: "Solving the equation x² = 144 has two solutions, +12 and −12. The radical symbol √ specifically means the principal (non-negative) square root, so √144 refers only to 12, not −12.",
+    },
+  ],
+  commonMistakes: [
+    { mistake: "Assuming √n has two answers", detail: "Solving x² = n does have two solutions (±x), but the √ symbol itself always refers to the single, non-negative principal square root. √144 is 12, not ±12." },
+    { mistake: "Treating squaring and square rooting as the same operation", detail: "Squaring a number multiplies it by itself (5² = 25); finding a square root reverses that (√25 = 5). Mixing the two up is a common source of calculation errors." },
+    { mistake: "Rounding a square root too early in a multi-step calculation", detail: "If a square root feeds into further math — geometry, statistics, physics — round only the final answer. Rounding √50 to 7.07 first and then multiplying introduces avoidable error compared to carrying more decimal places until the last step." },
+    { mistake: "Assuming every decimal has an exact square root", detail: "Some decimals, like 2.25, have a clean exact square root (1.5). Most others, like 0.3, produce an infinite non-repeating decimal and can only ever be approximated." },
+    { mistake: "Dismissing negative inputs as just \"an error\"", detail: "There's no real number that squares to a negative result, but that doesn't mean the question is meaningless — it has a defined answer in the complex number system, explained below." },
+  ],
+  faqs: [
+    { q: "What is a square root?", a: "A square root of a number n is a value that, when multiplied by itself, produces n. For example, 12 is the square root of 144 because 12 × 12 = 144. This is written as √144 = 12." },
+    { q: "What is the square root of 144?", a: "The square root of 144 is 12, because 12 × 12 = 144. Since 144 is a perfect square, its square root is a whole number." },
+    { q: "What is the square root of 50?", a: "The square root of 50 is approximately 7.0711. Since 50 is not a perfect square, its square root is an irrational number that can only be approximated, not written as an exact finite decimal." },
+    { q: "How do I calculate a square root?", a: "For perfect squares, find the whole number that multiplies by itself to reach the target (5 × 5 = 25, so √25 = 5). For non-perfect squares, use a calculator, the long-division method, or estimate between the two nearest perfect squares. This calculator does the work instantly for any non-negative number." },
+    { q: "What is a perfect square?", a: "A perfect square is a number that is the product of an integer multiplied by itself, such as 1, 4, 9, 16, and 25. The square root of a perfect square is always a whole number." },
+    { q: "What is the principal square root?", a: "The principal square root is the non-negative square root of a number, and it's what the √ (radical) symbol always refers to. While the equation x² = 9 has two solutions, 3 and −3, √9 refers only to the principal root, 3." },
+    { q: "Can a square root be negative?", a: "The principal square root — the one the √ symbol represents — is never negative. However, when solving an equation like x² = 9, both 3 and −3 are valid solutions; the negative one is called the negative square root, not the principal square root." },
+    { q: "What is the square root of zero?", a: "The square root of zero is zero, since 0 × 0 = 0. Zero is one of only two numbers (along with 1) whose square root equals itself." },
+    { q: "Can I calculate the square root of a decimal?", a: "Yes. Enter any non-negative decimal into the calculator above. Some decimals, like 2.25, have an exact square root (1.5); others produce a rounded approximation based on your chosen precision." },
+    { q: "What happens when I enter a negative number?", a: "No real number squares to a negative result, so negative numbers don't have a real square root. The calculator explains this and shows the equivalent result in the complex number system, where, for example, √-25 = 5i." },
+    { q: "What is the difference between a square and a square root?", a: "Squaring a number means multiplying it by itself — the square of 5 is 5 × 5 = 25. A square root reverses that operation, asking which number multiplied by itself gives the original value — the square root of 25 is 5." },
+  ],
+  relatedToolsHeading: "Related Math Calculators",
+  relatedTools: ["percentage-increase-calculator", "decimal-to-fraction-calculator"],
+};

@@ -37,5 +37,5 @@ export const percentageIncreaseCalculator: Tool = {
     { q: "Can this calculator handle a percentage decrease?", a: "Yes. Enter a negative percentage in the Find New Value mode, or enter a new value smaller than the original in the Find % Change mode, and the calculator labels the result as a decrease." },
     { q: "Why can't the original value be zero?", a: "Percentage change is calculated by dividing by the original value. Dividing by zero is mathematically undefined, so the calculator shows an error if the original value is zero." },
   ],
-  relatedTools: ["decimal-to-fraction-calculator", "gpa-calculator", "tip-calculator"],
+  relatedTools: ["decimal-to-fraction-calculator", "racine-carree-calculator", "gpa-calculator"],
 };

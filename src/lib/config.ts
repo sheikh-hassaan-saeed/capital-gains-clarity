@@ -168,6 +168,12 @@ export const TOOLS = [
     description: "Convert decimals to simplified fractions and mixed numbers, with reverse fraction-to-decimal mode.",
   },
   {
+    name: "Racine Carrée Calculator",
+    slug: "racine-carree-calculator",
+    path: "/racine-carree-calculator",
+    description: "Calculate the square root of any non-negative number instantly, with adjustable precision and step-by-step working.",
+  },
+  {
     name: "S Corp Tax Calculator",
     slug: "s-corp-tax-calculator",
     path: "/tools/s-corp-tax-calculator",

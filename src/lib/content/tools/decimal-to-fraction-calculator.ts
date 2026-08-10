@@ -37,5 +37,5 @@ export const decimalToFractionCalculator: Tool = {
     { q: "How do I convert a fraction to a decimal?", a: "Divide the numerator by the denominator. Switch to Fraction to Decimal mode, enter your numerator and denominator, and the result appears instantly along with the simplified fraction." },
     { q: "Can this calculator handle repeating decimals?", a: "It converts up to 12 decimal places entered directly. For known repeating fractions like 1/3, the reference table below shows the common decimal approximation." },
   ],
-  relatedTools: ["percentage-increase-calculator", "square-footage-calculator", "gpa-calculator"],
+  relatedTools: ["percentage-increase-calculator", "racine-carree-calculator", "square-footage-calculator"],
 };

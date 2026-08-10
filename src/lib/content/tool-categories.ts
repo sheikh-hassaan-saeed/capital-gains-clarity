@@ -19,6 +19,7 @@ export const TOOL_SLUG_CATEGORY: Record<string, CategoryId> = {
   "s-corp-tax-calculator": "business",
   "percentage-increase-calculator": "math",
   "decimal-to-fraction-calculator": "math",
+  "racine-carree-calculator": "math",
   "age-calculator": "time",
   "days-between-dates": "time",
   "work-hours-calculator": "time",
