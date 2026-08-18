@@ -31,5 +31,5 @@ export const reviewIntelligence: Tool = {
     { q: "What language signals indicate an incentivized review?", a: "Key signals include: explicit disclosure phrases ('received for free', 'at a discounted price'), forced neutrality language ('honest opinion', 'unbiased review'), generic template phrasing ('highly recommend', 'best product ever'), and high exclamation density relative to word count." },
     { q: "Does this tool scrape any e-commerce platform?", a: "No. This tool is entirely input-driven. You provide the review text and/or numerical data. All analysis runs in-browser with no external API calls." },
   ],
-  relatedTools: ["saas-calculator", "mrr-arr-calculator", "burn-rate-simulator"],
+  relatedTools: ["website-conversion-score-checker", "saas-calculator", "mrr-arr-calculator"],
 };

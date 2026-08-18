@@ -31,6 +31,7 @@ import { tipCalculator } from "./tip-calculator";
 import { unixTimestampConverter } from "./unix-timestamp-converter";
 import { vatCalculatorIreland } from "./vat-calculator-ireland";
 import { vectorDatabaseCostCalculator } from "./vector-database-cost-calculator";
+import { websiteConversionScoreChecker } from "./website-conversion-score-checker";
 import { weightedOvertimeCalculator } from "./weighted-overtime-calculator";
 import { workHoursCalculator } from "./work-hours-calculator";
 
@@ -72,6 +73,7 @@ export const TOOLS_FULL: Tool[] = [
   unixTimestampConverter,
   vatCalculatorIreland,
   vectorDatabaseCostCalculator,
+  websiteConversionScoreChecker,
   weightedOvertimeCalculator,
   workHoursCalculator,
 ];

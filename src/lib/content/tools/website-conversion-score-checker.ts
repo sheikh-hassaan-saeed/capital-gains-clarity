@@ -1,0 +1,71 @@
+import { Tool } from "../types";
+
+export const websiteConversionScoreChecker: Tool = {
+  type: "tool",
+  slug: "website-conversion-score-checker",
+  path: "/tools/website-conversion-score-checker",
+  title: "Website Conversion Score Checker | Free CRO Audit Checklist",
+  description:
+    "Check your website's conversion score out of 100 with this free, instant checklist. No signup, no email, no URL scan — see exactly what's costing you leads and sales.",
+  category: "business",
+  subcategory: "Marketing & CRO",
+  accentColor: "violet",
+  keywords: ["website conversion score", "website conversion score checker", "conversion score checker", "website conversion audit", "conversion rate checker", "cro checklist"],
+  aliases: ["conversion score checker", "website conversion audit tool", "conversion rate optimization checklist"],
+  tags: ["marketing", "cro", "conversion-rate", "lead-generation"],
+  concepts: ["conversion-rate-optimization", "conversion-score", "call-to-action", "trust-signals", "lead-capture"],
+  searchIntent: ["transactional"],
+  difficulty: "beginner",
+  hero: {
+    badge: "Marketing & CRO",
+    titleMain: "Website Conversion Score",
+    titleHighlight: "Checker",
+    subtitle: "Free conversion rate audit checklist — score your page out of 100 in seconds, no signup or URL scan required.",
+  },
+  intro:
+    "Check off what's actually true about your website below and get an instant Website Conversion Score out of 100 — no signup, no email, and nothing sent anywhere. The checklist covers the same six factors that decide whether a visitor becomes a lead or customer: clarity, call-to-action strength, trust, mobile experience, content, and lead capture.",
+  howToUseHeading: "How to Use the Website Conversion Score Checker",
+  howToUse: [
+    { step: "1. Work through the 6 pillars", detail: "Check every box that honestly describes your page today — headline clarity, CTA strength, trust signals, mobile UX, content clarity, and lead capture." },
+    { step: "2. Watch your live score update", detail: "Your Conversion Score updates instantly as you check boxes — no submit button, no waiting." },
+    { step: "3. Review your pillar breakdown", detail: "See exactly which of the 6 pillars is dragging your score down the most, and by how much." },
+    { step: "4. Work through the prioritized fixes", detail: "Every unchecked item becomes a specific, actionable fix, ordered by which pillar carries the most weight toward your score." },
+  ],
+  formulas: [
+    {
+      id: "conversion-score-formula",
+      label: "How the Conversion Score Is Calculated",
+      title: "Weighted Pillar Score",
+      expression: "Score = Σ (Checked Items ÷ Total Items in Pillar × Pillar Weight)",
+      example: "Example: if a page checks 3 of 4 Call-to-Action items (worth 18 points total), that pillar contributes (3 ÷ 4) × 18 = 13.5 points toward the final score out of 100.",
+    },
+    {
+      label: "How the Conversion Score Is Calculated",
+      title: "Conversion Rate (a related but different metric)",
+      expression: "Conversion Rate = (Conversions ÷ Total Visitors) × 100",
+      example: "This is a separate analytics metric measuring what actually happened, not the structural readiness graded above — see the FAQ below for how the two relate.",
+    },
+  ],
+  commonMistakes: [
+    { mistake: "Treating conversion score and conversion rate as the same metric", detail: "A conversion score grades how well a page is built to convert — headline clarity, CTAs, trust, mobile UX. A conversion rate measures what actually happened: conversions divided by visitors. A page can score well and still have a low rate if the traffic itself is a poor match for the offer." },
+    { mistake: "Adding more trust badges instead of fixing the actual message", detail: "Trust signals only help once a visitor already understands the offer. If the headline itself is unclear, more logos and testimonials won't fix the real leak." },
+    { mistake: "Judging mobile experience from a resized desktop browser window", detail: "Shrinking a desktop window isn't the same as a real phone. Test tap target size, load speed, and pop-up behavior on an actual mobile device before scoring that pillar." },
+    { mistake: "Adding form fields \"just in case\" the data is useful later", detail: "Every additional form field lowers completion rate. Ask only for what's needed to take the next step, and collect the rest after the first conversion." },
+    { mistake: "Never re-checking the score after a redesign or new campaign", detail: "A conversion score is a snapshot, not a one-time badge. Re-run the checklist after any redesign, new landing page, or messaging change." },
+  ],
+  faqs: [
+    { q: "What is a website conversion score?", a: "A website conversion score is a grade, typically out of 100, that measures how well a page is structurally built to turn visitors into leads or customers — based on factors like message clarity, call-to-action strength, trust signals, mobile experience, and lead-capture design. It's different from a conversion rate, which measures actual visitor behavior." },
+    { q: "How is a website conversion score calculated?", a: "This checker scores your page across 6 weighted pillars — clarity, call-to-action, trust, mobile experience, content, and lead capture. Each pillar contributes points based on how many of its checklist items your page satisfies, and the pillar scores add up to a total out of 100." },
+    { q: "What is a good website conversion rate?", a: "It depends heavily on industry and traffic source, but general benchmarks put the average site conversion rate around 2–5%, with e-commerce typically lower (roughly 1.8–3.7%) and B2B lead generation slightly higher (roughly 2.2–4.3%). Rates above the top quartile for your industry are considered strong." },
+    { q: "How do I calculate my website's conversion rate?", a: "Divide the number of conversions — sales, leads, signups — by the total number of visitors in the same period, then multiply by 100. For example, 45 conversions from 1,500 visitors is (45 ÷ 1,500) × 100 = 3%." },
+    { q: "Is a 12% conversion rate good?", a: "For most industries, yes — 12% is well above the general average of roughly 2–5%. Very high conversion rates like this are more common on branded traffic, email campaigns, or highly targeted landing pages rather than cold search or paid traffic, where typical averages are much lower." },
+    { q: "What's the difference between CTR and CVR?", a: "CTR (click-through rate) measures how many people click an ad or link out of everyone who saw it. CVR (conversion rate) measures how many of the people who landed on your page actually completed the goal — a purchase, signup, or lead. A good CTR gets people to your page; a good CVR is what this checklist helps you improve." },
+    { q: "Does this tool crawl or scan my actual website?", a: "No. This is a self-assessment checklist — you answer honestly about your own page, and the score reflects your answers. It doesn't fetch, render, or analyze your site automatically, so no URL is ever sent anywhere and there's nothing to sign up for." },
+    { q: "Do I need to create an account or enter my email?", a: "No. The checker works entirely in your browser — check the boxes that apply to your page and your score updates instantly, with no signup, email, or account required." },
+    { q: "What does each score range mean?", a: "Below 50 is Critical Leakage — the page likely has major clarity or trust issues stopping visitors from acting. 50 to 80 is Moderate Performance — the foundation is solid but leaving conversions on the table. Above 80 is Highly Optimized — the page is in good shape to handle more traffic." },
+    { q: "How can I improve a low conversion score?", a: "Start with the pillar carrying the most weight where you checked the fewest boxes — usually clarity or call-to-action. Fixing a confusing headline or a buried CTA typically moves the score more than adding another trust badge." },
+    { q: "Should I run this on my homepage or a specific landing page?", a: "Run it separately for each page you drive traffic to. A homepage, a pricing page, and an ad landing page each have a different job and can score very differently." },
+  ],
+  relatedToolsHeading: "Related Business Tools",
+  relatedTools: ["review-intelligence", "saas-calculator", "burn-rate-simulator"],
+};

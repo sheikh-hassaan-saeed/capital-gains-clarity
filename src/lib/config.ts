@@ -60,6 +60,12 @@ export const TOOLS = [
     description: "Detect review manipulation through language analysis, distribution patterns, and velocity anomalies.",
   },
   {
+    name: "Website Conversion Score Checker",
+    slug: "website-conversion-score-checker",
+    path: "/tools/website-conversion-score-checker",
+    description: "Score your website's conversion readiness out of 100 with a free 6-pillar checklist — no signup, no URL scan.",
+  },
+  {
     name: "Work Hours Calculator",
     slug: "work-hours-calculator",
     path: "/tools/work-hours-calculator",

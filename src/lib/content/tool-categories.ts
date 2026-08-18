@@ -17,6 +17,7 @@ export const TOOL_SLUG_CATEGORY: Record<string, CategoryId> = {
   "burn-rate-simulator": "business",
   "review-intelligence": "business",
   "s-corp-tax-calculator": "business",
+  "website-conversion-score-checker": "business",
   "percentage-increase-calculator": "math",
   "decimal-to-fraction-calculator": "math",
   "racine-carree-calculator": "math",

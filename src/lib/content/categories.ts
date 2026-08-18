@@ -20,7 +20,7 @@ export const CATEGORIES: Category[] = [
     id: "business", slug: "business", title: "Business & SaaS", icon: "📈", color: "emerald",
     description: "SaaS unit economics, revenue, runway, and business-entity calculators.",
     seo: { title: "SaaS & Business Calculators", description: "Free calculators for SaaS unit economics, MRR/ARR, burn rate, and business entity tax planning." },
-    featuredTools: ["saas-calculator", "mrr-arr-calculator", "burn-rate-simulator"],
+    featuredTools: ["saas-calculator", "mrr-arr-calculator", "website-conversion-score-checker"],
   },
   {
     id: "math", slug: "math", title: "Math & Numbers", icon: "🔢", color: "fuchsia",
