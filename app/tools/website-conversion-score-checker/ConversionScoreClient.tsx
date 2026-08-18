@@ -1,8 +1,23 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CheckCircle2, Circle, Wrench } from "lucide-react";
+import { CheckCircle2, Circle, Wrench, Loader2, Search, AlertTriangle, ShieldCheck, ShieldX } from "lucide-react";
 import CopyButton from "@/components/tools/CopyButton";
+
+/** Maps an automated technical signal to the checklist item it's confident enough to pre-fill. */
+const AUTO_DETECTABLE_ITEM_IDS = ["tracking", "contact", "testimonials", "objections", "short-form"] as const;
+
+interface AnalyzeResponse {
+  url: string;
+  https: boolean;
+  responseTimeMs: number;
+  title: string;
+  hasTitle: boolean;
+  hasMetaDescription: boolean;
+  hasViewport: boolean;
+  formFieldCount: number | null;
+  signals: { tracking: boolean; contact: boolean; testimonials: boolean; faq: boolean };
+}
 
 interface ChecklistItem {
   id: string;
@@ -96,6 +111,11 @@ function tierFor(score: number): { label: string; color: string; bg: string; bor
 export default function ConversionScoreClient() {
   const [checked, setChecked] = useState<Set<string>>(new Set());
   const [siteLabel, setSiteLabel] = useState("");
+  const [urlInput, setUrlInput] = useState("");
+  const [analyzing, setAnalyzing] = useState(false);
+  const [analyzeError, setAnalyzeError] = useState<string | null>(null);
+  const [technicalSignals, setTechnicalSignals] = useState<AnalyzeResponse | null>(null);
+  const [autoDetected, setAutoDetected] = useState<Set<string>>(new Set());
 
   function toggle(id: string) {
     setChecked((prev) => {
@@ -104,6 +124,46 @@ export default function ConversionScoreClient() {
       else next.add(id);
       return next;
     });
+  }
+
+  async function handleAnalyze() {
+    if (!urlInput.trim() || analyzing) return;
+    setAnalyzing(true);
+    setAnalyzeError(null);
+    try {
+      const res = await fetch("/api/analyze-conversion-site", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: urlInput.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setAnalyzeError(data.error || "Something went wrong analyzing that URL.");
+        return;
+      }
+      const result = data as AnalyzeResponse;
+      setTechnicalSignals(result);
+      try {
+        setSiteLabel(new URL(result.url).hostname);
+      } catch {
+        setSiteLabel(urlInput.trim());
+      }
+      setChecked((prev) => {
+        const next = new Set(prev);
+        const apply = (id: string, pass: boolean) => (pass ? next.add(id) : next.delete(id));
+        apply("tracking", result.signals.tracking);
+        apply("contact", result.signals.contact);
+        apply("testimonials", result.signals.testimonials);
+        apply("objections", result.signals.faq);
+        if (result.formFieldCount !== null) apply("short-form", result.formFieldCount <= 6);
+        return next;
+      });
+      setAutoDetected(new Set(result.formFieldCount !== null ? AUTO_DETECTABLE_ITEM_IDS : AUTO_DETECTABLE_ITEM_IDS.filter((id) => id !== "short-form")));
+    } catch {
+      setAnalyzeError("Could not reach the analysis service. Check your connection and try again.");
+    } finally {
+      setAnalyzing(false);
+    }
   }
 
   const pillarResults = useMemo(() => {
@@ -139,24 +199,65 @@ export default function ConversionScoreClient() {
             </div>
           </div>
           <div className="flex-1 min-w-0">
-            <label htmlFor="site-label" className="block text-xs font-semibold text-slate-500 mb-1.5">
-              Website or page name (optional, for your result label)
-            </label>
+            <div className="flex items-center justify-between mb-1.5">
+              <label htmlFor="url-input" className="block text-xs font-semibold text-slate-500">
+                Website URL (optional — pre-fills a few checks below)
+              </label>
+              <CopyButton value={copyText} className="!bg-white shrink-0" />
+            </div>
             <div className="flex gap-2">
               <input
-                id="site-label"
+                id="url-input"
                 type="text"
-                value={siteLabel}
-                onChange={(e) => setSiteLabel(e.target.value)}
+                value={urlInput}
+                onChange={(e) => setUrlInput(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleAnalyze()}
                 placeholder="example.com"
                 className="w-full border-2 border-white bg-white/70 rounded-xl py-2.5 px-4 text-slate-800 text-sm font-semibold focus:outline-none focus:border-violet-400 transition-colors"
               />
-              <CopyButton value={copyText} className="!bg-white shrink-0" />
+              <button
+                type="button"
+                onClick={handleAnalyze}
+                disabled={analyzing || !urlInput.trim()}
+                className="shrink-0 flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-violet-500 text-white text-sm font-bold hover:bg-violet-600 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                {analyzing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
+                {analyzing ? "Scanning..." : "Analyze"}
+              </button>
             </div>
-            <p className="text-[11px] text-slate-400 mt-1.5">Never sent anywhere — used only to label your copied result.</p>
+            {analyzeError ? (
+              <p className="text-[11px] text-red-600 mt-1.5 flex items-center gap-1"><AlertTriangle className="w-3 h-3 shrink-0" /> {analyzeError}</p>
+            ) : (
+              <p className="text-[11px] text-slate-400 mt-1.5">Fetches your page to auto-check a few technical items below — nothing is stored. Everything else here is self-assessed and never sent anywhere.</p>
+            )}
           </div>
         </div>
       </div>
+
+      {/* Technical signals from the automated scan */}
+      {technicalSignals && (
+        <div className="bg-white border border-slate-100 rounded-2xl p-5">
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Automated Technical Signals</p>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { label: "HTTPS", pass: technicalSignals.https },
+              { label: "Title tag", pass: technicalSignals.hasTitle },
+              { label: "Meta description", pass: technicalSignals.hasMetaDescription },
+              { label: "Mobile viewport tag", pass: technicalSignals.hasViewport },
+              { label: `Responded in ${technicalSignals.responseTimeMs}ms`, pass: technicalSignals.responseTimeMs < 3000 },
+            ].map((s) => (
+              <span
+                key={s.label}
+                className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full ${s.pass ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-600"}`}
+              >
+                {s.pass ? <ShieldCheck className="w-3.5 h-3.5" /> : <ShieldX className="w-3.5 h-3.5" />}
+                {s.label}
+              </span>
+            ))}
+          </div>
+          <p className="text-[11px] text-slate-400 mt-3">These are raw technical signals, not scored directly — they can't tell you if your design or messaging is any good, only whether the page has the basics in place.</p>
+        </div>
+      )}
 
       {/* Pillar breakdown bars */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -184,6 +285,7 @@ export default function ConversionScoreClient() {
             <div className="space-y-2">
               {pillar.items.map((item) => {
                 const isChecked = checked.has(item.id);
+                const wasAutoDetected = autoDetected.has(item.id);
                 return (
                   <button
                     key={item.id}
@@ -199,7 +301,14 @@ export default function ConversionScoreClient() {
                     ) : (
                       <Circle className="w-5 h-5 text-slate-300 shrink-0 mt-0.5" />
                     )}
-                    <span className={`text-sm ${isChecked ? "text-slate-800 font-semibold" : "text-slate-600"}`}>{item.label}</span>
+                    <span className="flex-1">
+                      <span className={`text-sm ${isChecked ? "text-slate-800 font-semibold" : "text-slate-600"}`}>{item.label}</span>
+                      {wasAutoDetected && (
+                        <span className="ml-2 inline-block text-[9px] font-bold text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded-full uppercase tracking-wide align-middle">
+                          Auto-detected
+                        </span>
+                      )}
+                    </span>
                   </button>
                 );
               })}
