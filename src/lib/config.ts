@@ -132,6 +132,18 @@ export const TOOLS = [
     description: "Calculate percentage increase, decrease, and absolute change between two values.",
   },
   {
+    name: "Percentage Difference Calculator",
+    slug: "percentage-difference-calculator",
+    path: "/tools/percentage-difference-calculator",
+    description: "Find the percentage difference between two numbers, with the formula worked out and a comparison to percentage change.",
+  },
+  {
+    name: "Percentage Decrease Calculator",
+    slug: "percentage-decrease-calculator",
+    path: "/tools/percentage-decrease-calculator",
+    description: "Calculate percentage decrease, the price after a percent off, or the original price before a discount.",
+  },
+  {
     name: "Temperature Converter",
     slug: "temperature-converter",
     path: "/tools/temperature-converter",

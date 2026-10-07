@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { percentageIncreaseCalculator } from "@/lib/content/tools/percentage-increase-calculator";
 import { buildContentMetadata } from "@/lib/content/seo-service";
 import ToolPageLayout from "@/components/tool-page/ToolPageLayout";
@@ -110,6 +111,9 @@ export default function PercentageIncreaseCalculatorPage() {
             </p>
             <p className="text-slate-600 leading-relaxed text-[15px]">
               Be careful with percentages of percentages. If a rate rises from 10% to 15%, that is a 5 percentage-point increase, but a 50% increase relative to the original rate. Use percentage points when you want the raw gap between two percentages, and percentage increase when you want the change relative to the starting point.
+            </p>
+            <p className="text-slate-600 leading-relaxed text-[15px]">
+              If the value went down, use the <Link href="/tools/percentage-decrease-calculator" className="text-fuchsia-600 font-medium hover:underline">percentage decrease calculator</Link>. If you are comparing two values and neither is the original, the <Link href="/tools/percentage-difference-calculator" className="text-fuchsia-600 font-medium hover:underline">percentage difference calculator</Link> is the fairer measure.
             </p>
           </section>
         </>

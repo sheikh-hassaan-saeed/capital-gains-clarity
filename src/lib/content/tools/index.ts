@@ -15,6 +15,8 @@ import { llmsTxtGenerator } from "./llms-txt-generator";
 import { meetingTimeFinder } from "./meeting-time-finder";
 import { mrrArrCalculator } from "./mrr-arr-calculator";
 import { overtimeCalculator } from "./overtime-calculator";
+import { percentageDecreaseCalculator } from "./percentage-decrease-calculator";
+import { percentageDifferenceCalculator } from "./percentage-difference-calculator";
 import { percentageIncreaseCalculator } from "./percentage-increase-calculator";
 import { ptoCalculator } from "./pto-calculator";
 import { racineCarreeCalculator } from "./racine-carree-calculator";
@@ -56,6 +58,8 @@ export const TOOLS_FULL: Tool[] = [
   meetingTimeFinder,
   mrrArrCalculator,
   overtimeCalculator,
+  percentageDecreaseCalculator,
+  percentageDifferenceCalculator,
   percentageIncreaseCalculator,
   ptoCalculator,
   racineCarreeCalculator,

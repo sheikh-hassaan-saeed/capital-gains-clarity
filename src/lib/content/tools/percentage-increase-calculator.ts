@@ -55,5 +55,6 @@ export const percentageIncreaseCalculator: Tool = {
     { q: "What is a 100 percent increase?", a: "A 100% increase doubles the original value. For example, 50 increased by 100% becomes 100, and 2 increased by 100% becomes 4." },
     { q: "What is the difference between a percentage increase and percentage points?", a: "If a rate rises from 10% to 15%, that is a 5 percentage-point increase but a 50% increase relative to the original rate, because (15 − 10) ÷ 10 × 100 = 50. Percentage points measure the raw gap between two percentages; percentage increase measures the gap relative to where you started." },
   ],
-  relatedTools: ["decimal-to-fraction-calculator", "racine-carree-calculator", "gpa-calculator"],
+  relatedToolsHeading: "Related Percentage Calculators",
+  relatedTools: ["percentage-difference-calculator", "percentage-decrease-calculator", "decimal-to-fraction-calculator"],
 };

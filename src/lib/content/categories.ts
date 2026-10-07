@@ -25,7 +25,7 @@ export const CATEGORIES: Category[] = [
   {
     id: "math", slug: "math", title: "Math & Numbers", icon: "🔢", color: "fuchsia",
     description: "General-purpose math, percentage, and number-conversion calculators.",
-    featuredTools: ["percentage-increase-calculator", "decimal-to-fraction-calculator", "racine-carree-calculator"],
+    featuredTools: ["percentage-increase-calculator", "percentage-difference-calculator", "percentage-decrease-calculator"],
   },
   {
     id: "time", slug: "time", title: "Time & Date", icon: "🕒", color: "purple",

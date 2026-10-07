@@ -169,6 +169,22 @@ const generalTools = [
     tags: ["Two-way calc", "Formula shown", "% change"],
   },
   {
+    href: "/tools/percentage-difference-calculator",
+    icon: Scale,
+    color: "fuchsia",
+    name: "Percentage Difference Calculator",
+    description: "Compare two numbers with no starting point. Get the percentage difference and see how it differs from percentage change.",
+    tags: ["Symmetric", "Formula shown", "Excel formula"],
+  },
+  {
+    href: "/tools/percentage-decrease-calculator",
+    icon: TrendingDown,
+    color: "fuchsia",
+    name: "Percentage Decrease Calculator",
+    description: "Find a percentage decrease, the price after a percent off, or the original price before a discount.",
+    tags: ["3 modes", "Discounts", "Reverse a discount"],
+  },
+  {
     href: "/tools/temperature-converter",
     icon: Thermometer,
     color: "cyan",
