@@ -41,7 +41,7 @@ export function constructOrganizationSchema() {
     "@type": "Organization",
     "name": "Utilitymania",
     "url": "https://www.utilitymania.com",
-    "logo": "https://www.utilitymania.com/favicon.ico",
+    "logo": "https://www.utilitymania.com/favicon.png",
     "sameAs": [
       "https://github.com/shhassaan",
       "https://www.linkedin.com/in/sheikh-hassaan"

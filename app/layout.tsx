@@ -30,8 +30,14 @@ export const metadata: Metadata = {
     title: "Utilitymania — AI & SaaS Operations Hub",
     description: "Precision calculators for AI builders and SaaS operators.",
   },
+  // Google requests /favicon.ico by default, so ship a real one alongside the
+  // PNG. Sizes are multiples of 48px, which Google's favicon guidelines require.
   icons: {
-    icon: "/favicon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
   other: {
     monetag: "db4e8b2e7671286e53359a4ea66fa293",
