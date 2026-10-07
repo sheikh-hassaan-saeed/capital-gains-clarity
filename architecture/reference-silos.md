@@ -45,7 +45,6 @@ Finance
 │   └── Review/fraud intelligence — review-intelligence
 └── Tax & Payroll (category: tax)
     ├── Supplemental withholding — bonus-tax-calculator
-    ├── VAT (travel) — france-vat-refund-calculator
     └── VAT (standard) — vat-calculator-ireland
 ```
 

@@ -11,7 +11,6 @@ import {
   BarChart3,
   ChevronRight,
   Scale,
-  ShoppingBag,
   DollarSign
 } from "lucide-react";
 import { TOOLS } from "@/lib/config";
@@ -27,7 +26,6 @@ const ICON_MAP: Record<string, any> = {
   "saas-calculator": { icon: BarChart3, color: "text-slate-900", bg: "bg-slate-100" },
   "s-corp-tax-calculator": { icon: Scale, color: "text-emerald-600", bg: "bg-emerald-50" },
   "weighted-overtime-calculator": { icon: Percent, color: "text-blue-600", bg: "bg-blue-50" },
-  "france-vat-refund-calculator": { icon: ShoppingBag, color: "text-rose-600", bg: "bg-rose-50" },
   "vat-calculator-ireland": { icon: Calculator, color: "text-teal-600", bg: "bg-teal-50" },
   "bonus-tax-calculator": { icon: DollarSign, color: "text-amber-600", bg: "bg-amber-50" },
 };

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cpu, Zap, BarChart3, TrendingDown, TrendingUp, ShieldCheck, ArrowRight, Calculator, BookOpen, Clock, Ruler, Percent, Thermometer, Receipt, Cake, CalendarRange, GraduationCap, HeartPulse, Divide, FileText, Scale, ShoppingBag, DollarSign, Database, Sparkles, Network, Globe, Timer, ClipboardList, Palmtree, Hourglass, Users, Terminal } from "lucide-react";
+import { Cpu, Zap, BarChart3, TrendingDown, TrendingUp, ShieldCheck, ArrowRight, Calculator, BookOpen, Clock, Ruler, Percent, Thermometer, Receipt, Cake, CalendarRange, GraduationCap, HeartPulse, Divide, FileText, Scale, DollarSign, Database, Sparkles, Network, Globe, Timer, ClipboardList, Palmtree, Hourglass, Users, Terminal } from "lucide-react";
 import { ALL_BLOG_POSTS } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -132,14 +132,6 @@ const saasTools = [
     name: "Bonus Tax Calculator",
     description: "Estimate net take-home pay on your employer bonus check using 2026 supplemental tax rates and FICA limits.",
     tags: ["22% supplemental flat", "FICA caps", "Aggregate method"],
-  },
-  {
-    href: "/tools/france-vat-refund-calculator",
-    icon: ShoppingBag,
-    color: "rose",
-    name: "France VAT Refund",
-    description: "Calculate estimated tourist tax refunds (détaxe) on purchases in France. Compare cash, credit card, and digital app payout rates.",
-    tags: ["Détaxe savings", "VAT refund eligibility", "Airport kiosk PABLO"],
   },
   {
     href: "/tools/vat-calculator-ireland",

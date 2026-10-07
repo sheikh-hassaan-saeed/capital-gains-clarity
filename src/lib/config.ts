@@ -192,12 +192,6 @@ export const TOOLS = [
     description: "Calculate weighted overtime rates (blended rate) and total pay under FLSA rules for multiple hourly jobs.",
   },
   {
-    name: "France VAT Refund Calculator",
-    slug: "france-vat-refund-calculator",
-    path: "/tools/france-vat-refund-calculator",
-    description: "Calculate estimated tourist VAT tax refunds (détaxe) for France retail purchases under the €100 minimum rules.",
-  },
-  {
     name: "VAT Calculator Ireland",
     slug: "vat-calculator-ireland",
     path: "/tools/vat-calculator-ireland",

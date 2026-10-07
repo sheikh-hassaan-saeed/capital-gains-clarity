@@ -84,6 +84,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/tools/france-vat-refund-calculator',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/tools/france-vat-refund-calculator/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
         source: '/tools/amazon-review-checker',
         destination: '/tools/review-intelligence',
         permanent: true,

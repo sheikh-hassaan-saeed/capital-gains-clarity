@@ -4,7 +4,7 @@ export const vatCalculatorIreland: Tool = {
   type: "tool",
   slug: "vat-calculator-ireland",
   path: "/tools/vat-calculator-ireland",
-  title: "VAT Calculator Ireland – 2026 Irish Tax Rate (Détaxe)",
+  title: "VAT Calculator Ireland – 2026 Irish VAT Rates",
   description: "Calculate Irish VAT (Value Added Tax) using standard and reduced rates. Add or remove VAT instantly. Updated with the July 1, 2026 hospitality rate reduction.",
   category: "tax",
   subcategory: "Finance & Taxation",
@@ -31,5 +31,5 @@ export const vatCalculatorIreland: Tool = {
     { q: "What are the VAT registration thresholds in Ireland?", a: "Irish businesses must register for VAT if their annual turnover exceeds €85,000 for the supply of goods, or €42,500 for the supply of services." },
   ],
   relatedToolsHeading: "Related Calculators",
-  relatedTools: ["france-vat-refund-calculator", "percentage-increase-calculator", "tip-calculator"],
+  relatedTools: ["bonus-tax-calculator", "percentage-increase-calculator", "tip-calculator"],
 };

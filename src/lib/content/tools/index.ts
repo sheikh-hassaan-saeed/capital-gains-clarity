@@ -10,7 +10,6 @@ import { daysBetweenDates } from "./days-between-dates";
 import { decimalToFractionCalculator } from "./decimal-to-fraction-calculator";
 import { embeddingCostCalculator } from "./embedding-cost-calculator";
 import { fineTuningCostCalculator } from "./fine-tuning-cost-calculator";
-import { franceVatRefundCalculator } from "./france-vat-refund-calculator";
 import { gpaCalculator } from "./gpa-calculator";
 import { llmsTxtGenerator } from "./llms-txt-generator";
 import { meetingTimeFinder } from "./meeting-time-finder";
@@ -52,7 +51,6 @@ export const TOOLS_FULL: Tool[] = [
   decimalToFractionCalculator,
   embeddingCostCalculator,
   fineTuningCostCalculator,
-  franceVatRefundCalculator,
   gpaCalculator,
   llmsTxtGenerator,
   meetingTimeFinder,

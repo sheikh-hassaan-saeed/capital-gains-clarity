@@ -27,7 +27,6 @@ export const TOOL_SLUG_CATEGORY: Record<string, CategoryId> = {
   "weighted-overtime-calculator": "time",
   "bmi-calculator": "health",
   "bonus-tax-calculator": "tax",
-  "france-vat-refund-calculator": "tax",
   "vat-calculator-ireland": "tax",
   "temperature-converter": "unit-conversion",
   "gpa-calculator": "education",

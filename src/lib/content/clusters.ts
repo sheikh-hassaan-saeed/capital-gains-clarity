@@ -77,13 +77,12 @@ export const CLUSTERS: Cluster[] = [
     siloId: "finance",
     categoryId: "tax",
     title: "Tax & Payroll",
-    parentTopic: "Withholding, VAT, and payroll tax calculators for employees, travelers, and small businesses",
-    childTopics: ["Bonus/supplemental withholding", "VAT refunds & rates", "International tax comparison"],
-    tools: ["bonus-tax-calculator", "france-vat-refund-calculator", "vat-calculator-ireland"],
+    parentTopic: "Withholding, VAT, and payroll tax calculators for employees and small businesses",
+    childTopics: ["Bonus/supplemental withholding", "VAT rates", "International tax comparison"],
+    tools: ["bonus-tax-calculator", "vat-calculator-ireland"],
     // No supporting blog content exists for this cluster today — a real gap (see growth roadmap).
     supportingGuides: [
       { type: "article", slug: "how-bonus-tax-withholding-works", title: "How Bonus Tax Withholding Works", status: "planned" },
-      { type: "article", slug: "vat-refund-guide-for-tourists", title: "VAT Refunds for Tourists: A Complete Guide", status: "planned" },
     ],
     glossaryEntries: [
       { type: "glossary", slug: "supplemental-wages", title: "Supplemental Wages", status: "planned" },
@@ -93,7 +92,7 @@ export const CLUSTERS: Cluster[] = [
       { type: "comparison", slug: "vat-rates-by-eu-country", title: "VAT Rates by EU Country", status: "planned" },
     ],
     faqPages: [],
-    relatedFormulas: ["supplemental-withholding", "vat-refund"],
+    relatedFormulas: ["supplemental-withholding"],
     relatedConcepts: ["withholding", "tax-residency"],
   },
   {
