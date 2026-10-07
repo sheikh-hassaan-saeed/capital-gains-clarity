@@ -8,9 +8,12 @@ import { NEW_GUIDES } from '@/lib/content/guides'
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.utilitymania.com'
 
+  // No lastModified on entries without a real content date: stamping every
+  // URL with the build time made all ~110 pages report the same "modified"
+  // timestamp on every deploy, which teaches Google to ignore lastmod
+  // entirely. Omitting it is better than a value that isn't true.
   const tools = TOOLS.map((tool) => ({
     url: `${baseUrl}${tool.path}`,
-    lastModified: new Date(),
     changeFrequency: 'weekly' as const,
     priority: 0.9,
   }))
@@ -31,21 +34,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const categoryPages = CATEGORIES.map((category) => ({
     url: `${baseUrl}/category/${category.slug}`,
-    lastModified: new Date(),
     changeFrequency: 'weekly' as const,
     priority: 0.6,
   }))
 
   const comparisonPages = COMPARISONS.map((c) => ({
     url: `${baseUrl}${c.path}`,
-    lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   }))
 
   const glossaryPages = GLOSSARY_ENTRIES.map((entry) => ({
     url: `${baseUrl}${entry.path}`,
-    lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.4,
   }))
@@ -60,14 +60,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/disclaimer`, priority: 0.2 },
   ].map((p) => ({
     ...p,
-    lastModified: new Date(),
     changeFrequency: 'monthly' as const,
   }))
 
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
       changeFrequency: 'daily' as const,
       priority: 1,
     },

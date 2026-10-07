@@ -45,9 +45,11 @@ export default function ToolPageLayout({ tool, children, extraContent, footerCon
           subtitle={tool.hero.subtitle}
           accentColor={tool.accentColor}
         />
-        <ToolIntro intro={tool.intro} />
 
+        {/* Calculator first: searchers land here to use the tool, and a long intro above it pushed the calculator below the fold on phones. The intro still renders in the same page, directly under the calculator. */}
         {children}
+
+        <ToolIntro intro={tool.intro} />
 
         <div className="container mx-auto max-w-4xl px-4 pb-20 space-y-16">
           <HowToUse steps={tool.howToUse} accentColor={tool.accentColor} heading={tool.howToUseHeading} />
