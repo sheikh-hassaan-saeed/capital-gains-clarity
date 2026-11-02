@@ -19,7 +19,6 @@ import { percentageDecreaseCalculator } from "./percentage-decrease-calculator";
 import { percentageDifferenceCalculator } from "./percentage-difference-calculator";
 import { percentageIncreaseCalculator } from "./percentage-increase-calculator";
 import { ptoCalculator } from "./pto-calculator";
-import { racineCarreeCalculator } from "./racine-carree-calculator";
 import { reviewIntelligence } from "./review-intelligence";
 import { sCorpTaxCalculator } from "./s-corp-tax-calculator";
 import { saasCalculator } from "./saas-calculator";
@@ -35,6 +34,13 @@ import { vectorDatabaseCostCalculator } from "./vector-database-cost-calculator"
 import { websiteConversionScoreChecker } from "./website-conversion-score-checker";
 import { weightedOvertimeCalculator } from "./weighted-overtime-calculator";
 import { workHoursCalculator } from "./work-hours-calculator";
+import { californiaOvertimeCalculator } from "./california-overtime-calculator";
+import { holidayPayCalculator } from "./holiday-pay-calculator";
+import { paycheckCalculator } from "./paycheck-calculator";
+import { ptoPayoutCalculator } from "./pto-payout-calculator";
+import { salaryToHourlyCalculator } from "./salary-to-hourly-calculator";
+import { shiftDifferentialCalculator } from "./shift-differential-calculator";
+import { timeAndAHalfCalculator } from "./time-and-a-half-calculator";
 
 /**
  * Every tool migrated to the structured-content architecture. Add one import
@@ -62,7 +68,6 @@ export const TOOLS_FULL: Tool[] = [
   percentageDifferenceCalculator,
   percentageIncreaseCalculator,
   ptoCalculator,
-  racineCarreeCalculator,
   reviewIntelligence,
   sCorpTaxCalculator,
   saasCalculator,
@@ -78,6 +83,13 @@ export const TOOLS_FULL: Tool[] = [
   websiteConversionScoreChecker,
   weightedOvertimeCalculator,
   workHoursCalculator,
+  californiaOvertimeCalculator,
+  holidayPayCalculator,
+  paycheckCalculator,
+  ptoPayoutCalculator,
+  salaryToHourlyCalculator,
+  shiftDifferentialCalculator,
+  timeAndAHalfCalculator,
 ];
 
 export function getToolBySlug(slug: string): Tool | undefined {

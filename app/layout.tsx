@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import ThemeWrapper from "./ThemeWrapper";
+import JsonLd, { constructOrganizationSchema } from "@/components/JsonLd";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -13,22 +14,22 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.utilitymania.com"),
   title: {
-    default: "Utilitymania — AI & SaaS Operations Hub",
+    default: "Utilitymania — Paycheck & Work-Time Calculators for US Workers",
     template: "%s | Utilitymania",
   },
-  description: "Precision calculators for AI builders and SaaS operators. Estimate token costs, model context usage, burn rate, runway, and unit economics.",
+  description: "Free paycheck and work-time calculators for US workers: overtime, take-home pay, timesheets, PTO, and work hours, built on current FLSA rules.",
   authors: [{ name: "Sheikh Hassaan", url: "https://www.sheikhhassaan.com" }],
   openGraph: {
-    title: "Utilitymania — AI & SaaS Operations Hub",
-    description: "Precision calculators for AI builders and SaaS operators.",
+    title: "Utilitymania — Paycheck & Work-Time Calculators for US Workers",
+    description: "Free paycheck and work-time calculators for US workers, built on current FLSA rules.",
     type: "website",
     siteName: "Utilitymania",
     url: "https://www.utilitymania.com",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Utilitymania — AI & SaaS Operations Hub",
-    description: "Precision calculators for AI builders and SaaS operators.",
+    title: "Utilitymania — Paycheck & Work-Time Calculators for US Workers",
+    description: "Free paycheck and work-time calculators for US workers, built on current FLSA rules.",
   },
   // Google requests /favicon.ico by default, so ship a real one alongside the
   // PNG. Sizes are multiples of 48px, which Google's favicon guidelines require.
@@ -56,6 +57,7 @@ export default function RootLayout({
         className={`${poppins.variable} bg-background text-foreground font-sans antialiased`}
         suppressHydrationWarning
       >
+        <JsonLd data={constructOrganizationSchema()} />
         <Providers>
           <ThemeWrapper>
             {children}

@@ -1,4 +1,6 @@
 import { Tool } from "../types";
+import { supplementalPayout } from "@/lib/calculators/payroll";
+import { usd } from "@/lib/calculators/money";
 
 export const bonusTaxCalculator: Tool = {
   type: "tool",
@@ -23,14 +25,60 @@ export const bonusTaxCalculator: Tool = {
   // withholding-vs-liability explainer, and a state rates table). Those stay
   // as JSX passed via `extraContent` in page.tsx, the same way s-corp-tax-calculator
   // handles its bespoke sections.
-  howToUse: [],
-  faqs: [
-    { q: "Why are bonuses taxed differently than regular pay?", a: "Under IRS rules, bonuses are classified as 'supplemental wages'. Because they are paid in addition to your regular salary, employers must withhold taxes using separate guidelines (typically a flat 22% rate) rather than standard paycheck progressive withholding. However, on your annual tax return, bonuses are taxed as ordinary income at your regular marginal rate." },
-    { q: "What is the flat tax rate for bonuses?", a: "For the 2026 tax year, the federal flat supplemental withholding rate is 22% on bonuses under $1 million. For the portion of supplemental wages that exceeds $1 million, the withholding rate is 37%." },
-    { q: "What is the difference between the Percentage and Aggregate methods?", a: "The Percentage Method applies a flat 22% federal tax withholding directly to the bonus. The Aggregate Method combines the bonus with your regular paycheck and calculates withholding based on your total earnings for that pay period. The aggregate method often results in higher withholding because it temporarily pushes you into a higher tax bracket for that check." },
-    { q: "Is FICA tax paid on bonuses?", a: "Yes. Standard FICA payroll taxes (6.2% Social Security and 1.45% Medicare) apply to bonuses. However, if your regular annual salary already exceeds the 2026 Social Security wage base limit of $184,500, no Social Security tax will be withheld from your bonus." },
-    { q: "Do pre-tax deductions like 401(k) reduce the tax on my bonus?", a: "If your employer allows it, contributing to a pre-tax traditional 401(k) or HSA from your bonus will reduce the amount of federal and state income tax withheld. However, pre-tax deductions do not reduce FICA (Social Security and Medicare) taxes." },
+  niche: "paycheck",
+  affiliate: "payroll",
+  lastUpdated: "2026-11-02",
+  howToUse: [
+    { step: "1. Enter your bonus amount", detail: "The gross bonus before any taxes are withheld." },
+    { step: "2. Enter your annual salary", detail: "Used to estimate your tax bracket and whether you have already passed the Social Security wage base." },
+    { step: "3. Choose your filing status and state", detail: "Filing status sets the federal brackets, and your state sets the state withholding rate." },
+    { step: "4. Pick the withholding method", detail: "Percentage uses the flat 22% rate; Aggregate combines the bonus with your regular paycheck. Your employer chooses which applies." },
+    { step: "5. Add pre-tax deductions", detail: "Use the deductions slider for 401(k) or HSA contributions taken from the bonus, then read your net take-home." },
   ],
-  relatedToolsHeading: "Related Calculators",
-  relatedTools: ["work-hours-calculator", "s-corp-tax-calculator", "weighted-overtime-calculator"],
+  workedExamples: (() => {
+    const bonuses = [1000, 2500, 5000, 10000, 25000, 50000];
+    return {
+      heading: "Bonus Tax Examples",
+      intro: "What is withheld from a bonus using the flat 22% federal method plus Social Security and Medicare. State income tax is not included.",
+      columns: ["Bonus", "Federal (22%)", "Social Security (6.2%)", "Medicare (1.45%)", "Total withheld", "Net bonus"],
+      rows: bonuses.map((b) => {
+        const r = supplementalPayout(b);
+        return [usd(b, 0), usd(r.federalWithholding), usd(r.socialSecurity), usd(r.medicare), usd(b - r.net), usd(r.net)];
+      }),
+      note: "Assumes your wages for the year are still under the $184,500 Social Security wage base. Once you pass it, no Social Security tax is withheld on additional pay.",
+    };
+  })(),
+  faqs: [
+    {
+      q: "Why are bonuses taxed differently than regular pay?",
+      a: "The IRS classifies bonuses as supplemental wages, so employers withhold on them using separate rules, usually a flat 22% federal rate, instead of the paycheck withholding tables. On your tax return, though, the bonus is simply added to your other income and taxed at your regular bracket rates. The flat rate is just how much is withheld up front.",
+    },
+    {
+      q: "What is the flat tax rate for bonuses?",
+      a: "For 2026, federal withholding on supplemental wages is a flat 22% on bonuses up to $1 million in a year. Any supplemental wages above $1 million are withheld at 37%, the top rate. These flat rates apply when the bonus is paid separately and the employer uses the percentage method. State withholding and FICA are added on top.",
+    },
+    {
+      q: "How much of a $5,000 bonus do I keep?",
+      a: `Using the flat 22% method, federal withholding on a ${usd(5000, 0)} bonus is ${usd(supplementalPayout(5000).federalWithholding, 0)}, Social Security is ${usd(supplementalPayout(5000).socialSecurity, 0)}, and Medicare is ${usd(supplementalPayout(5000).medicare, 2)}, leaving about ${usd(supplementalPayout(5000).net)} before state tax. Your state's income tax, if any, comes out of that remaining amount as well.`,
+    },
+    {
+      q: "What is the difference between the Percentage and Aggregate methods?",
+      a: "The Percentage method applies a flat 22% federal withholding directly to the bonus. The Aggregate method adds the bonus to your regular paycheck and withholds based on the combined total, as if that larger amount were your pay for the period. Aggregate can withhold more, because it temporarily pushes the paycheck into higher withholding. Your employer picks the method.",
+    },
+    {
+      q: "Is FICA tax paid on bonuses?",
+      a: "Yes. Social Security at 6.2% and Medicare at 1.45% apply to bonuses just like regular wages. The exception is Social Security when your wages for the year already exceed the 2026 wage base of $184,500: no more Social Security tax is withheld after that point, though Medicare continues, with an extra 0.9% on wages above $200,000.",
+    },
+    {
+      q: "Do pre-tax deductions like a 401(k) reduce the tax on my bonus?",
+      a: "If your employer allows it, contributing part of your bonus to a pre-tax traditional 401(k) or HSA lowers the federal and state income tax withheld on it. These deductions do not reduce Social Security or Medicare tax, which are still taken on the full bonus. Roth contributions come out after tax and do not reduce withholding.",
+    },
+    {
+      q: "Can I get the tax withheld from my bonus back?",
+      a: "Possibly. Withholding is only a prepayment, not your final tax. If the flat 22% withheld on your bonus is more than the tax you actually owe at your bracket, the difference comes back as a refund when you file, assuming your total withholding for the year exceeds your total tax. If you fall in a higher bracket, you may owe more instead.",
+      affiliate: "payroll",
+    },
+  ],
+  relatedToolsHeading: "Related Pay Calculators",
+  relatedTools: ["paycheck-calculator", "overtime-calculator", "pto-payout-calculator", "salary-to-hourly-calculator", "time-and-a-half-calculator", "s-corp-tax-calculator"],
 };

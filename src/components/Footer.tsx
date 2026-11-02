@@ -2,23 +2,10 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ALL_BLOG_POSTS } from '@/lib/config';
+import { NICHE_TOOLS, MORE_CALCULATORS } from '@/lib/content/niche';
 
-const AI_TOOLS = [
-  { name: "AI Token Calculator", path: "/tools/ai-token-calculator" },
-  { name: "Context Window Estimator", path: "/tools/context-window-estimator" },
-  { name: "Embedding Cost Calculator", path: "/tools/embedding-cost-calculator" },
-  { name: "Fine-Tuning Cost Calculator", path: "/tools/fine-tuning-cost-calculator" },
-  { name: "Vector Database Cost Calculator", path: "/tools/vector-database-cost-calculator" },
-  { name: "LLMs.txt Generator", path: "/tools/llms-txt-generator" },
-];
-
-const SAAS_TOOLS = [
-  { name: "SaaS Unit Economics", path: "/tools/saas-calculator" },
-  { name: "MRR & ARR Calculator", path: "/tools/mrr-arr-calculator" },
-  { name: "Burn Rate & Runway", path: "/tools/burn-rate-simulator" },
-  { name: "Review Intelligence Analyzer", path: "/tools/review-intelligence" },
-];
+const PAY_TOOLS = NICHE_TOOLS.slice(0, 9);
+const TIME_TOOLS = NICHE_TOOLS.slice(9);
 
 export default function Footer() {
   const pathname = usePathname();
@@ -41,54 +28,63 @@ export default function Footer() {
   return (
     <footer className={`mt-auto border-t ${isSaasDark ? "border-slate-700 bg-slate-900" : "border-border bg-card"} pt-12 pb-6`}>
       <div className={`mx-auto max-w-5xl px-4 ${isSaasDark ? "text-slate-300" : "text-muted-foreground"}`}>
-        <div className="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-10 md:gap-16 text-left mb-12">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 text-left mb-12">
 
-          {/* AI cluster */}
+          {/* Pay calculators */}
           <div className="space-y-4">
-            <h3 className={headingClass}>AI Tools</h3>
+            <h3 className={headingClass}>Pay calculators</h3>
             <ul className="flex flex-col gap-2 text-xs">
-              {AI_TOOLS.map((t) => <li key={t.path}><Link href={t.path} className={linkClass}>{t.name}</Link></li>)}
+              {PAY_TOOLS.map((t) => <li key={t.slug}><Link href={`/tools/${t.slug}`} className={linkClass}>{t.label}</Link></li>)}
             </ul>
           </div>
 
-          {/* SaaS cluster */}
+          {/* Time & leave calculators */}
           <div className="space-y-4">
-            <h3 className={headingClass}>SaaS Tools</h3>
+            <h3 className={headingClass}>Time &amp; leave</h3>
             <ul className="flex flex-col gap-2 text-xs">
-              {SAAS_TOOLS.map((t) => <li key={t.path}><Link href={t.path} className={linkClass}>{t.name}</Link></li>)}
+              {TIME_TOOLS.map((t) => <li key={t.slug}><Link href={`/tools/${t.slug}`} className={linkClass}>{t.label}</Link></li>)}
             </ul>
           </div>
 
-          {/* Guides */}
-          <div className="space-y-4">
-            <h3 className={headingClass}>Guides</h3>
-            <ul className="flex flex-col gap-2 text-xs">
-              {ALL_BLOG_POSTS.map((p) => <li key={p.slug}><Link href={p.path} className={linkClass}>{p.shortTitle}</Link></li>)}
+          {/* More calculators (footer-only links) */}
+          <div className="space-y-4 sm:col-span-2 lg:col-span-1">
+            <h3 className={headingClass}>More calculators</h3>
+            <ul className="grid grid-cols-2 lg:grid-cols-1 gap-x-4 gap-y-2 text-xs">
+              {MORE_CALCULATORS.map((t) => <li key={t.path}><Link href={t.path} className={linkClass}>{t.label}</Link></li>)}
             </ul>
           </div>
 
-          {/* Legal */}
-          <div className="space-y-4">
-            <h3 className={headingClass}>Legal & Info</h3>
-            <ul className="flex flex-col gap-2 text-xs">
-              <li><Link href={legalPath("/privacy-policy")} className={linkClass}>Privacy Policy</Link></li>
-              <li><Link href={legalPath("/terms-of-service")} className={linkClass}>Terms of Service</Link></li>
-              <li><Link href={legalPath("/disclaimer")} className={linkClass}>Disclaimer</Link></li>
-              <li><Link href={legalPath("/contact")} className={linkClass}>Contact</Link></li>
-              <li><Link href={legalPath("/about")} className={linkClass}>About</Link></li>
-            </ul>
+          {/* Guides, legal, about */}
+          <div className="space-y-8">
+            <div className="space-y-4">
+              <h3 className={headingClass}>Guides</h3>
+              <ul className="flex flex-col gap-2 text-xs">
+                <li><Link href="/blog/how-to-calculate-work-hours-with-lunch-break" className={linkClass}>Work hours with a lunch break</Link></li>
+                <li><Link href="/blog" className={linkClass}>All guides</Link></li>
+              </ul>
+            </div>
+            <div className="space-y-4">
+              <h3 className={headingClass}>Legal &amp; Info</h3>
+              <ul className="flex flex-col gap-2 text-xs">
+                <li><Link href={legalPath("/privacy-policy")} className={linkClass}>Privacy Policy</Link></li>
+                <li><Link href={legalPath("/terms-of-service")} className={linkClass}>Terms of Service</Link></li>
+                <li><Link href={legalPath("/disclaimer")} className={linkClass}>Disclaimer</Link></li>
+                <li><Link href="/affiliate-disclosure" className={linkClass}>Affiliate Disclosure</Link></li>
+                <li><Link href={legalPath("/contact")} className={linkClass}>Contact</Link></li>
+                <li><Link href={legalPath("/about")} className={linkClass}>About</Link></li>
+              </ul>
+            </div>
           </div>
+        </div>
 
-          {/* About */}
-          <div className="space-y-4 max-w-[220px]">
-            <h3 className={headingClass}>Utilitymania</h3>
-            <p className="text-xs leading-relaxed">
-              Free precision calculators for AI builders, startup founders, and SaaS operators. No sign-up required.
-            </p>
-            <p className={`text-[11px] italic leading-relaxed ${isSaasDark ? "text-slate-500" : "text-muted-foreground/60"}`}>
-              All calculations are for estimation purposes only. Verify against official documentation before production use.
-            </p>
-          </div>
+        <div className="space-y-2 mb-8 max-w-xl">
+          <h3 className={headingClass}>Utilitymania</h3>
+          <p className="text-xs leading-relaxed">
+            Free paycheck &amp; work-time calculators for US workers. No sign-up required.
+          </p>
+          <p className={`text-[11px] italic leading-relaxed ${isSaasDark ? "text-slate-500" : "text-muted-foreground/60"}`}>
+            All results are estimates for informational purposes, not legal, tax, or payroll advice.
+          </p>
         </div>
 
         <div className={`border-t ${isSaasDark ? "border-slate-700" : "border-border/50"} pt-6 text-center text-xs`}>

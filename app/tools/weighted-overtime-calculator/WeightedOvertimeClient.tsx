@@ -239,7 +239,7 @@ Calculated instantly via Utilitymania Weighted Overtime Calculator.`;
 
       <div className="grid lg:grid-cols-12 gap-8 items-start">
         {/* LEFT COLUMN: INPUTS (lg:col-span-5) */}
-        <div className="lg:col-span-5 bg-white border-2 border-slate-100 rounded-3xl p-6 shadow-sm space-y-6 print:hidden">
+        <div className="min-w-0 lg:col-span-5 bg-white border-2 border-slate-100 rounded-3xl p-6 shadow-sm space-y-6 print:hidden">
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <h2 className="text-base font-bold text-slate-800">Job Rates & Hours</h2>
             <button 
@@ -361,7 +361,7 @@ Calculated instantly via Utilitymania Weighted Overtime Calculator.`;
         </div>
 
         {/* RIGHT COLUMN: RESULTS (lg:col-span-7) */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="min-w-0 lg:col-span-7 space-y-6">
           {/* Toolbar Actions */}
           <div className="flex flex-wrap gap-2 justify-end print:hidden">
             <button 

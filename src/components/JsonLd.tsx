@@ -42,6 +42,7 @@ export function constructOrganizationSchema() {
     "name": "Utilitymania",
     "url": "https://www.utilitymania.com",
     "logo": "https://www.utilitymania.com/favicon.png",
+    "description": "Free paycheck and work-time calculators for US workers.",
     "sameAs": [
       "https://github.com/shhassaan",
       "https://www.linkedin.com/in/sheikh-hassaan"

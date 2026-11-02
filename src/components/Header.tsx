@@ -1,6 +1,6 @@
 "use client";
 
-import { Cpu, Zap, BarChart3, TrendingDown, TrendingUp, ShieldCheck, Menu, ChevronDown } from 'lucide-react';
+import { Calculator, Menu, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -10,23 +10,16 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
+import { NICHE_TOOLS } from '@/lib/content/niche';
 
-const AI_TOOLS = [
-  { name: "AI Token Calculator", path: "/tools/ai-token-calculator", icon: Cpu },
-  { name: "Context Window Estimator", path: "/tools/context-window-estimator", icon: Zap },
-];
-
-const SAAS_TOOLS = [
-  { name: "SaaS Unit Economics", path: "/tools/saas-calculator", icon: BarChart3 },
-  { name: "MRR & ARR Calculator", path: "/tools/mrr-arr-calculator", icon: TrendingUp },
-  { name: "Burn Rate & Runway", path: "/tools/burn-rate-simulator", icon: TrendingDown },
-  { name: "Review Intelligence Analyzer", path: "/tools/review-intelligence", icon: ShieldCheck },
-];
-
-const ALL_TOOLS = [...AI_TOOLS, ...SAAS_TOOLS];
-
+/**
+ * Primary navigation is the paycheck & work-time niche only. The AI, SaaS and
+ * general calculators are still live but are reachable from the /tools hub and
+ * the footer, so the nav tells Google (and visitors) what the site is about.
+ */
 export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -35,91 +28,70 @@ export default function Header() {
     !pathname?.includes("/about") && !pathname?.includes("/contact") &&
     !pathname?.includes("/privacy") && !pathname?.includes("/terms") && !pathname?.includes("/disclaimer");
 
+  const navLink = (active: boolean) =>
+    `px-3 py-2 rounded-md transition-colors ${active ? (isSaasDark ? "text-white" : "text-primary") : (isSaasDark ? "text-slate-300 hover:text-white" : "text-muted-foreground hover:text-foreground")}`;
+
   return (
     <header className={`border-b ${isSaasDark ? "border-slate-700 bg-slate-900" : "border-border bg-card"} sticky top-0 z-50`}>
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-90">
           <div className={`flex h-9 w-9 items-center justify-center rounded-lg ${isSaasDark ? "bg-emerald-500" : "bg-primary"}`}>
-            <Cpu size={18} className="text-primary-foreground" />
+            <Calculator size={18} className="text-primary-foreground" />
           </div>
           <div>
             <div className={`text-base font-bold leading-tight ${isSaasDark ? "text-white" : "text-foreground"}`}>Utilitymania</div>
-            <p className={`text-[11px] hidden sm:block ${isSaasDark ? "text-slate-400" : "text-muted-foreground"}`}>AI & SaaS Operations Hub</p>
+            <p className={`text-[11px] hidden sm:block ${isSaasDark ? "text-slate-400" : "text-muted-foreground"}`}>Paycheck &amp; work-time calculators for US workers</p>
           </div>
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-1 text-sm font-medium">
-          <Link href="/" className={`px-3 py-2 rounded-md transition-colors ${pathname === "/" ? (isSaasDark ? "text-white" : "text-primary") : (isSaasDark ? "text-slate-300 hover:text-white" : "text-muted-foreground hover:text-foreground")}`}>
-            Home
-          </Link>
-
-          <Link href="/blog" className={`px-3 py-2 rounded-md transition-colors ${pathname?.startsWith("/blog") ? (isSaasDark ? "text-white" : "text-primary") : (isSaasDark ? "text-slate-300 hover:text-white" : "text-muted-foreground hover:text-foreground")}`}>
-            Guides
-          </Link>
-
+        <nav className="hidden md:flex items-center gap-1 text-sm font-medium" aria-label="Main">
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className={`gap-1 font-medium text-sm ${isSaasDark ? "text-slate-300 hover:text-white hover:bg-slate-800" : ""}`}>
-                AI Tools <ChevronDown className="h-4 w-4" />
+              <Button variant="ghost" className={`gap-1 font-medium text-sm ${pathname?.startsWith("/tools") ? (isSaasDark ? "text-white" : "text-primary") : ""} ${isSaasDark ? "text-slate-300 hover:text-white hover:bg-slate-800" : ""}`}>
+                Calculators <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-60">
-              {AI_TOOLS.map((tool) => (
-                <DropdownMenuItem key={tool.path} asChild>
-                  <Link href={tool.path} className="flex items-center gap-3 py-2 cursor-pointer font-medium">
-                    <tool.icon size={15} className="text-indigo-500" />
-                    {tool.name}
+            <DropdownMenuContent align="start" className="w-72 max-h-[75vh] overflow-y-auto">
+              {NICHE_TOOLS.map((tool) => (
+                <DropdownMenuItem key={tool.slug} asChild>
+                  <Link href={`/tools/${tool.slug}`} className="cursor-pointer py-2 font-medium">
+                    {tool.label}
                   </Link>
                 </DropdownMenuItem>
               ))}
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                <Link href="/tools" className="cursor-pointer py-2 font-semibold text-primary">All calculators</Link>
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <DropdownMenu modal={false}>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className={`gap-1 font-medium text-sm ${isSaasDark ? "text-slate-300 hover:text-white hover:bg-slate-800" : ""}`}>
-                SaaS Tools <ChevronDown className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-60">
-              {SAAS_TOOLS.map((tool) => (
-                <DropdownMenuItem key={tool.path} asChild>
-                  <Link href={tool.path} className="flex items-center gap-3 py-2 cursor-pointer font-medium">
-                    <tool.icon size={15} className="text-emerald-500" />
-                    {tool.name}
-                  </Link>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <Link href="/blog" className={navLink(!!pathname?.startsWith("/blog"))}>Guides</Link>
+          <Link href="/about" className={navLink(pathname === "/about")}>About</Link>
         </nav>
 
         {/* Mobile nav */}
         <div className="flex md:hidden">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className={isSaasDark ? "text-white hover:bg-slate-800" : "text-foreground"}>
+              <Button variant="ghost" size="icon" aria-label="Open menu" className={isSaasDark ? "text-white hover:bg-slate-800" : "text-foreground"}>
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[280px]">
-              <nav className="flex flex-col gap-3 mt-8">
-                <Link href="/" onClick={() => setOpen(false)} className="text-base font-semibold text-foreground mb-2">Home</Link>
-                <Link href="/blog" onClick={() => setOpen(false)} className="text-base font-semibold text-foreground mb-2">Guides</Link>
-                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">AI Tools</p>
-                {AI_TOOLS.map((tool) => (
-                  <Link key={tool.path} href={tool.path} onClick={() => setOpen(false)} className="flex items-center gap-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-                    <tool.icon size={15} className="text-indigo-500" />{tool.name}
+            <SheetContent side="right" className="w-[300px] overflow-y-auto">
+              <nav className="flex flex-col gap-3 mt-8" aria-label="Mobile">
+                <Link href="/" onClick={() => setOpen(false)} className="text-base font-semibold text-foreground mb-1">Home</Link>
+                <Link href="/tools" onClick={() => setOpen(false)} className="text-base font-semibold text-foreground mb-1">All calculators</Link>
+                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Calculators</p>
+                {NICHE_TOOLS.map((tool) => (
+                  <Link key={tool.slug} href={`/tools/${tool.slug}`} onClick={() => setOpen(false)} className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+                    {tool.label}
                   </Link>
                 ))}
-                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mt-3">SaaS Tools</p>
-                {SAAS_TOOLS.map((tool) => (
-                  <Link key={tool.path} href={tool.path} onClick={() => setOpen(false)} className="flex items-center gap-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-                    <tool.icon size={15} className="text-emerald-500" />{tool.name}
-                  </Link>
-                ))}
+                <Link href="/blog" onClick={() => setOpen(false)} className="text-base font-semibold text-foreground mt-3">Guides</Link>
+                <Link href="/about" onClick={() => setOpen(false)} className="text-base font-semibold text-foreground">About</Link>
               </nav>
             </SheetContent>
           </Sheet>

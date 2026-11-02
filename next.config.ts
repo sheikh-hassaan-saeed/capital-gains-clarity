@@ -7,6 +7,19 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Canonical host: bare domain -> www. Also enforced at the Vercel domain level; kept here so the repo is the source of truth.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'utilitymania.com' }],
+        destination: 'https://www.utilitymania.com/:path*',
+        permanent: true,
+      },
+      // French-language page; retired so the site's topical signal stays US paycheck & work-time.
+      {
+        source: '/racine-carree-calculator',
+        destination: '/',
+        permanent: true,
+      },
       // Redirect legacy off-topic routes to home
       {
         source: '/tools/crcl-calculator',
@@ -123,17 +136,17 @@ const nextConfig: NextConfig = {
       // their 404s hand any inbound links to a relevant page instead of dead-ending.
       {
         source: '/blog/crypto-and-stock-capital-gains-tax-2026',
-        destination: '/blog/understanding-capital-gains-taxes-2026',
+        destination: '/',
         permanent: true,
       },
       {
         source: '/blog/capital-gains-tax-on-inherited-property-2026',
-        destination: '/blog/understanding-capital-gains-taxes-2026',
+        destination: '/',
         permanent: true,
       },
       {
         source: '/blog/capital-gains-tax-on-real-estate-guide',
-        destination: '/blog/understanding-capital-gains-taxes-2026',
+        destination: '/',
         permanent: true,
       },
       {
@@ -143,22 +156,22 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/tools/ai-token-calculator/guides/ai-api-pricing-2026',
-        destination: '/comparisons/gpt-vs-claude-vs-gemini-pricing',
+        destination: '/tools/ai-token-calculator',
         permanent: true,
       },
       {
         source: '/tools/ai-token-calculator/guides/ai-context-windows-limits',
-        destination: '/blog/llm-context-windows-explained',
+        destination: '/tools/context-window-estimator',
         permanent: true,
       },
       {
         source: '/tools/ai-token-calculator/guides/how-to-convert-ai-tokens-to-word-counts',
-        destination: '/glossary/token',
+        destination: '/tools/ai-token-calculator',
         permanent: true,
       },
       {
         source: '/tools/ai-token-calculator/guides/ai-model-token-efficiency',
-        destination: '/blog/ai-token-costs-explained',
+        destination: '/tools/ai-token-calculator',
         permanent: true,
       },
       {
@@ -168,12 +181,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/tools/saas-calculator/blog/ltv-cac-master-guide-2026',
-        destination: '/blog/ltv-cac-ratio-guide',
+        destination: '/tools/saas-calculator',
         permanent: true,
       },
       {
         source: '/tools/saas-calculator/blog/cac-payback-period-guide-2026',
-        destination: '/blog/ltv-cac-ratio-guide',
+        destination: '/tools/saas-calculator',
         permanent: true,
       },
       {
@@ -183,7 +196,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/tools/saas-calculator/blog/ai-economics-future-proofing-2026',
-        destination: '/guides/how-to-reduce-ai-api-costs',
+        destination: '/tools/ai-token-calculator',
         permanent: true,
       },
       {

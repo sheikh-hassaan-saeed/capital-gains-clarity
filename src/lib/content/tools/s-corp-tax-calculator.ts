@@ -1,4 +1,5 @@
 import { Tool } from "../types";
+import { usd } from "@/lib/calculators/money";
 
 export const sCorpTaxCalculator: Tool = {
   type: "tool",
@@ -22,14 +23,62 @@ export const sCorpTaxCalculator: Tool = {
   // block) that don't fit the standard howToUse/formulas shape used by most
   // tools. Those stay as JSX passed via `extraContent` in page.tsx, the same
   // way blog post prose stays as JSX rather than being forced into data.
-  howToUse: [],
-  faqs: [
-    { q: "What is the difference between an LLC and an S Corp?", a: "An LLC (Limited Liability Company) is a legal business entity formed at the state level. An S Corp (S Corporation) is not a business entity type, but rather a tax status election that an LLC or a C Corporation can make with the IRS by filing Form 2553." },
-    { q: "What is a 'reasonable salary' for an S Corp owner?", a: "The IRS requires S Corp shareholder-employees to be paid a reasonable W-2 salary for the services they perform. A common guideline is the 60/40 rule (60% salary, 40% distribution), but it must also align with market rates for similar positions in your industry and geographic area." },
-    { q: "How does the QBI deduction differ between a Sole Proprietorship and an S Corp?", a: "For a Sole Proprietor, Qualified Business Income (QBI) is generally net profit minus the 50% self-employment tax deduction. For an S Corp, QBI is the pass-through K-1 profit, which excludes the owner's W-2 salary. However, for high earners, S Corp W-2 wages help unlock the QBI deduction because the deduction is limited to 50% of W-2 wages once taxable income exceeds the 2026 phase-in threshold ($201,750 for Single, $403,500 for Married)." },
-    { q: "When does it make sense to elect S Corp status?", a: "Electing S Corp status typically becomes beneficial once net business income (before owner salary) reaches $70,000 to $80,000. Below this level, the administrative costs—such as running payroll software, paying additional CPA fees for corporate tax returns (Form 1120S), and state franchise fees—usually wipe out any self-employment tax savings." },
-    { q: "Does an S Corp pay federal income taxes directly?", a: "Generally, no. An S Corp is a pass-through entity. The corporation files an informational tax return (Form 1120S), but the net income or loss passes through to the owners on Schedule K-1. The owners then report this income on their personal tax returns and pay income taxes at their individual rates." },
+  niche: "paycheck",
+  affiliate: "payroll",
+  lastUpdated: "2026-11-02",
+  howToUse: [
+    { step: "1. Enter your net business income", detail: "Your profit before paying yourself, which is what a sole proprietor reports on Schedule C." },
+    { step: "2. Set a reasonable W-2 salary", detail: "The salary the S corporation pays you. It has to reflect what the work would cost on the open market." },
+    { step: "3. Choose filing status and state", detail: "Filing status sets the federal brackets; the state selection applies any state S corp fees or taxes." },
+    { step: "4. Add other income and costs", detail: "Include other household income and the extra costs of running an S corp, such as payroll service and a corporate tax return." },
+    { step: "5. Compare the totals", detail: "See the Sole Proprietorship and S Corporation tax totals side by side, with the estimated net savings." },
   ],
-  relatedToolsHeading: "Related Calculators",
-  relatedTools: ["saas-calculator", "burn-rate-simulator", "work-hours-calculator"],
+  workedExamples: (() => {
+    const WAGE_BASE = 184500;
+    // Self-employment tax: 15.3% on 92.35% of net earnings (12.4% Social Security up to the base, 2.9% Medicare).
+    const seTax = (np: number) => 0.124 * Math.min(np * 0.9235, WAGE_BASE) + 0.029 * np * 0.9235;
+    // S corp: the same 15.3% (employer + employee halves) but only on the W-2 salary.
+    const fica = (salary: number) => 0.124 * Math.min(salary, WAGE_BASE) + 0.029 * salary;
+    const profits = [60000, 80000, 100000, 125000, 150000, 200000];
+    return {
+      heading: "S Corp vs Sole Proprietor: Payroll Tax Examples",
+      intro: "Payroll tax only, assuming the owner pays themselves a W-2 salary of 60% of net profit. The rest of the profit is taken as distributions, which are not subject to self-employment or FICA tax.",
+      columns: ["Net business profit", "Owner W-2 salary (60%)", "Self-employment tax (sole proprietor)", "FICA on salary (S corp)", "Payroll tax difference"],
+      rows: profits.map((p) => [usd(p, 0), usd(p * 0.6, 0), usd(seTax(p), 0), usd(fica(p * 0.6), 0), usd(seTax(p) - fica(p * 0.6), 0)]),
+      note: "An illustration of payroll tax only. It ignores income tax, the QBI deduction, the extra 0.9% Medicare tax, and the cost of payroll, a corporate tax return, and state fees. The salary must be reasonable for the work, and 60% is a rule of thumb, not an IRS rule.",
+    };
+  })(),
+  faqs: [
+    {
+      q: "What is the difference between an LLC and an S Corp?",
+      a: "An LLC is a legal business entity formed at the state level. An S corporation is not an entity type but a tax status that an LLC or a corporation can elect with the IRS by filing Form 2553. The same LLC can be taxed as a sole proprietorship, a partnership, or an S corporation depending on that election.",
+    },
+    {
+      q: "What is a reasonable salary for an S Corp owner?",
+      a: "The IRS requires an S corporation owner who does work for the company to be paid a reasonable W-2 salary for those services. A common rule of thumb is around 60% salary and 40% distributions, but the real test is what the company would pay someone else to do the job, based on duties, experience, hours, and industry pay.",
+    },
+    {
+      q: "What is the self-employment tax rate in 2026?",
+      a: "Self-employment tax is 15.3% on 92.35% of your net earnings: 12.4% for Social Security on earnings up to the $184,500 wage base, plus 2.9% for Medicare on all earnings. High earners owe an additional 0.9% Medicare tax above $200,000 for single filers. You can deduct half of the self-employment tax when figuring income tax.",
+    },
+    {
+      q: "How does the QBI deduction differ between a sole proprietorship and an S Corp?",
+      a: "For a sole proprietor, qualified business income is generally net profit minus the deduction for half of self-employment tax. For an S corporation owner, it is the K-1 profit, which excludes the owner's W-2 salary. For higher earners, limits based on W-2 wages and the type of business can reduce or eliminate the deduction.",
+    },
+    {
+      q: "When does it make sense to elect S Corp status?",
+      a: "It typically starts to pay off once net business income reaches roughly $70,000 to $80,000 before the owner's salary. Below that, the added costs of running payroll, paying for a corporate tax return, and meeting state requirements can cancel out the payroll tax savings. Your own numbers decide it, which is what this calculator compares.",
+    },
+    {
+      q: "What happens if an S Corp owner pays themselves too low a salary?",
+      a: "The IRS can reclassify distributions as wages and assess the payroll taxes that should have been paid, plus penalties and interest. Setting the salary far below market pay to avoid payroll tax is a well-known audit target. Document how you chose the figure, using what comparable positions in your industry and area pay.",
+      affiliate: "payroll",
+    },
+    {
+      q: "Does an S Corp pay federal income tax directly?",
+      a: "Generally no. An S corporation is a pass-through entity. It files an informational return, Form 1120-S, and the profit or loss passes to the owners on Schedule K-1. The owners report that income on their personal returns and pay income tax there. Some states, however, charge their own entity-level fee or tax.",
+    },
+  ],
+  relatedToolsHeading: "Related Pay Calculators",
+  relatedTools: ["paycheck-calculator", "overtime-calculator", "bonus-tax-calculator", "salary-to-hourly-calculator", "weighted-overtime-calculator", "timesheet-calculator"],
 };

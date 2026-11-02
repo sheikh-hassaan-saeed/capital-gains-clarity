@@ -54,12 +54,12 @@ function buildToolJsonLd(tool: Tool): object[] {
       "@type": "SoftwareApplication",
       name,
       description: tool.description,
-      applicationCategory: "UtilitiesApplication",
+      applicationCategory: tool.niche ? "FinanceApplication" : "UtilitiesApplication",
       operatingSystem: "All",
       url: buildCanonicalUrl(tool.path),
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },
-    breadcrumbJsonLd(tool, "Tools", "/tools", name),
+    breadcrumbJsonLd(tool, "Calculators", "/tools", name),
   ];
   if (tool.faqs.length > 0) schemas.push(faqJsonLd(tool.faqs));
   return schemas;

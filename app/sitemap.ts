@@ -1,80 +1,63 @@
 import { MetadataRoute } from 'next'
-import { TOOLS, ALL_BLOG_POSTS } from '@/lib/config'
-import { CATEGORIES } from '@/lib/content/categories'
-import { GLOSSARY_ENTRIES } from '@/lib/content/glossary'
-import { COMPARISONS } from '@/lib/content/comparisons'
+import { ALL_BLOG_POSTS } from '@/lib/config'
+import { TOOLS_FULL } from '@/lib/content/tools'
 import { NEW_GUIDES } from '@/lib/content/guides'
+import { NICHE_SLUGS } from '@/lib/content/niche'
+import { isIndexablePath } from '@/lib/indexing'
 
+const baseUrl = 'https://www.utilitymania.com'
+
+/** The day the homepage and /tools hub were rewritten around the paycheck & work-time niche. */
+const NICHE_LAUNCH = new Date('2026-11-02')
+
+type Entry = MetadataRoute.Sitemap[number]
+
+/**
+ * Only indexable URLs belong here: live, self-canonical, and not noindexed.
+ * `isIndexablePath` is the same list that drives each page's robots meta, so
+ * the two can't disagree. `lastModified` is set only where we have a real
+ * content date; stamping every URL with the build time made all of them look
+ * "modified" on every deploy, which teaches Google to ignore the field.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.utilitymania.com'
+  const tools: Entry[] = TOOLS_FULL
+    .filter((tool) => isIndexablePath(tool.path))
+    .map((tool) => ({
+      url: `${baseUrl}${tool.path}`,
+      ...(tool.lastUpdated ? { lastModified: new Date(tool.lastUpdated) } : {}),
+      changeFrequency: 'monthly' as const,
+      priority: NICHE_SLUGS.includes(tool.slug) ? 0.9 : 0.5,
+    }))
 
-  // No lastModified on entries without a real content date: stamping every
-  // URL with the build time made all ~110 pages report the same "modified"
-  // timestamp on every deploy, which teaches Google to ignore lastmod
-  // entirely. Omitting it is better than a value that isn't true.
-  const tools = TOOLS.map((tool) => ({
-    url: `${baseUrl}${tool.path}`,
-    changeFrequency: 'weekly' as const,
-    priority: 0.9,
-  }))
+  const articles: Entry[] = [
+    ...ALL_BLOG_POSTS.map((p) => ({ path: p.path, date: p.publishedAt })),
+    ...NEW_GUIDES.map((g) => ({ path: g.path, date: g.publishedAt })),
+  ]
+    .filter((a) => isIndexablePath(a.path))
+    .map((a) => ({
+      url: `${baseUrl}${a.path}`,
+      ...(a.date ? { lastModified: new Date(a.date) } : {}),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    }))
 
-  const blogPosts = ALL_BLOG_POSTS.map((post) => ({
-    url: `${baseUrl}${post.path}`,
-    lastModified: new Date(post.publishedAt),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }))
-
-  const newGuides = NEW_GUIDES.map((guide) => ({
-    url: `${baseUrl}${guide.path}`,
-    lastModified: guide.publishedAt ? new Date(guide.publishedAt) : new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }))
-
-  const categoryPages = CATEGORIES.map((category) => ({
-    url: `${baseUrl}/category/${category.slug}`,
-    changeFrequency: 'weekly' as const,
-    priority: 0.6,
-  }))
-
-  const comparisonPages = COMPARISONS.map((c) => ({
-    url: `${baseUrl}${c.path}`,
-    changeFrequency: 'monthly' as const,
-    priority: 0.6,
-  }))
-
-  const glossaryPages = GLOSSARY_ENTRIES.map((entry) => ({
-    url: `${baseUrl}${entry.path}`,
-    changeFrequency: 'monthly' as const,
-    priority: 0.4,
-  }))
-
-  const staticPages = [
-    { url: `${baseUrl}/blog`, priority: 0.6 },
-    { url: `${baseUrl}/glossary`, priority: 0.4 },
+  const staticPages: Entry[] = [
+    { url: `${baseUrl}/blog`, priority: 0.5 },
     { url: `${baseUrl}/about`, priority: 0.4 },
     { url: `${baseUrl}/contact`, priority: 0.3 },
+    { url: `${baseUrl}/affiliate-disclosure`, priority: 0.2 },
     { url: `${baseUrl}/privacy-policy`, priority: 0.2 },
     { url: `${baseUrl}/terms-of-service`, priority: 0.2 },
     { url: `${baseUrl}/disclaimer`, priority: 0.2 },
-  ].map((p) => ({
-    ...p,
-    changeFrequency: 'monthly' as const,
-  }))
+  ]
+    .filter((p) => isIndexablePath(p.url.replace(baseUrl, '')))
+    .map((p) => ({ ...p, changeFrequency: 'yearly' as const }))
 
   return [
-    {
-      url: baseUrl,
-      changeFrequency: 'daily' as const,
-      priority: 1,
-    },
+    { url: baseUrl, lastModified: NICHE_LAUNCH, changeFrequency: 'weekly', priority: 1 },
+    { url: `${baseUrl}/tools`, lastModified: NICHE_LAUNCH, changeFrequency: 'weekly', priority: 0.9 },
     ...tools,
-    ...blogPosts,
-    ...newGuides,
-    ...categoryPages,
-    ...comparisonPages,
-    ...glossaryPages,
+    ...articles,
     ...staticPages,
   ]
 }

@@ -83,6 +83,8 @@ export type JourneyStage = "awareness" | "consideration" | "action";
 export interface FAQ {
   q: string;
   a: string;
+  /** Appends that program's one-line text link after the answer (hidden until the link is configured). Not part of the FAQPage schema. */
+  affiliate?: AffiliateProgram;
 }
 
 export interface HowToStep {
@@ -94,6 +96,18 @@ export interface CommonMistake {
   mistake: string;
   detail: string;
 }
+
+/** A computed examples table rendered after the formula block (see tool-page/WorkedExamples). */
+export interface WorkedExamples {
+  heading: string;
+  intro?: string;
+  columns: string[];
+  rows: string[][];
+  note?: string;
+}
+
+/** Keys of the affiliate programs configured in src/config/affiliates.ts. */
+export type AffiliateProgram = "payroll" | "timekeeping";
 
 export interface Formula {
   /** Stable id for cross-tool "shares a formula" matching, e.g. "percentage-change". Optional — only needed for relatedness. */
@@ -179,6 +193,18 @@ export interface Tool extends BaseContent {
   commonMistakes?: CommonMistake[];
   /** Heading text above the related-tools grid. Defaults to "Related Tools". */
   relatedToolsHeading?: string;
+  /**
+   * Marks the tool as part of the paycheck & work-time niche the site is
+   * built around. Niche tools get the FinanceApplication schema type, the
+   * "Calculators" breadcrumb, a fuller related-links block, and the
+   * estimates-only disclaimer.
+   */
+  niche?: "paycheck";
+  workedExamples?: WorkedExamples;
+  /** Which affiliate block to show. It stays hidden until a real link is set in src/config/affiliates.ts. */
+  affiliate?: AffiliateProgram;
+  /** Overrides the default estimates-only disclaimer shown at the bottom of niche tool pages. */
+  disclaimer?: string;
 }
 
 // ---------------------------------------------------------------------------

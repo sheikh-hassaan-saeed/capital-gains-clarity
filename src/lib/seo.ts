@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { isNoindexPath } from "./indexing";
 
 export const SITE_NAME = "Utilitymania";
 export const BASE_URL = "https://www.utilitymania.com";
@@ -15,17 +16,21 @@ export function constructMetadata({
   title,
   description,
   path,
-  noindex = false,
+  noindex,
   icon,
 }: SeoProps): Metadata {
+  // An explicit `noindex` wins; otherwise the shared list in lib/indexing.ts decides, so
+  // every page that goes through this helper stays in step with the sitemap.
+  const isNoindex = noindex ?? (path ? isNoindexPath(path) : false);
   const metadata: Metadata = {
     // The root layout applies a "%s | Utilitymania" title template — pass the raw title
     // so it isn't suffixed with the site name twice.
     title,
     description,
+    // "noindex, follow": keep the page out of the index but let Google follow its links.
     robots: {
-      index: !noindex,
-      follow: !noindex,
+      index: !isNoindex,
+      follow: true,
     },
     openGraph: {
       title,
