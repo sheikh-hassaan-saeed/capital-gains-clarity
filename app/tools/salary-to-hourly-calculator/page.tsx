@@ -58,6 +58,14 @@ export default function SalaryToHourlyCalculatorPage() {
               <Link href="/tools/paycheck-calculator" className="text-sky-600 font-medium hover:underline">paycheck calculator</Link>.
             </p>
           </section>
+
+          <section className="space-y-4">
+            <h2 className="text-2xl font-bold text-slate-900">Salary to Hourly With Overtime</h2>
+            <p className="text-slate-600 leading-relaxed text-[15px]">
+              If you are a non-exempt salaried employee, working overtime earns 1.5 times your regular rate. For example, a $50,000 a year salary at 40 hours a week is $24.04 an hour, and your overtime rate is $36.06 an hour. To calculate your weekly overtime pay and total gross pay, visit the{" "}
+              <Link href="/tools/overtime-calculator" className="text-sky-600 font-medium hover:underline">overtime calculator</Link>.
+            </p>
+          </section>
         </>
       }
     >

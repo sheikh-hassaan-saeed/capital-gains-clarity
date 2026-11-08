@@ -55,7 +55,7 @@ function buildToolJsonLd(tool: Tool): object[] {
       name,
       description: tool.description,
       applicationCategory: tool.niche ? "FinanceApplication" : "UtilitiesApplication",
-      operatingSystem: "All",
+      operatingSystem: "Any",
       url: buildCanonicalUrl(tool.path),
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },

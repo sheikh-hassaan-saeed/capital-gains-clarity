@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { weightedOvertimeCalculator } from "@/lib/content/tools/weighted-overtime-calculator";
 import { buildContentMetadata } from "@/lib/content/seo-service";
 import ToolPageLayout from "@/components/tool-page/ToolPageLayout";
@@ -45,6 +46,13 @@ export default function WeightedOvertimeCalculatorPage() {
                 </div>
               </div>
             </div>
+          </section>
+
+          <section className="space-y-5">
+            <h2 className="text-2xl font-bold text-slate-900">Weighted Overtime for Nurses and Shift Workers</h2>
+            <p className="text-slate-600 leading-relaxed text-[15px]">
+              Shift workers, nurses, and restaurant staff often earn two rates in one week, for example $18 an hour on days and $24 an hour on nights. The blended rate is total straight-time pay divided by total hours, and the overtime premium is 0.5 times that blended rate for hours over 40. If you also earn a night differential, include it in straight-time pay first. See the <Link href="/tools/night-shift-differential-calculator-nurses" className="text-blue-600 font-medium hover:underline">night shift differential calculator for nurses</Link> and the <Link href="/tools/healthcare-8-and-80-overtime-calculator" className="text-blue-600 font-medium hover:underline">healthcare 8-and-80 overtime calculator</Link>.
+            </p>
           </section>
 
           <section className="space-y-5">

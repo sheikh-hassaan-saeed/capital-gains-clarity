@@ -146,3 +146,315 @@ export function californiaOvertime(hoursByDay: number[], rate: number): Californ
     seventhDayExempt,
   };
 }
+
+// ---------------------------------------------------------------------------
+// Colorado overtime (COMPS Order #40, 7 CCR 1103-1)
+// ---------------------------------------------------------------------------
+
+export interface ColoradoResult {
+  dailyOvertimeHours: number;
+  weeklyOvertimeHours: number;
+  totalHours: number;
+  regularHours: number;
+  overtimeHours: number;
+  regularPay: number;
+  overtimePay: number;
+  totalPay: number;
+  controllingRule: "daily" | "weekly" | "both" | "none";
+}
+
+export function coloradoOvertime(hoursByDay: number[], rate: number): ColoradoResult {
+  const hours = Array.from({ length: 7 }, (_, i) => Math.max(0, Math.min(24, hoursByDay[i] || 0)));
+  const totalHours = hours.reduce((s, h) => s + h, 0);
+
+  // Non-pyramiding method:
+  // Count daily overtime for each day (hours over 12 in a workday)
+  const dailyOvertimeHours = hours.reduce((s, h) => s + Math.max(0, h - 12), 0);
+  // Remaining regular hours per day that can count toward the weekly 40 threshold
+  const regularHoursPerDay = hours.map((h) => Math.min(h, 12));
+  const totalRegularCappedAt12 = regularHoursPerDay.reduce((s, h) => s + h, 0);
+  // Weekly overtime is regular hours over 40 (excluding hours already counted as daily OT)
+  const weeklyOvertimeHours = Math.max(0, totalRegularCappedAt12 - 40);
+
+  const overtimeHours = dailyOvertimeHours + weeklyOvertimeHours;
+  const regularHours = totalHours - overtimeHours;
+
+  const overtimeRate = round2(rate * 1.5);
+  const regularPay = round2(regularHours * rate);
+  const overtimePay = round2(overtimeHours * overtimeRate);
+  const totalPay = round2(regularPay + overtimePay);
+
+  let controllingRule: "daily" | "weekly" | "both" | "none" = "none";
+  if (dailyOvertimeHours > 0 && weeklyOvertimeHours > 0) controllingRule = "both";
+  else if (dailyOvertimeHours > 0) controllingRule = "daily";
+  else if (weeklyOvertimeHours > 0) controllingRule = "weekly";
+
+  return {
+    dailyOvertimeHours,
+    weeklyOvertimeHours,
+    totalHours,
+    regularHours,
+    overtimeHours,
+    regularPay,
+    overtimePay,
+    totalPay,
+    controllingRule,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Night shift differential for nurses
+// ---------------------------------------------------------------------------
+
+export interface NightShiftDifferentialResult {
+  differentialPerHour: number;
+  differentialPay: number;
+  basePay: number;
+  totalPay: number;
+  blendedRate: number;
+}
+
+export function nightShiftDifferential(
+  baseRate: number,
+  diffType: "flat" | "percent",
+  diffAmount: number,
+  diffHours: number,
+  totalHours: number
+): NightShiftDifferentialResult {
+  const differentialPerHour = diffType === "flat" ? diffAmount : round2((baseRate * diffAmount) / 100);
+  const differentialPay = round2(differentialPerHour * diffHours);
+  const basePay = round2(baseRate * totalHours);
+  const totalPay = round2(basePay + differentialPay);
+  const blendedRate = totalHours > 0 ? round2(totalPay / totalHours) : baseRate;
+  return {
+    differentialPerHour,
+    differentialPay,
+    basePay,
+    totalPay,
+    blendedRate,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Healthcare 8-and-80 overtime (FLSA Section 207(j))
+// ---------------------------------------------------------------------------
+
+export interface Healthcare8And80Result {
+  dailyOvertimeHours: number;
+  periodOvertimeHours: number;
+  totalOvertimeHours: number;
+  regularHours: number;
+  totalHours: number;
+  overtimeRate: number;
+  regularPay: number;
+  overtimePay: number;
+  totalPay: number;
+}
+
+export function healthcare8And80Overtime(hoursByDay: number[], rate: number): Healthcare8And80Result {
+  const hours = Array.from({ length: 14 }, (_, i) => Math.max(0, Math.min(24, hoursByDay[i] || 0)));
+  const totalHours = hours.reduce((s, h) => s + h, 0);
+
+  // Daily overtime: hours over 8 in each day
+  const dailyOvertimeHours = hours.reduce((s, h) => s + Math.max(0, h - 8), 0);
+  // Straight-time regular hours capped at 8 per day that count toward the 80 threshold
+  const straightTimeHours = hours.map((h) => Math.min(h, 8));
+  const totalStraightTime = straightTimeHours.reduce((s, h) => s + h, 0);
+  // Period overtime: straight-time hours over 80 in the 14-day period
+  const periodOvertimeHours = Math.max(0, totalStraightTime - 80);
+
+  const totalOvertimeHours = dailyOvertimeHours + periodOvertimeHours;
+  const regularHours = totalHours - totalOvertimeHours;
+
+  const overtimeRate = round2(rate * 1.5);
+  const regularPay = round2(regularHours * rate);
+  const overtimePay = round2(totalOvertimeHours * overtimeRate);
+  const totalPay = round2(regularPay + overtimePay);
+
+  return {
+    dailyOvertimeHours,
+    periodOvertimeHours,
+    totalOvertimeHours,
+    regularHours,
+    totalHours,
+    overtimeRate,
+    regularPay,
+    overtimePay,
+    totalPay,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Nurse overtime (12-hour shifts)
+// ---------------------------------------------------------------------------
+
+export interface NurseOvertimeResult {
+  totalHours: number;
+  regularHours: number;
+  overtimeHours: number;
+  overtimeRate: number;
+  regularPay: number;
+  overtimePay: number;
+  totalPay: number;
+}
+
+export function nurse12HourOvertime(shifts: number, extraHours: number, rate: number): NurseOvertimeResult {
+  const totalHours = shifts * 12 + extraHours;
+  const overtimeHours = Math.max(0, totalHours - 40);
+  const regularHours = totalHours - overtimeHours;
+  const overtimeRate = round2(rate * 1.5);
+  const regularPay = round2(regularHours * rate);
+  const overtimePay = round2(overtimeHours * overtimeRate);
+  const totalPay = round2(regularPay + overtimePay);
+
+  return {
+    totalHours,
+    regularHours,
+    overtimeHours,
+    overtimeRate,
+    regularPay,
+    overtimePay,
+    totalPay,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// California final paycheck waiting time penalty (Labor Code 203)
+// ---------------------------------------------------------------------------
+
+export interface CaliforniaFinalPaycheckResult {
+  dailyRate: number;
+  daysLate: number;
+  penaltyDays: number;
+  waitingTimePenalty: number;
+  maxPenalty: number;
+  unpaidWages: number;
+  totalOwed: number;
+}
+
+export function californiaFinalPaycheck(
+  payType: "hourly" | "salary",
+  rateOrSalary: number,
+  hoursPerDay: number,
+  daysLate: number,
+  unpaidWages: number
+): CaliforniaFinalPaycheckResult {
+  const dailyRate = payType === "hourly" ? round2(rateOrSalary * hoursPerDay) : round2(rateOrSalary / 260);
+  const cleanDaysLate = Math.max(0, Math.floor(daysLate));
+  const penaltyDays = Math.min(30, cleanDaysLate);
+  const waitingTimePenalty = round2(dailyRate * penaltyDays);
+  const maxPenalty = round2(dailyRate * 30);
+  const totalOwed = round2(unpaidWages + waitingTimePenalty);
+
+  return {
+    dailyRate,
+    daysLate: cleanDaysLate,
+    penaltyDays,
+    waitingTimePenalty,
+    maxPenalty,
+    unpaidWages,
+    totalOwed,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Illinois PTO payout (820 ILCS 115)
+// ---------------------------------------------------------------------------
+
+export interface IllinoisPtoResult {
+  grossPayout: number;
+  federalWithholding: number;
+  socialSecurity: number;
+  medicare: number;
+  netBeforeStateTax: number;
+}
+
+export function illinoisPtoPayout(hourlyRate: number, unusedHours: number): IllinoisPtoResult {
+  const grossPayout = round2(hourlyRate * unusedHours);
+  const federalWithholding = round2(grossPayout * 0.22);
+  const socialSecurity = round2(grossPayout * 0.062);
+  const medicare = round2(grossPayout * 0.0145);
+  const netBeforeStateTax = round2(grossPayout - federalWithholding - socialSecurity - medicare);
+
+  return {
+    grossPayout,
+    federalWithholding,
+    socialSecurity,
+    medicare,
+    netBeforeStateTax,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// No tax on overtime deduction (2025-2028 OBBBA / IRC 225)
+// ---------------------------------------------------------------------------
+
+export interface NoTaxOnOvertimeResult {
+  premiumPerHour: number;
+  annualPremium: number;
+  cap: number;
+  phaseOutReduction: number;
+  effectiveCap: number;
+  cappedDeduction: number;
+  taxSaved: number;
+  totalOvertimePay: number;
+}
+
+export function noTaxOnOvertime(
+  rate: number,
+  otHoursPerWeek: number,
+  weeks: number,
+  filingStatus: "single" | "married",
+  magi: number,
+  bracketRate: number
+): NoTaxOnOvertimeResult {
+  const premiumPerHour = round2(rate * 0.5);
+  const annualPremium = round2(premiumPerHour * otHoursPerWeek * weeks);
+  const cap = filingStatus === "single" ? 12500 : 25000;
+  const threshold = filingStatus === "single" ? 150000 : 300000;
+  const excess = Math.max(0, magi - threshold);
+  const phaseOutReduction = Math.floor(excess / 1000) * 100;
+  const effectiveCap = Math.max(0, cap - phaseOutReduction);
+  const cappedDeduction = Math.min(annualPremium, effectiveCap);
+  const taxSaved = round2(cappedDeduction * (bracketRate / 100));
+  const totalOvertimePay = round2(rate * 1.5 * otHoursPerWeek * weeks);
+
+  return {
+    premiumPerHour,
+    annualPremium,
+    cap,
+    phaseOutReduction,
+    effectiveCap,
+    cappedDeduction,
+    taxSaved,
+    totalOvertimePay,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// PTO accrual calculator
+// ---------------------------------------------------------------------------
+
+export interface PtoAccrualResult {
+  perPeriod: number;
+  accrued: number;
+  balance: number;
+}
+
+export function ptoAccrual(
+  annualHours: number,
+  payPeriodsPerYear: number,
+  periodsElapsed: number,
+  hoursUsed: number,
+  carryover = 0
+): PtoAccrualResult {
+  const perPeriod = round2(annualHours / payPeriodsPerYear);
+  const accrued = round2((annualHours / payPeriodsPerYear) * periodsElapsed) + carryover;
+  const balance = round2(accrued - hoursUsed);
+
+  return {
+    perPeriod,
+    accrued,
+    balance,
+  };
+}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { bonusTaxCalculator } from "@/lib/content/tools/bonus-tax-calculator";
 import { buildContentMetadata } from "@/lib/content/seo-service";
 import ToolPageLayout from "@/components/tool-page/ToolPageLayout";
@@ -107,6 +108,53 @@ export default function BonusTaxCalculatorPage() {
                 </tbody>
               </table>
             </div>
+          </section>
+
+          <section className="space-y-5">
+            <h2 className="text-2xl font-bold text-slate-900">Bonus Tax at a Glance — 2026</h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm text-slate-500 border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-200 text-slate-800 font-bold bg-slate-50">
+                    <th className="p-3">Bonus</th>
+                    <th className="p-3">Federal 22%</th>
+                    <th className="p-3">Social Security 6.2%</th>
+                    <th className="p-3">Medicare 1.45%</th>
+                    <th className="p-3">Net before state tax</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  <tr>
+                    <td className="p-3 font-semibold text-slate-700">$1,000</td>
+                    <td className="p-3 font-mono">$220.00</td>
+                    <td className="p-3 font-mono">$62.00</td>
+                    <td className="p-3 font-mono">$14.50</td>
+                    <td className="p-3 font-mono font-bold text-slate-800">$703.50</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 font-semibold text-slate-700">$5,000</td>
+                    <td className="p-3 font-mono">$1,100.00</td>
+                    <td className="p-3 font-mono">$310.00</td>
+                    <td className="p-3 font-mono">$72.50</td>
+                    <td className="p-3 font-mono font-bold text-slate-800">$3,517.50</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 font-semibold text-slate-700">$10,000</td>
+                    <td className="p-3 font-mono">$2,200.00</td>
+                    <td className="p-3 font-mono">$620.00</td>
+                    <td className="p-3 font-mono">$145.00</td>
+                    <td className="p-3 font-mono font-bold text-slate-800">$7,035.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Overtime is taxed differently from a bonus — see the{" "}
+              <Link href="/tools/no-tax-on-overtime-calculator" className="text-emerald-600 font-medium hover:underline">
+                no-tax-on-overtime calculator
+              </Link>{" "}
+              for the 2025-2028 deduction.
+            </p>
           </section>
         </>
       }

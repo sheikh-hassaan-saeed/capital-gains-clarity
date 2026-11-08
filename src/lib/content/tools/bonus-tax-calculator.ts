@@ -27,7 +27,7 @@ export const bonusTaxCalculator: Tool = {
   // handles its bespoke sections.
   niche: "paycheck",
   affiliate: "payroll",
-  lastUpdated: "2026-11-02",
+  lastUpdated: "2026-11-08",
   howToUse: [
     { step: "1. Enter your bonus amount", detail: "The gross bonus before any taxes are withheld." },
     { step: "2. Enter your annual salary", detail: "Used to estimate your tax bracket and whether you have already passed the Social Security wage base." },
@@ -80,5 +80,13 @@ export const bonusTaxCalculator: Tool = {
     },
   ],
   relatedToolsHeading: "Related Pay Calculators",
-  relatedTools: ["paycheck-calculator", "overtime-calculator", "pto-payout-calculator", "salary-to-hourly-calculator", "time-and-a-half-calculator", "s-corp-tax-calculator"],
+  relatedTools: [
+    "paycheck-calculator",
+    "overtime-calculator",
+    "no-tax-on-overtime-calculator",
+    "pto-payout-calculator",
+    "salary-to-hourly-calculator",
+    "time-and-a-half-calculator",
+    "s-corp-tax-calculator",
+  ],
 };

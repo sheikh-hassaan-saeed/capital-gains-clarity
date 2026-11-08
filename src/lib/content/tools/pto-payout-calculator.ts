@@ -22,7 +22,7 @@ export const ptoPayoutCalculator: Tool = {
   accentColor: "emerald",
   niche: "paycheck",
   affiliate: "payroll",
-  lastUpdated: "2026-11-02",
+  lastUpdated: "2026-11-08",
   keywords: ["pto payout calculator", "unused vacation pay calculator", "accrued pto payout", "vacation payout when you quit"],
   aliases: ["vacation payout calculator", "unused pto pay calculator", "accrued vacation payout"],
   tags: ["pto", "payout", "final-paycheck", "vacation"],
@@ -78,6 +78,10 @@ export const ptoPayoutCalculator: Tool = {
       a: "It depends on your state. California, Colorado, Illinois, and Montana require employers to pay out earned, unused vacation or PTO at separation. Most other states leave it to the employer's written policy or contract, and a few add conditions. If your handbook promises payout, the employer generally must honor it.",
     },
     {
+      q: "Does California require PTO payout when I quit?",
+      a: "Yes. Accrued, unused vacation is wages in California and must be paid at your final rate of pay. Use-it-or-lose-it forfeiture of vested vacation is not allowed.",
+    },
+    {
       q: "How do I calculate my PTO payout?",
       a: `Multiply your unused PTO hours by your hourly rate. If you are salaried, divide your annual salary by the hours you work in a year, usually 2,080, to get an hourly rate first. For example, 80 unused hours at ${usd(30)} an hour is ${usd(ex.gross)} in gross pay before taxes.`,
     },
@@ -104,5 +108,14 @@ export const ptoPayoutCalculator: Tool = {
     },
   ],
   relatedToolsHeading: "Related Pay & Leave Calculators",
-  relatedTools: ["paycheck-calculator", "overtime-calculator", "pto-calculator", "bonus-tax-calculator", "salary-to-hourly-calculator", "holiday-pay-calculator"],
+  relatedTools: [
+    "paycheck-calculator",
+    "overtime-calculator",
+    "california-final-paycheck-calculator",
+    "pto-payout-calculator-illinois",
+    "pto-calculator",
+    "bonus-tax-calculator",
+    "salary-to-hourly-calculator",
+    "holiday-pay-calculator",
+  ],
 };

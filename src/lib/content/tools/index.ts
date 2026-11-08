@@ -41,6 +41,18 @@ import { ptoPayoutCalculator } from "./pto-payout-calculator";
 import { salaryToHourlyCalculator } from "./salary-to-hourly-calculator";
 import { shiftDifferentialCalculator } from "./shift-differential-calculator";
 import { timeAndAHalfCalculator } from "./time-and-a-half-calculator";
+// New paycheck-cluster tools (Phase 1 — Section 3)
+import { texasOvertimeCalculator } from "./texas-overtime-calculator";
+import { newYorkOvertimeCalculator } from "./new-york-overtime-calculator";
+import { floridaOvertimeCalculator } from "./florida-overtime-calculator";
+import { coloradoOvertimeCalculator } from "./colorado-overtime-calculator";
+import { nightShiftDifferentialCalculatorNurses } from "./night-shift-differential-calculator-nurses";
+import { healthcare8And80OvertimeCalculator } from "./healthcare-8-and-80-overtime-calculator";
+import { nurseOvertimeCalculator } from "./nurse-overtime-calculator";
+import { californiaFinalPaycheckCalculator } from "./california-final-paycheck-calculator";
+import { ptoPayoutCalculatorIllinois } from "./pto-payout-calculator-illinois";
+import { noTaxOnOvertimeCalculator } from "./no-tax-on-overtime-calculator";
+import { ptoAccrualCalculator } from "./pto-accrual-calculator";
 
 /**
  * Every tool migrated to the structured-content architecture. Add one import
@@ -90,6 +102,18 @@ export const TOOLS_FULL: Tool[] = [
   salaryToHourlyCalculator,
   shiftDifferentialCalculator,
   timeAndAHalfCalculator,
+  // New Phase 1 paycheck-cluster tools
+  texasOvertimeCalculator,
+  newYorkOvertimeCalculator,
+  floridaOvertimeCalculator,
+  coloradoOvertimeCalculator,
+  nightShiftDifferentialCalculatorNurses,
+  healthcare8And80OvertimeCalculator,
+  nurseOvertimeCalculator,
+  californiaFinalPaycheckCalculator,
+  ptoPayoutCalculatorIllinois,
+  noTaxOnOvertimeCalculator,
+  ptoAccrualCalculator,
 ];
 
 export function getToolBySlug(slug: string): Tool | undefined {

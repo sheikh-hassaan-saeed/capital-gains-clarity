@@ -36,7 +36,7 @@ export const timesheetCalculator: Tool = {
   ],
   niche: "paycheck",
   affiliate: "timekeeping",
-  lastUpdated: "2026-11-02",
+  lastUpdated: "2026-11-08",
   formulas: [
     {
       id: "timesheet-hours",
@@ -72,7 +72,7 @@ export const timesheetCalculator: Tool = {
         ...week.map(([day, a, b, brk]) => [day, to12(a), to12(b), `${brk} min`, num(hours(a, b, brk))]),
         ["Weekly total", "", "", "", `${num(total)} (${usd(total * 22)} at $22/hr)`],
       ],
-      note: "Gross pay before taxes. Over 40 hours, the extra hours may qualify for overtime, so run the total through the overtime calculator.",
+      note: "Gross pay before taxes. If your weekly total is over 40 hours, run it through the overtime calculator or the weighted overtime calculator.",
     };
   })(),
   faqs: [

@@ -37,6 +37,13 @@ export default function PtoPayoutCalculatorPage() {
           </section>
 
           <section className="space-y-4">
+            <h2 className="text-2xl font-bold text-slate-900">California PTO Payout</h2>
+            <p className="text-slate-600 leading-relaxed text-[15px]">
+              California treats accrued, unused vacation as earned wages. Under Labor Code Section 227.3, all vested vacation must be paid at separation at the employee&apos;s final rate of pay, whether they quit or are fired. Use-it-or-lose-it policies are illegal for vested vacation in California. That is different from most other states, where payout follows the employer&apos;s written policy. See the <Link href="/tools/california-final-paycheck-calculator" className="text-emerald-600 font-medium hover:underline">California final paycheck calculator</Link> for details and waiting time penalties.
+            </p>
+          </section>
+
+          <section className="space-y-4">
             <h2 className="text-2xl font-bold text-slate-900">How PTO Payouts Are Taxed</h2>
             <p className="text-slate-600 leading-relaxed text-[15px]">
               A PTO payout is taxable wages. When it is paid separately from your regular wages, employers can withhold federal income tax on it at a flat 22%, and Social Security and Medicare apply as they do on any pay. If it is added to your final regular paycheck, it is taxed like ordinary wages. Either way, withholding is not your final tax: the difference is settled when you file your return. To see how a full year of pay is taxed, use the{" "}

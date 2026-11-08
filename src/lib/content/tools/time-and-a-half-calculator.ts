@@ -23,7 +23,7 @@ export const timeAndAHalfCalculator: Tool = {
   accentColor: "indigo",
   niche: "paycheck",
   affiliate: "payroll",
-  lastUpdated: "2026-11-02",
+  lastUpdated: "2026-11-08",
   keywords: ["time and a half calculator", "time and a half pay", "overtime rate calculator", "1.5 times hourly rate"],
   aliases: ["overtime rate calculator", "time and half calculator", "1.5x pay calculator"],
   tags: ["overtime", "time-and-a-half", "hourly-rate"],
@@ -95,10 +95,23 @@ export const timeAndAHalfCalculator: Tool = {
       a: "Under federal law, time and a half starts after 40 hours in one workweek. Your workweek is a fixed period of 168 hours set by your employer, and hours are not averaged across weeks. Some states, such as California, Alaska, and Nevada, require overtime on daily hours as well, so check your state rules.",
     },
     {
+      q: "Is time and a half the same in every state?",
+      a: "The 1.5 times rate is the federal standard after 40 hours, but some states add daily overtime. California pays 1.5 times after 8 hours in a day and double time after 12. Colorado pays 1.5 times after 12 hours in a day. Texas, New York, and Florida follow the federal weekly rule only.",
+    },
+    {
       q: "How do I calculate time and a half for a full week?",
       a: `Pay the first 40 hours at your normal rate and every hour after at 1.5 times. For ${usd(20)} an hour and 45 hours, that is 40 × ${usd(20)} = ${usd(week.regularPay)} plus 5 × ${usd(30)} = ${usd(week.overtimePay)}, for ${usd(week.totalPay)}. If you worked more than one pay rate, use the weighted overtime calculator.`,
     },
   ],
   relatedToolsHeading: "Related Overtime Calculators",
-  relatedTools: ["paycheck-calculator", "overtime-calculator", "weighted-overtime-calculator", "california-overtime-calculator", "holiday-pay-calculator", "salary-to-hourly-calculator"],
+  relatedTools: [
+    "overtime-calculator",
+    "texas-overtime-calculator",
+    "new-york-overtime-calculator",
+    "florida-overtime-calculator",
+    "colorado-overtime-calculator",
+    "california-overtime-calculator",
+    "weighted-overtime-calculator",
+    "paycheck-calculator",
+  ],
 };

@@ -31,7 +31,7 @@ export const weightedOvertimeCalculator: Tool = {
   // all stay as JSX in `extraContent`, same approach as s-corp-tax-calculator.
   niche: "paycheck",
   affiliate: "payroll",
-  lastUpdated: "2026-11-02",
+  lastUpdated: "2026-11-08",
   howToUse: [
     { step: "1. Add each job or shift", detail: "Enter a shift name, the hourly rate, and the hours worked for every role you were paid for during the week." },
     { step: "2. Add any non-discretionary bonus", detail: "Include attendance, production, or commission bonuses that were promised in advance, because they raise the regular rate." },
@@ -84,6 +84,10 @@ export const weightedOvertimeCalculator: Tool = {
       affiliate: "payroll",
     },
     {
+      q: "Does a shift differential change my weighted overtime rate?",
+      a: "Yes. A shift differential is part of your regular rate under the FLSA, so include it in straight-time earnings before dividing by total hours. Leaving it out understates the overtime premium.",
+    },
+    {
       q: "Do shift differentials count toward the weighted overtime rate?",
       a: "Yes. Shift differentials, such as extra pay for nights or weekends, are part of your regular rate, so they belong in the straight-time earnings before dividing by total hours. Leaving them out understates the overtime premium. Add the differential hours as a shift at the higher rate, or work them out first with the shift differential calculator.",
     },
@@ -93,5 +97,15 @@ export const weightedOvertimeCalculator: Tool = {
     },
   ],
   relatedToolsHeading: "Related Pay & Overtime Calculators",
-  relatedTools: ["paycheck-calculator", "overtime-calculator", "shift-differential-calculator", "time-and-a-half-calculator", "california-overtime-calculator", "holiday-pay-calculator"],
+  relatedTools: [
+    "paycheck-calculator",
+    "overtime-calculator",
+    "night-shift-differential-calculator-nurses",
+    "healthcare-8-and-80-overtime-calculator",
+    "nurse-overtime-calculator",
+    "shift-differential-calculator",
+    "time-and-a-half-calculator",
+    "california-overtime-calculator",
+    "holiday-pay-calculator",
+  ],
 };

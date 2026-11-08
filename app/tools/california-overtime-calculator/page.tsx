@@ -44,6 +44,13 @@ export default function CaliforniaOvertimeCalculatorPage() {
           </section>
 
           <section className="space-y-4">
+            <h2 className="text-2xl font-bold text-slate-900">California Seventh-Day Overtime</h2>
+            <p className="text-slate-600 leading-relaxed text-[15px]">
+              If you work all seven days of one workweek, the seventh day is premium time from the first hour: the first 8 hours are paid at 1.5 times your rate and anything beyond 8 hours at double time. The rule does not apply when the week totals 30 hours or fewer and no day exceeds 6 hours.
+            </p>
+          </section>
+
+          <section className="space-y-4">
             <h2 className="text-2xl font-bold text-slate-900">What This Calculator Doesn&apos;t Cover</h2>
             <ul className="list-disc pl-6 space-y-2 text-sm text-slate-600 leading-relaxed">
               <li>Alternative workweek schedules adopted by a valid employee vote, such as four 10-hour days.</li>

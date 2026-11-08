@@ -24,7 +24,7 @@ export const holidayPayCalculator: Tool = {
   accentColor: "amber",
   niche: "paycheck",
   affiliate: "payroll",
-  lastUpdated: "2026-11-02",
+  lastUpdated: "2026-11-08",
   keywords: ["holiday pay calculator", "holiday pay time and a half", "working on a holiday pay", "holiday premium pay"],
   aliases: ["holiday pay time and a half calculator", "holiday premium pay calculator"],
   tags: ["holiday-pay", "premium-pay", "overtime"],

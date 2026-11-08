@@ -33,7 +33,7 @@ export const californiaOvertimeCalculator: Tool = {
   accentColor: "rose",
   niche: "paycheck",
   affiliate: "payroll",
-  lastUpdated: "2026-11-02",
+  lastUpdated: "2026-11-08",
   keywords: ["california overtime calculator", "california daily overtime", "california double time calculator", "ca overtime pay calculator"],
   aliases: ["ca overtime calculator", "california daily overtime calculator", "california double time"],
   tags: ["overtime", "california", "double-time", "labor-code-510"],
@@ -100,8 +100,8 @@ export const californiaOvertimeCalculator: Tool = {
       a: "You earn double time for hours worked beyond 12 in a single workday, and for hours beyond 8 on the seventh consecutive day of the workweek. Double time pays 2 times your regular rate. Time between 8 and 12 hours on a normal day is overtime at 1.5 times, not double time.",
     },
     {
-      q: "What is the seventh day overtime rule in California?",
-      a: "If you work all seven days of a workweek, your first 8 hours on the seventh day are paid at 1.5 times your rate, and any hours beyond 8 are paid at double. The rule does not apply when the week totals 30 hours or fewer and no day exceeds 6 hours.",
+      q: "What is the seventh-day rule in California?",
+      a: "If you work all seven days, the seventh day pays 1.5 times for the first 8 hours and double time after that, unless the week is 30 hours or fewer and no day is over 6 hours.",
     },
     {
       q: "Does California use daily or weekly overtime?",
@@ -125,5 +125,13 @@ export const californiaOvertimeCalculator: Tool = {
     },
   ],
   relatedToolsHeading: "Related Overtime Calculators",
-  relatedTools: ["paycheck-calculator", "overtime-calculator", "weighted-overtime-calculator", "time-and-a-half-calculator", "holiday-pay-calculator", "timesheet-calculator"],
+  relatedTools: [
+    "paycheck-calculator",
+    "overtime-calculator",
+    "california-final-paycheck-calculator",
+    "weighted-overtime-calculator",
+    "time-and-a-half-calculator",
+    "holiday-pay-calculator",
+    "timesheet-calculator",
+  ],
 };

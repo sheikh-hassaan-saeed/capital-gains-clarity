@@ -22,7 +22,7 @@ export const salaryToHourlyCalculator: Tool = {
   accentColor: "sky",
   niche: "paycheck",
   affiliate: "payroll",
-  lastUpdated: "2026-11-02",
+  lastUpdated: "2026-11-08",
   keywords: ["salary to hourly calculator", "annual salary to hourly", "hourly to salary calculator", "salary hourly converter"],
   aliases: ["salary to hourly converter", "annual to hourly calculator", "hourly to salary calculator"],
   tags: ["payroll", "salary", "hourly", "pay-periods"],
