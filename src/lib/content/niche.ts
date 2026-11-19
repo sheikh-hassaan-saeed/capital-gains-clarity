@@ -44,6 +44,20 @@ export const NICHE_TOOLS: NicheLink[] = [
   { slug: "meeting-time-finder", label: "Meeting Time Finder", benefit: "Overlapping working hours across time zones." },
   { slug: "time-zone-converter", label: "Time Zone Converter", benefit: "Convert times between major time zones with daylight saving handled." },
   { slug: "unix-timestamp-converter", label: "Unix Timestamp Converter", benefit: "Convert Unix timestamps to readable dates and back." },
+  // YardMath Landscaping & Yard Materials Tools
+  { slug: "mulch-calculator", label: "Mulch Calculator", benefit: "Cubic yards, bags, and bulk vs. bagged cost comparison." },
+  { slug: "topsoil-calculator", label: "Topsoil Calculator", benefit: "Topsoil in yards, tons, and bags for lawns and garden beds." },
+  { slug: "gravel-calculator", label: "Gravel Calculator", benefit: "Tons and cubic yards for driveways, paths, and patio bases." },
+  { slug: "pea-gravel-calculator", label: "Pea Gravel Calculator", benefit: "Tons, yards, and 50 lb bags of smooth 3/8-inch pea gravel." },
+  { slug: "gravel-driveway-calculator", label: "Gravel Driveway Calculator", benefit: "Complete 3-layer driveway planning: base, middle, and top." },
+  { slug: "sand-calculator", label: "Sand Calculator", benefit: "Tons, yards, and bags for play sand, mason sand, and concrete sand." },
+  { slug: "paver-sand-calculator", label: "Paver Sand Calculator", benefit: "1-inch coarse bedding sand plus polymeric joint sand." },
+  { slug: "polymeric-sand-calculator", label: "Polymeric Sand Calculator", benefit: "50 lb bags of polymeric sand calculated by joint width and paver size." },
+  { slug: "paver-calculator", label: "Paver Calculator", benefit: "Count pavers with 10% cut waste plus base gravel and sand." },
+  { slug: "sod-calculator", label: "Sod Calculator", benefit: "Rolls, slabs, pallets, and costs for new lawn turfgrass." },
+  { slug: "retaining-wall-calculator", label: "Retaining Wall Calculator", benefit: "Blocks, buried base row, caps, and drainage gravel backfill." },
+  { slug: "cubic-yard-calculator", label: "Cubic Yard Calculator", benefit: "Universal volume calculator for any shape and any material." },
+  { slug: "yards-to-tons", label: "Yards to Tons Converter", benefit: "Bidirectional converter for 20+ landscaping and aggregate materials." },
 ];
 
 /** Retrofitted niche tool that isn't part of the main nav list. */

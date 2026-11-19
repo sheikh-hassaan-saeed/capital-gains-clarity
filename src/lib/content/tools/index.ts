@@ -53,6 +53,20 @@ import { californiaFinalPaycheckCalculator } from "./california-final-paycheck-c
 import { ptoPayoutCalculatorIllinois } from "./pto-payout-calculator-illinois";
 import { noTaxOnOvertimeCalculator } from "./no-tax-on-overtime-calculator";
 import { ptoAccrualCalculator } from "./pto-accrual-calculator";
+// YardMath Landscaping & Yard Materials Tools
+import { mulchCalculator } from "./mulch-calculator";
+import { topsoilCalculator } from "./topsoil-calculator";
+import { gravelCalculator } from "./gravel-calculator";
+import { peaGravelCalculator } from "./pea-gravel-calculator";
+import { gravelDrivewayCalculator } from "./gravel-driveway-calculator";
+import { sandCalculator } from "./sand-calculator";
+import { paverSandCalculator } from "./paver-sand-calculator";
+import { polymericSandCalculator } from "./polymeric-sand-calculator";
+import { paverCalculator } from "./paver-calculator";
+import { sodCalculator } from "./sod-calculator";
+import { retainingWallCalculator } from "./retaining-wall-calculator";
+import { cubicYardCalculator } from "./cubic-yard-calculator";
+import { yardsToTonsConverter } from "./yards-to-tons";
 
 /**
  * Every tool migrated to the structured-content architecture. Add one import
@@ -114,6 +128,20 @@ export const TOOLS_FULL: Tool[] = [
   ptoPayoutCalculatorIllinois,
   noTaxOnOvertimeCalculator,
   ptoAccrualCalculator,
+  // YardMath Landscaping & Yard Materials Tools
+  mulchCalculator,
+  topsoilCalculator,
+  gravelCalculator,
+  peaGravelCalculator,
+  gravelDrivewayCalculator,
+  sandCalculator,
+  paverSandCalculator,
+  polymericSandCalculator,
+  paverCalculator,
+  sodCalculator,
+  retainingWallCalculator,
+  cubicYardCalculator,
+  yardsToTonsConverter,
 ];
 
 export function getToolBySlug(slug: string): Tool | undefined {

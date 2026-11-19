@@ -37,6 +37,20 @@ const nextConfig: NextConfig = {
       { source: '/new-york-overtime-calculator', destination: '/tools/new-york-overtime-calculator', permanent: true },
       { source: '/florida-overtime-calculator', destination: '/tools/florida-overtime-calculator', permanent: true },
       { source: '/colorado-overtime-calculator', destination: '/tools/colorado-overtime-calculator', permanent: true },
+      // YardMath: redirect /tools/<slug> to clean flat URLs /<slug>
+      { source: '/tools/mulch-calculator', destination: '/mulch-calculator', permanent: true },
+      { source: '/tools/topsoil-calculator', destination: '/topsoil-calculator', permanent: true },
+      { source: '/tools/gravel-calculator', destination: '/gravel-calculator', permanent: true },
+      { source: '/tools/pea-gravel-calculator', destination: '/pea-gravel-calculator', permanent: true },
+      { source: '/tools/gravel-driveway-calculator', destination: '/gravel-driveway-calculator', permanent: true },
+      { source: '/tools/sand-calculator', destination: '/sand-calculator', permanent: true },
+      { source: '/tools/paver-sand-calculator', destination: '/paver-sand-calculator', permanent: true },
+      { source: '/tools/polymeric-sand-calculator', destination: '/polymeric-sand-calculator', permanent: true },
+      { source: '/tools/paver-calculator', destination: '/paver-calculator', permanent: true },
+      { source: '/tools/sod-calculator', destination: '/sod-calculator', permanent: true },
+      { source: '/tools/retaining-wall-calculator', destination: '/retaining-wall-calculator', permanent: true },
+      { source: '/tools/cubic-yard-calculator', destination: '/cubic-yard-calculator', permanent: true },
+      { source: '/tools/yards-to-tons', destination: '/yards-to-tons', permanent: true },
       // French-language page; retired so the site's topical signal stays US paycheck & work-time.
       {
         source: '/racine-carree-calculator',
