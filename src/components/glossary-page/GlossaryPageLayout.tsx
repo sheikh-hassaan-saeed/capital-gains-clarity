@@ -2,6 +2,9 @@ import { Glossary } from "@/lib/content/types";
 import { buildContentJsonLd } from "@/lib/content/seo-service";
 import { getRelatedGlossaryEntries } from "@/lib/content/relations";
 import RelatedContent from "@/components/tool-page/RelatedContent";
+import FormulaBlock from "@/components/tool-page/FormulaBlock";
+import WorkedExamples from "@/components/tool-page/WorkedExamples";
+import FAQSection from "@/components/tool-page/FAQSection";
 import { getToolBySlug } from "@/lib/content/tools";
 
 interface GlossaryPageLayoutProps {
@@ -10,9 +13,13 @@ interface GlossaryPageLayoutProps {
 
 /**
  * Renders GLOSSARY_BLUEPRINT (content-blueprint.md): definition, related
- * tools, related terms, schema, metadata. Deliberately the thinnest layout
- * on the site — see architecture/ai-silo-seo-validation.md on why glossary
- * entries stay short rather than padded into guide-length pages.
+ * tools, related terms, schema, metadata.
+ *
+ * Updated 2026-12-01 (Week 1 pSEO pilot): no thin pages. When an entry
+ * carries optional formulas / workedExamples / faqs, they render below
+ * the definition using the same tool-page components, so a glossary
+ * page can carry a formula, a worked example and FAQs. Entries without
+ * those fields render exactly as before.
  */
 export default function GlossaryPageLayout({ entry }: GlossaryPageLayoutProps) {
   const jsonLd = buildContentJsonLd(entry);
@@ -41,6 +48,10 @@ export default function GlossaryPageLayout({ entry }: GlossaryPageLayoutProps) {
           <div className="bg-white border border-slate-100 rounded-2xl p-8">
             <p className="text-slate-600 leading-relaxed text-[15px]">{entry.definition}</p>
           </div>
+
+          {entry.formulas && <FormulaBlock formulas={entry.formulas} accentColor={accentColor} />}
+          {entry.workedExamples && <WorkedExamples data={entry.workedExamples} />}
+          {entry.faqs && entry.faqs.length > 0 && <FAQSection faqs={entry.faqs} />}
 
           <RelatedContent heading="Where This Term Is Used" cards={relatedTools} accentColor={accentColor} />
           {relatedTerms.length > 0 && (

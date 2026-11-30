@@ -256,6 +256,14 @@ export interface Glossary extends BaseContent {
   type: "glossary";
   term: string;
   definition: string;
+  /** Optional rich sections — added 2026-12-01 for Week 1 pSEO pilot.
+   * Glossary pages must not be thin: when present, the layout renders
+   * formula + worked examples + FAQs below the definition, reusing the
+   * tool-page components. Existing entries without these fields stay
+   * exactly as they were. */
+  formulas?: Formula[];
+  workedExamples?: WorkedExamples;
+  faqs?: FAQ[];
 }
 
 export interface Tutorial extends BaseContent {

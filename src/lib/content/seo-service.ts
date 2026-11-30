@@ -132,7 +132,7 @@ function buildGenericContentJsonLd(entity: ContentEntity): object[] {
 }
 
 function buildGlossaryJsonLd(entity: Extract<ContentEntity, { type: "glossary" }>): object[] {
-  return [
+  const schemas: object[] = [
     {
       "@context": "https://schema.org",
       "@type": "DefinedTerm",
@@ -141,6 +141,8 @@ function buildGlossaryJsonLd(entity: Extract<ContentEntity, { type: "glossary" }
       url: buildCanonicalUrl(entity.path),
     },
   ];
+  if (entity.faqs?.length) schemas.push(faqJsonLd(entity.faqs));
+  return schemas;
 }
 
 export function buildContentJsonLd(entity: ContentEntity): object[] {

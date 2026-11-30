@@ -5,6 +5,7 @@ export const dynamic = 'force-static'
 
 import { ALL_BLOG_POSTS } from '@/lib/config'
 import { TOOLS_FULL } from '@/lib/content/tools'
+import { GLOSSARY_ENTRIES } from '@/lib/content/glossary'
 import { NEW_GUIDES } from '@/lib/content/guides'
 import { NICHE_SLUGS } from '@/lib/content/niche'
 import { isIndexablePath } from '@/lib/indexing'
@@ -57,11 +58,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((p) => isIndexablePath(p.url.replace(baseUrl, '')))
     .map((p) => ({ ...p, changeFrequency: 'yearly' as const }))
 
+  // Rich glossary entries only — isIndexablePath() already excludes thin
+  // glossary terms via the /glossary/ prefix, except the allowlisted
+  // rich entries in src/lib/indexing.ts.
+  const glossary: Entry[] = GLOSSARY_ENTRIES.filter((g) => isIndexablePath(g.path)).map((g) => ({
+    url: `${baseUrl}${g.path}`,
+    ...(g.lastUpdated ? { lastModified: new Date(g.lastUpdated) } : {}),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }))
+
   return [
     { url: baseUrl, lastModified: NICHE_LAUNCH, changeFrequency: 'weekly', priority: 1 },
     { url: `${baseUrl}/tools`, lastModified: NICHE_LAUNCH, changeFrequency: 'weekly', priority: 0.9 },
     ...tools,
     ...articles,
+    ...glossary,
     ...staticPages,
   ]
 }
