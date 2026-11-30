@@ -53,6 +53,9 @@ import { californiaFinalPaycheckCalculator } from "./california-final-paycheck-c
 import { ptoPayoutCalculatorIllinois } from "./pto-payout-calculator-illinois";
 import { noTaxOnOvertimeCalculator } from "./no-tax-on-overtime-calculator";
 import { ptoAccrualCalculator } from "./pto-accrual-calculator";
+import { ohioOvertimeCalculator } from "./ohio-overtime-calculator";
+import { illinoisOvertimeCalculator } from "./illinois-overtime-calculator";
+import { pennsylvaniaOvertimeCalculator } from "./pennsylvania-overtime-calculator";
 // YardMath Landscaping & Yard Materials Tools
 import { mulchCalculator } from "./mulch-calculator";
 import { topsoilCalculator } from "./topsoil-calculator";
@@ -128,6 +131,9 @@ export const TOOLS_FULL: Tool[] = [
   ptoPayoutCalculatorIllinois,
   noTaxOnOvertimeCalculator,
   ptoAccrualCalculator,
+  ohioOvertimeCalculator,
+  illinoisOvertimeCalculator,
+  pennsylvaniaOvertimeCalculator,
   // YardMath Landscaping & Yard Materials Tools
   mulchCalculator,
   topsoilCalculator,

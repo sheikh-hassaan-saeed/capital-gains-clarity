@@ -48,7 +48,7 @@ const NOINDEX_PREFIXES = ["/glossary/", "/category/", "/comparisons/"];
  * Added 2026-12-01 for Week 1 pSEO pilot (#1 blended-rate, #2 double-time).
  * Thin glossary terms stay noindexed, as before.
  */
-const INDEXABLE_GLOSSARY_SLUGS = new Set<string>(["blended-rate", "double-time"]);
+const INDEXABLE_GLOSSARY_SLUGS = new Set<string>(["blended-rate", "double-time", "pto-accrual", "spread-of-hours", "8-and-80-rule", "hsa-contribution-limits-2026", "regular-rate-of-pay", "supplemental-wages", "social-security-wage-base-2026", "gross-pay-vs-net-pay", "overtime-threshold", "401k-contribution-limits-2026", "take-home-pay"]);
 
 /** Paths that now 301 somewhere else and so must never appear in the sitemap or in internal links. */
 const REDIRECTED_EXACT = new Set<string>(["/racine-carree-calculator"]);
