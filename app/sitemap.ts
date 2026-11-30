@@ -1,4 +1,8 @@
 import { MetadataRoute } from 'next'
+
+// Required for `output: "export"`: metadata routes must be marked static.
+export const dynamic = 'force-static'
+
 import { ALL_BLOG_POSTS } from '@/lib/config'
 import { TOOLS_FULL } from '@/lib/content/tools'
 import { NEW_GUIDES } from '@/lib/content/guides'

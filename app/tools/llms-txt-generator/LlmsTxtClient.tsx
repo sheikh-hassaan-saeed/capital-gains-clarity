@@ -71,6 +71,18 @@ export default function LlmsTxtClient() {
 
   return (
     <div className="container mx-auto max-w-5xl px-4 py-12 space-y-10">
+      {/* Static hosting: the /api/generate-llms-txt route was disabled when the
+          site moved to a static Cloudflare Pages export (see
+          api-routes-disabled/README.md), so generation is unavailable here.
+          The guide content below still applies. */}
+      <div className="border-2 border-amber-200 bg-amber-50 rounded-3xl p-6 flex items-start gap-3">
+        <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+        <p className="text-sm font-semibold text-amber-800">
+          The live generator is temporarily unavailable — this site is now
+          statically hosted and has no server to crawl your site. The guide
+          below still explains how to create and add an llms.txt file.
+        </p>
+      </div>
       {/* Input */}
       <div className="bg-white border-2 border-slate-100 rounded-3xl p-8 shadow-sm space-y-5">
         <h2 className="text-base font-bold text-slate-800">Enter Your Website URL</h2>
@@ -78,6 +90,7 @@ export default function LlmsTxtClient() {
           <input
             type="text"
             value={url}
+            disabled
             onChange={(e) => setUrl(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleGenerate()}
             placeholder="https://example.com"
@@ -86,7 +99,7 @@ export default function LlmsTxtClient() {
           <button
             type="button"
             onClick={handleGenerate}
-            disabled={!isValidUrl || loading}
+            disabled
             className="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 disabled:cursor-not-allowed text-white font-bold px-6 py-3.5 rounded-xl transition-colors whitespace-nowrap"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}

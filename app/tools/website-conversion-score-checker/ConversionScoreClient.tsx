@@ -201,7 +201,7 @@ export default function ConversionScoreClient() {
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between mb-1.5">
               <label htmlFor="url-input" className="block text-xs font-semibold text-slate-500">
-                Website URL (optional — pre-fills a few checks below)
+                Website URL — auto-check is unavailable on the static site, so use the checklist below
               </label>
               <CopyButton value={copyText} className="!bg-white shrink-0" />
             </div>
@@ -210,6 +210,7 @@ export default function ConversionScoreClient() {
                 id="url-input"
                 type="text"
                 value={urlInput}
+                disabled
                 onChange={(e) => setUrlInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleAnalyze()}
                 placeholder="example.com"
@@ -218,7 +219,7 @@ export default function ConversionScoreClient() {
               <button
                 type="button"
                 onClick={handleAnalyze}
-                disabled={analyzing || !urlInput.trim()}
+                disabled
                 className="shrink-0 flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-violet-500 text-white text-sm font-bold hover:bg-violet-600 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {analyzing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
@@ -228,7 +229,7 @@ export default function ConversionScoreClient() {
             {analyzeError ? (
               <p className="text-[11px] text-red-600 mt-1.5 flex items-center gap-1"><AlertTriangle className="w-3 h-3 shrink-0" /> {analyzeError}</p>
             ) : (
-              <p className="text-[11px] text-slate-400 mt-1.5">Fetches your page to auto-check a few technical items below — nothing is stored. Everything else here is self-assessed and never sent anywhere.</p>
+              <p className="text-[11px] text-slate-400 mt-1.5">Automatic analysis is unavailable on the static site — the checklist below is self-assessed and never sent anywhere.</p>
             )}
           </div>
         </div>

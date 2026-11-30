@@ -1,0 +1,99 @@
+# Cloudflare Pages redirects — generated from next.config.ts redirects()
+# (74 rules in the source; 73 path rules are below).
+#
+# NOT included here: the bare-domain -> www redirect
+#   source: /:path*  has: host = utilitymania.com
+#   destination: https://www.utilitymania.com/:path*
+# Pages _redirects cannot match on host, so that rule cannot be expressed
+# in this file. Handle it in the Cloudflare dashboard instead:
+#   - Option A (recommended): in the Pages project, set the custom domain
+#     to www.utilitymania.com only, and add a Bulk Redirect
+#     (Rules > Redirect Rules / Bulk Redirects) from utilitymania.com/*
+#     to https://www.utilitymania.com/:splat with status 301.
+#   - Option B: add the apex domain too and add a single Redirect Rule
+#     (hostname equals utilitymania.com -> https://www.utilitymania.com${uri}).
+# Do not delete this comment without replacing that redirect elsewhere,
+# or the bare domain will serve the site directly and split canonical signals.
+/paycheck-calculator /tools/paycheck-calculator 301
+/overtime-calculator /tools/overtime-calculator 301
+/weighted-overtime-calculator /tools/weighted-overtime-calculator 301
+/california-overtime-calculator /tools/california-overtime-calculator 301
+/timesheet-calculator /tools/timesheet-calculator 301
+/salary-to-hourly-calculator /tools/salary-to-hourly-calculator 301
+/work-hours-calculator /tools/work-hours-calculator 301
+/time-and-a-half-calculator /tools/time-and-a-half-calculator 301
+/holiday-pay-calculator /tools/holiday-pay-calculator 301
+/pto-calculator /tools/pto-calculator 301
+/pto-payout-calculator /tools/pto-payout-calculator 301
+/shift-differential-calculator /tools/shift-differential-calculator 301
+/bonus-tax-calculator /tools/bonus-tax-calculator 301
+/time-duration-calculator /tools/time-duration-calculator 301
+/countdown-calculator /tools/countdown-calculator 301
+/meeting-time-finder /tools/meeting-time-finder 301
+/time-zone-converter /tools/time-zone-converter 301
+/unix-timestamp-converter /tools/unix-timestamp-converter 301
+/texas-overtime-calculator /tools/texas-overtime-calculator 301
+/new-york-overtime-calculator /tools/new-york-overtime-calculator 301
+/florida-overtime-calculator /tools/florida-overtime-calculator 301
+/colorado-overtime-calculator /tools/colorado-overtime-calculator 301
+/tools/mulch-calculator /mulch-calculator 301
+/tools/topsoil-calculator /topsoil-calculator 301
+/tools/gravel-calculator /gravel-calculator 301
+/tools/pea-gravel-calculator /pea-gravel-calculator 301
+/tools/gravel-driveway-calculator /gravel-driveway-calculator 301
+/tools/sand-calculator /sand-calculator 301
+/tools/paver-sand-calculator /paver-sand-calculator 301
+/tools/polymeric-sand-calculator /polymeric-sand-calculator 301
+/tools/paver-calculator /paver-calculator 301
+/tools/sod-calculator /sod-calculator 301
+/tools/retaining-wall-calculator /retaining-wall-calculator 301
+/tools/cubic-yard-calculator /cubic-yard-calculator 301
+/tools/yards-to-tons /yards-to-tons 301
+/racine-carree-calculator / 301
+/tools/crcl-calculator / 301
+/tools/crcl-calculator/* / 301
+/tools/japanese-name-generator / 301
+/tools/japanese-name-generator/* / 301
+/tools/ama-citation-generator / 301
+/tools/ama-citation-generator/* / 301
+/tools/fraction-to-percentage-calculator / 301
+/tools/fraction-to-percentage-calculator/* / 301
+/tools/chronological-age-calculator /tools/age-calculator 301
+/tools/chronological-age-calculator/* /tools/age-calculator 301
+/crcl-calculator / 301
+/crcl-calculator/* / 301
+/fraction-to-percentage-calculator / 301
+/fraction-to-percentage-calculator/* / 301
+/tax/* / 301
+/tools/france-vat-refund-calculator / 301
+/tools/france-vat-refund-calculator/* / 301
+/chronological-age-calculator /tools/age-calculator 301
+/chronological-age-calculator/* /tools/age-calculator 301
+/japanese-name-generator / 301
+/japanese-name-generator/* / 301
+/calculators / 301
+/blog/crypto-and-stock-capital-gains-tax-2026 / 301
+/blog/capital-gains-tax-on-inherited-property-2026 / 301
+/blog/capital-gains-tax-on-real-estate-guide / 301
+/tools/ai-token-calculator/guides /tools/ai-token-calculator 301
+/tools/ai-token-calculator/guides/ai-api-pricing-2026 /tools/ai-token-calculator 301
+/tools/ai-token-calculator/guides/ai-context-windows-limits /tools/context-window-estimator 301
+/tools/ai-token-calculator/guides/how-to-convert-ai-tokens-to-word-counts /tools/ai-token-calculator 301
+/tools/ai-token-calculator/guides/ai-model-token-efficiency /tools/ai-token-calculator 301
+/tools/saas-calculator/blog /tools/saas-calculator 301
+/tools/saas-calculator/blog/ltv-cac-master-guide-2026 /tools/saas-calculator 301
+/tools/saas-calculator/blog/cac-payback-period-guide-2026 /tools/saas-calculator 301
+/tools/saas-calculator/blog/saas-churn-survival-manual-2026 /tools/saas-calculator 301
+/tools/saas-calculator/blog/ai-economics-future-proofing-2026 /tools/ai-token-calculator 301
+/tools/amazon-review-checker /tools/review-intelligence 301
+/tools/amazon-review-checker/* /tools/review-intelligence 301
+
+# Removed per-tool legal pages (app/tools/[slug]/about|contact|disclaimer|
+# privacy-policy|terms-of-service): they rendered the same generic content
+# as the top-level legal pages for every tool slug, were linked from nowhere,
+# and are not in the sitemap. Any inbound link is sent to the canonical page.
+/tools/*/about /about 301
+/tools/*/contact /contact 301
+/tools/*/disclaimer /disclaimer 301
+/tools/*/privacy-policy /privacy-policy 301
+/tools/*/terms-of-service /terms-of-service 301
