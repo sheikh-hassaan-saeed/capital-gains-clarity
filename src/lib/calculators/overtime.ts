@@ -203,6 +203,111 @@ export function coloradoOvertime(hoursByDay: number[], rate: number): ColoradoRe
 }
 
 // ---------------------------------------------------------------------------
+// Daily + weekly overtime (no stacking): Alaska, Nevada, Oregon manufacturing
+// ---------------------------------------------------------------------------
+
+export interface DailyPlusWeeklyResult {
+  dailyOvertimeHours: number;
+  weeklyOvertimeHours: number;
+  totalHours: number;
+  regularHours: number;
+  overtimeHours: number;
+  overtimeRate: number;
+  regularPay: number;
+  overtimePay: number;
+  totalPay: number;
+}
+
+/**
+ * 1.5x over `dailyThreshold` hours in a day AND over 40 regular hours in the
+ * week, with no double-counting: hours already paid as daily overtime do not
+ * count toward the weekly 40 again. Used by Alaska (8 hrs/day, AS 23.10.060),
+ * Nevada for workers under $18/hr (8 hrs/day, NRS 608.018), and Oregon
+ * manufacturing / canneries (10 hrs/day, ORS 653.265).
+ */
+export function dailyPlusWeeklyOvertime(hoursByDay: number[], rate: number, dailyThreshold = 8): DailyPlusWeeklyResult {
+  const hours = Array.from({ length: 7 }, (_, i) => Math.max(0, Math.min(24, hoursByDay[i] || 0)));
+  const totalHours = hours.reduce((s, h) => s + h, 0);
+
+  const dailyOvertimeHours = hours.reduce((s, h) => s + Math.max(0, h - dailyThreshold), 0);
+  const straightTimeHours = hours.map((h) => Math.min(h, dailyThreshold));
+  const totalStraightTime = straightTimeHours.reduce((s, h) => s + h, 0);
+  const weeklyOvertimeHours = Math.max(0, totalStraightTime - 40);
+
+  const overtimeHours = dailyOvertimeHours + weeklyOvertimeHours;
+  const regularHours = totalHours - overtimeHours;
+  const overtimeRate = round2(rate * 1.5);
+  const regularPay = round2(regularHours * rate);
+  const overtimePay = round2(overtimeHours * overtimeRate);
+  return {
+    dailyOvertimeHours,
+    weeklyOvertimeHours,
+    totalHours,
+    regularHours,
+    overtimeHours,
+    overtimeRate,
+    regularPay,
+    overtimePay,
+    totalPay: round2(regularPay + overtimePay),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Kentucky overtime (KRS 337.050 seventh day + KRS 337.285 weekly 40)
+// ---------------------------------------------------------------------------
+
+export interface KentuckyResult {
+  totalHours: number;
+  regularHours: number;
+  overtimeHours: number;
+  weeklyOvertimeHours: number;
+  seventhDayOvertimeHours: number;
+  overtimeRate: number;
+  regularPay: number;
+  overtimePay: number;
+  totalPay: number;
+  seventhDayRuleApplied: boolean;
+}
+
+/**
+ * 1.5x for hours over 40 in the week (KRS 337.285) and 1.5x for ALL hours on
+ * the seventh consecutive day (KRS 337.050). The seventh-day rule applies
+ * only when the week totals more than 40 hours, and seventh-day overtime is
+ * credited against weekly overtime — an hour earns the premium once, so the
+ * overtime total is the greater of the two counts, never their sum.
+ * Verified: 7x8 at $20/hr = 16 OT hrs = $1,280; 7x6 at $7.25/hr = 6 OT hrs
+ * = $326.25.
+ */
+export function kentuckyOvertime(hoursByDay: number[], rate: number): KentuckyResult {
+  const hours = Array.from({ length: 7 }, (_, i) => Math.max(0, Math.min(24, hoursByDay[i] || 0)));
+  const totalHours = hours.reduce((s, h) => s + h, 0);
+  const workedAllSeven = hours.every((h) => h > 0);
+  const seventhDayRuleApplied = workedAllSeven && totalHours > 40;
+
+  const weeklyOvertimeHours = Math.max(0, totalHours - 40);
+  const seventhDayOvertimeHours = seventhDayRuleApplied ? hours[6] : 0;
+  const overtimeHours = Math.max(weeklyOvertimeHours, seventhDayOvertimeHours);
+  const regularHours = totalHours - overtimeHours;
+  // No rounding of the overtime rate here, matching overtimeAtRate: $7.25 x 1.5
+  // is $10.875/hr, so 6 seventh-day OT hours pay $65.25 (not $65.28).
+  const overtimeRate = rate * 1.5;
+  const regularPay = regularHours * rate;
+  const overtimePay = overtimeHours * overtimeRate;
+  return {
+    totalHours,
+    regularHours,
+    overtimeHours,
+    weeklyOvertimeHours,
+    seventhDayOvertimeHours,
+    overtimeRate,
+    regularPay,
+    overtimePay,
+    totalPay: regularPay + overtimePay,
+    seventhDayRuleApplied,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Night shift differential for nurses
 // ---------------------------------------------------------------------------
 

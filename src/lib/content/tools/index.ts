@@ -56,6 +56,32 @@ import { ptoAccrualCalculator } from "./pto-accrual-calculator";
 import { ohioOvertimeCalculator } from "./ohio-overtime-calculator";
 import { illinoisOvertimeCalculator } from "./illinois-overtime-calculator";
 import { pennsylvaniaOvertimeCalculator } from "./pennsylvania-overtime-calculator";
+// Week 3 — 25 state overtime tools
+import { georgiaOvertimeCalculator } from "./georgia-overtime-calculator";
+import { arizonaOvertimeCalculator } from "./arizona-overtime-calculator";
+import { utahOvertimeCalculator } from "./utah-overtime-calculator";
+import { iowaOvertimeCalculator } from "./iowa-overtime-calculator";
+import { nebraskaOvertimeCalculator } from "./nebraska-overtime-calculator";
+import { southCarolinaOvertimeCalculator } from "./south-carolina-overtime-calculator";
+import { tennesseeOvertimeCalculator } from "./tennessee-overtime-calculator";
+import { indianaOvertimeCalculator } from "./indiana-overtime-calculator";
+import { wisconsinOvertimeCalculator } from "./wisconsin-overtime-calculator";
+import { northCarolinaOvertimeCalculator } from "./north-carolina-overtime-calculator";
+import { virginiaOvertimeCalculator } from "./virginia-overtime-calculator";
+import { michiganOvertimeCalculator } from "./michigan-overtime-calculator";
+import { massachusettsOvertimeCalculator } from "./massachusetts-overtime-calculator";
+import { newJerseyOvertimeCalculator } from "./new-jersey-overtime-calculator";
+import { marylandOvertimeCalculator } from "./maryland-overtime-calculator";
+import { minnesotaOvertimeCalculator } from "./minnesota-overtime-calculator";
+import { connecticutOvertimeCalculator } from "./connecticut-overtime-calculator";
+import { hawaiiOvertimeCalculator } from "./hawaii-overtime-calculator";
+import { kansasOvertimeCalculator } from "./kansas-overtime-calculator";
+import { missouriOvertimeCalculator } from "./missouri-overtime-calculator";
+import { kentuckyOvertimeCalculator } from "./kentucky-overtime-calculator";
+import { washingtonOvertimeCalculator } from "./washington-overtime-calculator";
+import { oregonOvertimeCalculator } from "./oregon-overtime-calculator";
+import { nevadaOvertimeCalculator } from "./nevada-overtime-calculator";
+import { alaskaOvertimeCalculator } from "./alaska-overtime-calculator";
 // YardMath Landscaping & Yard Materials Tools
 import { mulchCalculator } from "./mulch-calculator";
 import { topsoilCalculator } from "./topsoil-calculator";
@@ -134,6 +160,32 @@ export const TOOLS_FULL: Tool[] = [
   ohioOvertimeCalculator,
   illinoisOvertimeCalculator,
   pennsylvaniaOvertimeCalculator,
+  // Week 3 — 25 state overtime tools
+  georgiaOvertimeCalculator,
+  arizonaOvertimeCalculator,
+  utahOvertimeCalculator,
+  iowaOvertimeCalculator,
+  nebraskaOvertimeCalculator,
+  southCarolinaOvertimeCalculator,
+  tennesseeOvertimeCalculator,
+  indianaOvertimeCalculator,
+  wisconsinOvertimeCalculator,
+  northCarolinaOvertimeCalculator,
+  virginiaOvertimeCalculator,
+  michiganOvertimeCalculator,
+  massachusettsOvertimeCalculator,
+  newJerseyOvertimeCalculator,
+  marylandOvertimeCalculator,
+  minnesotaOvertimeCalculator,
+  connecticutOvertimeCalculator,
+  hawaiiOvertimeCalculator,
+  kansasOvertimeCalculator,
+  missouriOvertimeCalculator,
+  kentuckyOvertimeCalculator,
+  washingtonOvertimeCalculator,
+  oregonOvertimeCalculator,
+  nevadaOvertimeCalculator,
+  alaskaOvertimeCalculator,
   // YardMath Landscaping & Yard Materials Tools
   mulchCalculator,
   topsoilCalculator,
