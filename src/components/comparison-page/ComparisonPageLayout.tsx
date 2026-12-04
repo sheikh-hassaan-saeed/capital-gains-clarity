@@ -65,6 +65,19 @@ export default function ComparisonPageLayout({ comparison }: ComparisonPageLayou
             )}
           </div>
 
+          {comparison.sections && comparison.sections.length > 0 && (
+            <div className="space-y-10">
+              {comparison.sections.map((section) => (
+                <section key={section.heading}>
+                  <h2 className="text-2xl font-bold tracking-tight text-slate-900 mb-4">{section.heading}</h2>
+                  {section.paragraphs.map((paragraph, i) => (
+                    <p key={i} className="text-slate-600 leading-relaxed text-[15px] mb-4">{paragraph}</p>
+                  ))}
+                </section>
+              ))}
+            </div>
+          )}
+
           {comparison.verdict && (
             <div className="bg-white border border-slate-100 rounded-2xl p-6">
               <p className="text-slate-700 text-sm leading-relaxed"><strong>Bottom line:</strong> {comparison.verdict}</p>

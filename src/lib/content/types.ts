@@ -235,12 +235,25 @@ export interface ComparisonRow {
   note?: string;
 }
 
+export interface ComparisonSection {
+  heading: string;
+  paragraphs: string[];
+}
+
 export interface Comparison extends BaseContent {
   type: "comparison";
   /** Names of what's being compared — the keys `ComparisonRow.values` uses. */
   subjects: string[];
   intro: string;
   rows: ComparisonRow[];
+  /**
+   * Optional long-form sections rendered between the table and the verdict.
+   * Added 2026-12-04 for Week 4 pSEO comparisons: the layout used to render
+   * only an intro + table + FAQs, which would have made every comparison a
+   * thin page. Sections carry the worked examples and rules that make a
+   * comparison genuinely distinct from the guides/tools it links to.
+   */
+  sections?: ComparisonSection[];
   /** Overall takeaway, if the comparison actually has one — per COMPARISON_BLUEPRINT, omit rather than force a false "winner" when the honest answer is "depends." */
   verdict?: string;
   faqs?: FAQ[];

@@ -50,6 +50,16 @@ const NOINDEX_PREFIXES = ["/glossary/", "/category/", "/comparisons/"];
  */
 const INDEXABLE_GLOSSARY_SLUGS = new Set<string>(["blended-rate", "double-time", "pto-accrual", "spread-of-hours", "8-and-80-rule", "hsa-contribution-limits-2026", "regular-rate-of-pay", "supplemental-wages", "social-security-wage-base-2026", "gross-pay-vs-net-pay", "overtime-threshold", "401k-contribution-limits-2026", "take-home-pay"]);
 
+/**
+ * Rich comparison entries that are indexable despite the /comparisons/ prefix.
+ * A slug belongs here ONLY if its entry carries worked-example sections +
+ * FAQs (see Comparison.sections) — i.e. it is not a bare table page.
+ * Added 2026-12-04 for Week 4 pSEO (10 comparisons). The two pre-existing
+ * AI comparisons (gpt-vs-claude-vs-gemini-pricing, pinecone-vs-weaviate-vs-qdrant)
+ * stay noindexed, as before.
+ */
+const INDEXABLE_COMPARISON_SLUGS = new Set<string>(["w-2-vs-1099", "california-vs-texas-overtime", "biweekly-vs-semimonthly-pay", "overtime-vs-holiday-pay", "california-vs-new-york-overtime", "hourly-vs-salary-for-nurses", "weekly-vs-biweekly-pay", "pto-payout-vs-using-pto", "overtime-vs-comp-time", "weekly-vs-monthly-pay"]);
+
 /** Paths that now 301 somewhere else and so must never appear in the sitemap or in internal links. */
 const REDIRECTED_EXACT = new Set<string>(["/racine-carree-calculator"]);
 
@@ -63,6 +73,10 @@ export function isNoindexPath(path: string): boolean {
   if (p.startsWith("/glossary/")) {
     const slug = p.replace("/glossary/", "");
     if (INDEXABLE_GLOSSARY_SLUGS.has(slug)) return false;
+  }
+  if (p.startsWith("/comparisons/")) {
+    const slug = p.replace("/comparisons/", "");
+    if (INDEXABLE_COMPARISON_SLUGS.has(slug)) return false;
   }
   return NOINDEX_EXACT.has(p) || NOINDEX_PREFIXES.some((prefix) => p.startsWith(prefix));
 }

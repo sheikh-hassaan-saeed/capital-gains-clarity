@@ -6,6 +6,7 @@ export const dynamic = 'force-static'
 import { ALL_BLOG_POSTS } from '@/lib/config'
 import { TOOLS_FULL } from '@/lib/content/tools'
 import { GLOSSARY_ENTRIES } from '@/lib/content/glossary'
+import { COMPARISONS } from '@/lib/content/comparisons'
 import { NEW_GUIDES } from '@/lib/content/guides'
 import { NICHE_SLUGS } from '@/lib/content/niche'
 import { isIndexablePath } from '@/lib/indexing'
@@ -68,12 +69,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }))
 
+  // Rich comparison entries only — isIndexablePath() already excludes the
+  // /comparisons/ prefix, except the allowlisted rich entries in
+  // src/lib/indexing.ts (Week 4 pSEO). The two pre-existing AI comparisons
+  // stay out of the sitemap.
+  const comparisons: Entry[] = COMPARISONS.filter((c) => isIndexablePath(c.path)).map((c) => ({
+    url: `${baseUrl}${c.path}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }))
+
   return [
     { url: baseUrl, lastModified: NICHE_LAUNCH, changeFrequency: 'weekly', priority: 1 },
     { url: `${baseUrl}/tools`, lastModified: NICHE_LAUNCH, changeFrequency: 'weekly', priority: 0.9 },
     ...tools,
     ...articles,
     ...glossary,
+    ...comparisons,
     ...staticPages,
   ]
 }
